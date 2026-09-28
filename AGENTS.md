@@ -7,6 +7,13 @@
 - Parcel v2: Use the default configuration and `src/index.html` entry point. Avoid custom configuration unless a concrete requirement needs it.
 - Elm 0.19.1: Installed locally through Yarn, with application dependencies in `elm.json`.
 
+## Design Guidance
+
+- Read the [CSS framework research](./inspired-css-frameworks/RESEARCH_INDEX.md) before designing styles or components. Chota is the visual baseline; Pico informs semantic defaults; Cirrus informs component coverage; Tachyons informs sparing utilities.
+- Be classless-first, not classless at the expense of semantics. Prefer native elements and behavior; style ARIA roles/states only when they describe real semantics and implemented behavior. Accessibility takes priority over avoiding JavaScript.
+- Borrow small, understandable pieces from permissively licensed code. Favor less-popular additional references; verify the exact source license and retain required notices when copying or adapting code. Code and documentation/assets can have different licenses.
+- Keep Open Props compatibility at the token boundary, not as a visual dependency. Do not add Open Props, a PostCSS pipeline, or upstream framework tooling as part of this research direction.
+
 ## Development
 
 - Setup: `mise trust`, `mise install`, `mise exec -- yarn switch trust --set true "$PWD"`, then `mise exec -- yarn install --immutable`.
