@@ -1,0 +1,4 @@
+{
+  "sortPackageJson": false,
+  "ignorePatterns": [".kilo/**", "inspired-css-frameworks/**", "yarn.lock"]
+}

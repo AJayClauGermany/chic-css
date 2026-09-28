@@ -1,0 +1,49 @@
+{
+  "name": "chic-css",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "packageManager": "yarn@6.0.0-rc.22",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "parcel src/index.html",
+    "build": "parcel build src/index.html",
+    "check": "yarn format:check && yarn lint && elm make src/Main.elm --output=/dev/null",
+    "format": "oxfmt --write . && elm-format src review/src --yes",
+    "format:check": "oxfmt --check . && elm-format src review/src --validate",
+    "lint": "yarn lint:elm && yarn lint:styles",
+    "lint:elm": "elm-review",
+    "lint:styles": "stylelint \"src/**/*.{css,scss,less,styl,stylus}\" --max-warnings 0"
+  },
+  "browserslist": [
+    "last 3 Chrome versions",
+    "last 3 Edge versions",
+    "last 3 Firefox versions",
+    "last 3 Safari versions",
+    "last 3 iOS versions"
+  ],
+  "dependenciesMeta": {
+    "elm": {
+      "built": true
+    },
+    "elm-format": {
+      "built": true
+    }
+  },
+  "devDependencies": {
+    "@parcel/transformer-elm": "2.16.4",
+    "elm": "0.19.1-6",
+    "elm-format": "0.8.8",
+    "elm-review": "2.13.5",
+    "oxfmt": "0.70.0",
+    "parcel": "2.16.4",
+    "postcss": "8.5.28",
+    "postcss-less": "6.0.0",
+    "postcss-styl": "0.12.3",
+    "stylelint": "17.15.0",
+    "stylelint-config-standard": "40.0.0",
+    "stylelint-config-standard-scss": "17.0.0"
+  }
+}

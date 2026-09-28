@@ -1,0 +1,4 @@
+[tools]
+node = "24.21.0"
+# Used in place of Yarn Switch
+"github:yarnpkg/zpm" = { version = "6.0.0-rc.22", prerelease = true }
