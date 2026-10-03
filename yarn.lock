@@ -4,7 +4,7 @@
   },
   "project": {
     "workspaces": {
-      "chic-css": "b64b98242cdfdde8f746834e28f2bb6778e25124610bfefa822a8e28a46ab5624a5bf1b6820313038340a74945cb7d605290b9ae179a6c9f1272252a9692a852"
+      "chic-css": "2d64ad21eff750432f34caaec3556a2c6a343120994af1ccc07c73be6e86d8445d97a62e8a75b3bda9e43a5b03690a15f3d2ff03c080ed67bbd5089312ad9515"
     }
   },
   "entries": {
@@ -4018,6 +4018,13 @@
       "resolution": {
         "resolution": "lowercase-keys@npm:2.0.0",
         "version": "2.0.0"
+      }
+    },
+    "marked@npm:18.0.14": {
+      "checksum": "c9f387f906163f778b87a805d96847e6882b1209ba6cbfa4f1b815e85995a62743669e3cd5e683040842959f0b45a73057a349e747a57b9fd28171a5fa269389",
+      "resolution": {
+        "resolution": "marked@npm:18.0.14",
+        "version": "18.0.14"
       }
     },
     "mathml-tag-names@npm:^4.0.0": {

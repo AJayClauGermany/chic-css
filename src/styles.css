@@ -1,142 +1,515 @@
+/*!
+ * Chic CSS: initial native-HTML amalgam. Selected values/patterns adapted from:
+ * Chota: typography, controls, code, and borders
+ * https://github.com/jenil/chota/blob/7d780731421fc987d8f7a1c8f66c730d8573684c/dist/chota.css
+ * Copyright (c) 2017 Jenil Gogari
+ * Pico: semantic defaults, form spacing, and validation states
+ * https://github.com/picocss/pico/blob/1039a4788d6abc368d5485ae6bac84a8f0e3096f/css/pico.classless.css
+ * Copyright (c) 2019-2024 Pico
+ * Cirrus: opt-in cards, table cells, and progress dimensions
+ * https://github.com/Spiderpig86/Cirrus/blob/52f84b9266882593b66133e0f21c60d1c5626dbc/dist/cirrus.css
+ * Copyright (c) 2022 Stanley Lim
+ * Tachyons: quarter/half/one/two/four-rem spacing scale
+ * https://github.com/tachyons-css/tachyons/blob/2cb90e90f934e405cc51f9a49ba3e1a2c74bda0c/css/tachyons.css
+ * Copyright (c) 2020 Adam Morse & John Otander
+ *
+ * These upstream portions are licensed under the MIT License:
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
 :root {
   color-scheme: light;
-  font-family: system-ui, sans-serif;
-  color: #243b32;
-  background: #f5f3e9;
-  line-height: 1.6;
 
-  --accent: #315b47;
-  --rule: #c8ccbc;
+  --chic-background: #f5f3e9;
+  --chic-surface: #fffdf6;
+  --chic-subtle: #eaece1;
+  --chic-text: #243b32;
+  --chic-muted: #566357;
+  --chic-accent: #315b47;
+  --chic-accent-hover: #243b32;
+  --chic-on-accent: #fff;
+  --chic-border: #c8ccbc;
+  --chic-control-border: #7a8476;
+  --chic-focus: #a74320;
+  --chic-error: #a52b2b;
+  --chic-space-1: 0.25rem;
+  --chic-space-2: 0.5rem;
+  --chic-space-3: 1rem;
+  --chic-space-4: 2rem;
+  --chic-space-5: 4rem;
+  --chic-radius: 0.25rem;
+  --chic-content-width: 72rem;
+  --chic-gutter: clamp(1rem, 4vw, 3rem);
+  --chic-font: system-ui, sans-serif;
+  --chic-font-mono: ui-monospace, "SFMono-Regular", consolas, monospace;
+
+  font-family: var(--chic-font);
+  color: var(--chic-text);
+  background: var(--chic-background);
+  line-height: 1.6;
+  accent-color: var(--chic-accent);
 }
 
-* {
+:where(*),
+::before,
+::after {
   box-sizing: border-box;
 }
 
-body {
+:where(body) {
   margin: 0;
-  padding-inline: clamp(1.25rem, 5vw, 5rem);
+  overflow-wrap: anywhere;
 }
 
-header,
-main,
-footer {
-  max-width: 72rem;
+/* Direct landmarks work in plain HTML; the optional shell supports app roots. */
+:where(
+  body > header,
+  body > main,
+  body > footer,
+  .chic-page > header,
+  .chic-page > main,
+  .chic-page > footer
+) {
+  inline-size: min(calc(100% - 2 * var(--chic-gutter)), var(--chic-content-width));
   margin-inline: auto;
 }
 
-header {
+:where(body > header, .chic-page > header) {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--chic-space-3);
   padding-block: 1.5rem;
-  border-bottom: 1px solid var(--rule);
+  border-block-end: 1px solid var(--chic-border);
 }
 
-a {
-  color: inherit;
-  text-underline-offset: 0.2em;
+:where(body > main, .chic-page > main) {
+  padding-block: clamp(2rem, 6vw, 4rem);
 }
 
-header a {
-  font-weight: 750;
-  font-size: 1.4rem;
-  text-decoration: none;
+:where(body > footer, .chic-page > footer) {
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--chic-border);
 }
 
-main {
-  padding-block: clamp(3rem, 8vw, 7rem);
-}
-
-small {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-}
-
-h1,
-h2 {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  line-height: 1.1;
+:where(h1, h2, h3, h4, h5, h6) {
+  margin-block: 0 0.7em;
+  font-weight: 500;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
-h1 {
-  max-width: 13ch;
-  margin-block: 1.25rem;
-  font-size: clamp(3rem, 7vw, 6rem);
-  letter-spacing: -0.045em;
-}
-
-h2 {
+:where(h1) {
   font-size: 2rem;
-  margin-block: 1rem;
 }
 
-p {
-  max-width: 58ch;
+:where(h2) {
+  font-size: 1.75rem;
 }
 
-main > p {
+:where(h3) {
+  font-size: 1.5rem;
+}
+
+:where(h4) {
+  font-size: 1.25rem;
+}
+
+:where(h5) {
   font-size: 1.125rem;
 }
 
-section {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: 2rem;
-  margin-top: 4rem;
+:where(h6) {
+  font-size: 1rem;
 }
 
-article {
-  border-top: 2px solid var(--accent);
-  padding-top: 1.5rem;
+:where(p, ul, ol, dl, blockquote, pre, figure, table, fieldset, details) {
+  margin-block: 0 var(--chic-space-3);
 }
 
-article > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+:where(ul, ol) {
+  padding-inline-start: 1.5rem;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
-  padding: 0.65rem 1.25rem;
-  border: 1px solid var(--accent);
-  border-radius: 0.2rem;
-  color: #fff;
-  background: var(--accent);
+:where(li > ul, li > ol) {
+  margin-block-end: 0;
 }
 
-button + button {
-  color: var(--accent);
+:where(dt, strong, b) {
+  font-weight: 700;
+}
+
+:where(dd) {
+  margin-inline-start: var(--chic-space-4);
+}
+
+:where(small) {
+  font-size: 0.875em;
+}
+
+:where(a) {
+  color: var(--chic-accent);
+  text-underline-offset: 0.2em;
+}
+
+:where(a:hover) {
+  color: var(--chic-accent-hover);
+}
+
+:where(a[aria-current="page"]) {
+  font-weight: 700;
+}
+
+:where(hr) {
+  margin-block: var(--chic-space-4);
+  border: 0;
+  border-block-start: 1px solid var(--chic-border);
+}
+
+:where(blockquote) {
+  margin-inline: 0;
+  padding: var(--chic-space-3) var(--chic-space-4);
+  border-inline-start: 3px solid var(--chic-accent);
+  background: var(--chic-subtle);
+}
+
+:where(blockquote > :last-child) {
+  margin-block-end: 0;
+}
+
+:where(code, kbd, samp, pre) {
+  font-family: var(--chic-font-mono);
+}
+
+:where(code, kbd, samp) {
+  padding: 0.2em 0.4em;
+  border-radius: var(--chic-radius);
+  background: var(--chic-subtle);
+  font-size: 0.9em;
+}
+
+:where(kbd) {
+  border: 1px solid var(--chic-control-border);
+}
+
+:where(pre) {
+  max-inline-size: 100%;
+  overflow: auto;
+  padding: var(--chic-space-3);
+  border: 1px solid var(--chic-border);
+  border-radius: var(--chic-radius);
+  background: var(--chic-subtle);
+}
+
+:where(pre code) {
+  padding: 0;
   background: transparent;
+  font-size: inherit;
 }
 
-button:hover {
-  color: #fff;
-  background: #243b32;
+:where(figure) {
+  margin-inline: 0;
 }
 
-:focus-visible {
-  outline: 3px solid #b4512b;
-  outline-offset: 4px;
+:where(img, video, svg) {
+  max-inline-size: 100%;
+  height: auto;
 }
 
-details {
-  padding-block: 1rem;
-  border-block: 1px solid var(--rule);
+:where(audio) {
+  max-inline-size: 100%;
 }
 
-summary {
-  cursor: pointer;
+:where(figcaption, caption) {
+  color: var(--chic-muted);
+}
+
+:where(button, input, select, textarea) {
+  max-inline-size: 100%;
+  font: inherit;
+  color: inherit;
+}
+
+/* Keep native arrows, calendar pickers, checks, and range behavior. */
+:where(
+  input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="color"],
+    [type="file"],
+    [type="button"],
+    [type="submit"],
+    [type="reset"],
+    [type="image"],
+    [type="hidden"]
+  ),
+  select,
+  textarea
+) {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  margin-block-end: var(--chic-space-3);
+  padding: 0.75rem var(--chic-space-3);
+  border: 1px solid var(--chic-control-border);
+  border-radius: var(--chic-radius);
+  background-color: var(--chic-surface);
+}
+
+:where(textarea) {
+  min-block-size: 7rem;
+  resize: vertical;
+}
+
+:where(input[type="checkbox"], input[type="radio"]) {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin-inline: 0 var(--chic-space-2);
+  vertical-align: middle;
+}
+
+:where(input[type="range"]) {
+  inline-size: 100%;
+  margin-block: var(--chic-space-2) var(--chic-space-3);
+}
+
+:where(input[type="file"], input[type="color"]) {
+  margin-block-end: var(--chic-space-3);
+}
+
+:where(label, legend) {
+  display: block;
+  margin-block-end: var(--chic-space-2);
   font-weight: 600;
 }
 
-footer {
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--rule);
+:where(label:has(input[type="checkbox"], input[type="radio"])) {
+  min-block-size: 2.75rem;
+  padding-block: var(--chic-space-2);
+  font-weight: 400;
+}
+
+:where(fieldset) {
+  min-inline-size: 0;
+  margin-inline: 0;
+  padding: var(--chic-space-3);
+  border: 1px solid var(--chic-border);
+  border-radius: var(--chic-radius);
+}
+
+:where(legend) {
+  padding-inline: var(--chic-space-2);
+}
+
+:where(input, select, textarea)::placeholder {
+  color: var(--chic-muted);
+  opacity: 1;
+}
+
+:where(input, select, textarea):where([aria-invalid="true"], :user-invalid) {
+  border-color: var(--chic-error);
+  border-inline-start-width: 3px;
+}
+
+:where(input, select, textarea) + :where(small) {
+  display: block;
+  margin-block: -0.5rem var(--chic-space-3);
+  color: var(--chic-muted);
+}
+
+:where(input[readonly], textarea[readonly]) {
+  background-color: var(--chic-subtle);
+}
+
+:where(button, input[type="button"], input[type="submit"], input[type="reset"]) {
+  display: inline-block;
+  min-block-size: 2.75rem;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--chic-accent);
+  border-radius: var(--chic-radius);
+  background: var(--chic-accent);
+  color: var(--chic-on-accent);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+}
+
+:where(button.chic-outline, input.chic-outline, button[type="reset"], input[type="reset"]) {
+  color: var(--chic-accent);
+  background: transparent;
+}
+
+:where(button, input[type="button"], input[type="submit"], input[type="reset"]):where(
+  :hover:not(:disabled)
+) {
+  color: var(--chic-on-accent);
+  background: var(--chic-accent-hover);
+  border-color: var(--chic-accent-hover);
+}
+
+:where(button, input, select, textarea):disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+:where(details) {
+  padding-block: var(--chic-space-3);
+  border-block: 1px solid var(--chic-border);
+}
+
+:where(summary) {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:where(details[open] > summary) {
+  margin-block-end: var(--chic-space-3);
+}
+
+:where(details > :last-child:not(summary)) {
+  margin-block-end: 0;
+}
+
+:where(table) {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+:where(caption) {
+  padding-block-end: var(--chic-space-2);
+  text-align: start;
+}
+
+:where(th, td) {
+  padding: 0.75rem;
+  border-block-end: 1px solid var(--chic-border);
+  vertical-align: top;
+}
+
+:where(thead th) {
+  border-block-end-width: 2px;
+}
+
+:where(tbody tr:nth-child(even)) {
+  background: var(--chic-subtle);
+}
+
+:where(progress) {
+  inline-size: 100%;
+  block-size: 0.75rem;
+  vertical-align: middle;
+}
+
+/* Preserve the browser's indeterminate indicator; only skin known values. */
+:where(progress[value]) {
+  appearance: none;
+  border: 0;
+  border-radius: var(--chic-radius);
+  background: var(--chic-subtle);
+  color: var(--chic-accent);
+}
+
+:where(progress[value])::-webkit-progress-bar {
+  border-radius: var(--chic-radius);
+  background: var(--chic-subtle);
+}
+
+:where(progress[value])::-webkit-progress-value {
+  border-radius: var(--chic-radius);
+  background: var(--chic-accent);
+}
+
+:where(progress[value])::-moz-progress-bar {
+  border-radius: var(--chic-radius);
+  background: var(--chic-accent);
+}
+
+/* Layout and decorative treatments are opt-in, never inferred from article/section. */
+.chic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--chic-space-4);
+}
+
+.chic-grid > * {
+  min-inline-size: 0;
+}
+
+.chic-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--chic-space-2);
+}
+
+.chic-card {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--chic-border);
+  border-block-start: 2px solid var(--chic-accent);
+  border-radius: var(--chic-radius);
+  background: var(--chic-surface);
+}
+
+.chic-card > :last-child {
+  margin-block-end: 0;
+}
+
+/* The playground's editorial heading is not a global h1 rule. */
+.chic-intro {
+  margin-block-end: var(--chic-space-5);
+}
+
+.chic-intro h1 {
+  max-inline-size: 13ch;
+  margin-block: 1.25rem;
+  font-family: Georgia, serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.chic-intro p {
+  max-inline-size: 58ch;
+  font-size: 1.125rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--chic-focus);
+  outline-offset: 4px;
+}
+
+[hidden]:not([hidden="until-found"]) {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  :where(progress[value]) {
+    appearance: auto;
+  }
+
+  :focus-visible {
+    outline-color: Highlight;
+  }
 }
