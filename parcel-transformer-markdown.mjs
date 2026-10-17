@@ -21,6 +21,7 @@ export default new Transformer({
       <a href="./index.html">Chic CSS</a>
       <nav aria-label="Main navigation">
         <a href="./index.html">Playground</a> / <a href="./markdown.md" aria-current="page">Markdown</a>
+        / <a href="./variants.html">Variants</a>
       </nav>
     </header>
     <main>${content}</main>

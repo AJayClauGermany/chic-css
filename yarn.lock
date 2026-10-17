@@ -4,10 +4,17 @@
   },
   "project": {
     "workspaces": {
-      "chic-css": "2d64ad21eff750432f34caaec3556a2c6a343120994af1ccc07c73be6e86d8445d97a62e8a75b3bda9e43a5b03690a15f3d2ff03c080ed67bbd5089312ad9515"
+      "chic-css": "8c12255665462f8137324e94956358c8340859b1ffb52c4440101c889ea78caa654ba36c387b9d79aa7263e71549ff8d4c71d42a30c7b4b2ac05b7a152c9f0bb"
     }
   },
   "entries": {
+    "@adobe/css-tools@npm:~4.3.3": {
+      "checksum": "804e173ea1975d46658e401bb83e522bfbbb24f51481c6f345348d624d3b050eb8e261cd8ec0618dfc4da1e3fca5db5fbc2dbe2f7c75f62071f501d4f867f5d6",
+      "resolution": {
+        "resolution": "@adobe/css-tools@npm:4.3.3",
+        "version": "4.3.3"
+      }
+    },
     "@avh4/elm-format-darwin-arm64@npm:0.8.8-1": {
       "checksum": null,
       "resolution": {
@@ -1706,6 +1713,18 @@
         }
       }
     },
+    "@parcel/transformer-less@npm:2.16.4": {
+      "checksum": "2011b01fad673b7a2e0e838919810bf8f62a67515092bb4481505095a07458c49dbc66c7af71582aea2c0d14ed2d8a7325c6ba531b9e4c88f03a5f6540efbe9b",
+      "resolution": {
+        "resolution": "@parcel/transformer-less@npm:2.16.4",
+        "version": "2.16.4",
+        "dependencies": {
+          "@parcel/plugin": "2.16.4",
+          "@parcel/source-map": "^2.1.1",
+          "less": "^4.3.0"
+        }
+      }
+    },
     "@parcel/transformer-node@npm:2.16.4": {
       "checksum": "25acea01d21b21b2aad1c68ae6344230f795a0675b49f634c90ceb1e9b1665aaea5f6aa03bea1f2067a8a78fb089fea08ec4fb792130cc5b3392863e2b1a90b4",
       "resolution": {
@@ -1767,6 +1786,30 @@
         }
       }
     },
+    "@parcel/transformer-sass@npm:2.16.4": {
+      "checksum": "604023e88e56596437c09ae878b0a801008d0e4084441c3b04622a76e78069ecd3f17f9731fbc525db0b536297af6884a392f2c676837dc475fc04d8a3b68d1d",
+      "resolution": {
+        "resolution": "@parcel/transformer-sass@npm:2.16.4",
+        "version": "2.16.4",
+        "dependencies": {
+          "@parcel/plugin": "2.16.4",
+          "@parcel/source-map": "^2.1.1",
+          "sass": "^1.88.0"
+        }
+      }
+    },
+    "@parcel/transformer-stylus@npm:2.16.4": {
+      "checksum": "849dbf0d0d24d80c1f9d9c3c1d921243997c911fbb0e9e2f9ffdc39a9ef4ebd67cdd8f64f3a831f2361433713876ad74d64dbfb4915cba088d53847b8b34229a",
+      "resolution": {
+        "resolution": "@parcel/transformer-stylus@npm:2.16.4",
+        "version": "2.16.4",
+        "dependencies": {
+          "@parcel/plugin": "2.16.4",
+          "@parcel/utils": "2.16.4",
+          "stylus": "^0.63.0"
+        }
+      }
+    },
     "@parcel/transformer-svg@npm:2.16.4": {
       "checksum": "0202f38ffeb379ecbfb48add6f43ac5d733fa6d4cc8f52e0807eef063f9f3ec38f3218d67bb6a33d8379979f85e03907264f30099e1ec79bf0be613589ade819",
       "resolution": {
@@ -1820,7 +1863,7 @@
         }
       }
     },
-    "@parcel/watcher@npm:^2.0.7": {
+    "@parcel/watcher@npm:^2.0.7, @parcel/watcher@npm:^2.4.1": {
       "checksum": "9b2cdf5fda1a5004064df367cef0b143d1507bc9b1b3da21450e48f57ec177c21bf43043d2b69cb50690366d9527a413a0b29c6dd0661b8b45739cdf28b03059",
       "resolution": {
         "resolution": "@parcel/watcher@npm:2.6.0",
@@ -2696,6 +2739,16 @@
         ]
       }
     },
+    "chokidar@npm:^5.0.0": {
+      "checksum": "6d65f8cd9bb312f415d9303473e08a634e893f5d4fd686c5c9448f5146df11811b4f41b2f8d715677f8b9d480f66643b109e3916ca1d326b3f66a9f76d9b7a0b",
+      "resolution": {
+        "resolution": "chokidar@npm:5.0.0",
+        "version": "5.0.0",
+        "dependencies": {
+          "readdirp": "^5.0.0"
+        }
+      }
+    },
     "chownr@npm:^3.0.0": {
       "checksum": "dc3e775a29261ccd3c18b9a17e9d4810cb940abda2b37f093ca882407b3c0598abd0015357d9a0ef23b2fecafe91dec96269de12083d4d6763e30d6321541eeb",
       "resolution": {
@@ -2803,6 +2856,16 @@
         "version": "0.0.1"
       }
     },
+    "copy-anything@npm:^3.0.5": {
+      "checksum": "1333e677036012452bbd415a61c6d6e803653afbee64e582baaef79ce1f8031bdd228de46fe3a9f7464a969a01ce6882feac1e3d854a5a55bd06c1fc56e171d3",
+      "resolution": {
+        "resolution": "copy-anything@npm:3.0.5",
+        "version": "3.0.5",
+        "dependencies": {
+          "is-what": "^4.1.8"
+        }
+      }
+    },
     "cosmiconfig@npm:^9.0.2": {
       "checksum": "eda6192c45e171a1e4eb09849caac46e267f98cdf29f0bf59d704c72507301e54c025bfb1c3d97e0a4d376dde289836c1d0627fbdab94141b30ae061b5ec2ce7",
       "resolution": {
@@ -2883,6 +2946,26 @@
       "resolution": {
         "resolution": "cssesc@npm:3.0.0",
         "version": "3.0.0"
+      }
+    },
+    "debug@npm:2": {
+      "checksum": "7c4f70df23eb8dc8daa57f7d66f056e4204b0dc60fe3be2beb6b6b25489e297660334e214e0a40e9fcec4e63c59c1e68edf0abdca5ab527986e12524f4a2e7a9",
+      "resolution": {
+        "resolution": "debug@npm:2.6.9",
+        "version": "2.6.9",
+        "dependencies": {
+          "ms": "2.0.0"
+        }
+      }
+    },
+    "debug@npm:^3.2.6": {
+      "checksum": "9711b622ba8d842f2810e8e138cf4e24e3879549290818d78edc7dd7f2b7b819f5cb433ffb9729e71e3b6918f126da694f449b1e547fc0a6f4636cc52bedb8fe",
+      "resolution": {
+        "resolution": "debug@npm:3.2.7",
+        "version": "3.2.7",
+        "dependencies": {
+          "ms": "^2.1.1"
+        }
       }
     },
     "debug@npm:^4.1.1, debug@npm:^4.3.2, debug@npm:^4.4.3": {
@@ -3092,6 +3175,16 @@
       "resolution": {
         "resolution": "env-paths@npm:2.2.1",
         "version": "2.2.1"
+      }
+    },
+    "errno@npm:^0.1.1": {
+      "checksum": "1a9586411a9735989a9d7d21ca01fd3c53d767f7a5fc8df58f92bbf835f3c569f66247cb7ef08fe14eb5e9e619cb45719e8d135e31da7c49e7a3d35643c5cb23",
+      "resolution": {
+        "resolution": "errno@npm:0.1.8",
+        "version": "0.1.8",
+        "dependencies": {
+          "prr": "~1.0.1"
+        }
       }
     },
     "error-ex@npm:^1.3.1": {
@@ -3421,7 +3514,7 @@
         }
       }
     },
-    "graceful-fs@npm:^4.2.11, graceful-fs@npm:^4.2.6, graceful-fs@npm:~4.2.0": {
+    "graceful-fs@npm:^4.1.2, graceful-fs@npm:^4.2.11, graceful-fs@npm:^4.2.6, graceful-fs@npm:~4.2.0": {
       "checksum": "6ceec34498986a588226b4358cc8fa3d0132f391cd2fce25c4984059b6e2c80b651f0e7ec9c150197047f55f296209895393e2912667ef27c61c3fdcad81fc37",
       "resolution": {
         "resolution": "graceful-fs@npm:4.2.11",
@@ -3491,6 +3584,26 @@
         }
       }
     },
+    "iconv-lite@npm:^0.4.4": {
+      "checksum": "065dcbe85979312609df7ae13fdc9972e33cbbc1a8132fae53efe9a34d857ddb218be94cb0a463196acccd4d78bdf5e730b42eb6f7e69b4e95537dc50b0873d5",
+      "resolution": {
+        "resolution": "iconv-lite@npm:0.4.24",
+        "version": "0.4.24",
+        "dependencies": {
+          "safer-buffer": ">= 2.1.2 < 3"
+        }
+      }
+    },
+    "iconv-lite@npm:^0.6.3": {
+      "checksum": "e347ae3a6f945da726f7539881b66eee9ac0c968cd41e2ab0b806614dbd2748c44e5573c51656d18332b9de3d15cf7a683f787aaf6ba488ae6fc373d496faa53",
+      "resolution": {
+        "resolution": "iconv-lite@npm:0.6.3",
+        "version": "0.6.3",
+        "dependencies": {
+          "safer-buffer": ">= 2.1.2 < 3.0.0"
+        }
+      }
+    },
     "ieee754@npm:^1.1.13": {
       "checksum": "b635744c4a9ff424e48a031796e90a5d5a70c9a3f382ad1f0ec5efe75754fd24efdefb980d674cfbf41e2f06c85317938c0e5c9ea11e732fdedf6dff40b18773",
       "resolution": {
@@ -3503,6 +3616,13 @@
       "resolution": {
         "resolution": "ignore@npm:7.0.10",
         "version": "7.0.10"
+      }
+    },
+    "immutable@npm:^5.1.5": {
+      "checksum": "5f580007e008633aa615aa16ff512933b9bde393dd1b5c15cdf679ba6126f1f5592c76f378f9f81bff6fb8394c3e1cd7f616f843225c99a2c3e6cc105973d75f",
+      "resolution": {
+        "resolution": "immutable@npm:5.1.9",
+        "version": "5.1.9"
       }
     },
     "import-fresh@npm:^3.3.0": {
@@ -3624,6 +3744,13 @@
         "version": "0.1.0"
       }
     },
+    "is-what@npm:^4.1.8": {
+      "checksum": "fc192cd71afe68fd4a13061f02e36563c6e7c201efad2b588e288db210905f66ad6169a2d69da39767ac98225b14ba9f371dbf5dbbed4b72092a55f36b3f939b",
+      "resolution": {
+        "resolution": "is-what@npm:4.1.16",
+        "version": "4.1.16"
+      }
+    },
     "isexe@npm:^2.0.0": {
       "checksum": "9628fe7df8da4d4e724e407a1e8e80ab370fef515b857a1e53ee8951679483362afbd05e0c49a9b9a07da221d08f346fde02f3c162633a1c729d2e64c111ae40",
       "resolution": {
@@ -3722,6 +3849,33 @@
       "resolution": {
         "resolution": "known-css-properties@npm:0.37.0",
         "version": "0.37.0"
+      }
+    },
+    "less@npm:4.9.1, less@npm:^4.3.0": {
+      "checksum": "e98f0987b39ae4c305ec7586f53b975463978b32cf8acbefebe4365a3225e1e5cc037ff741b58c6075b879d9a680d3231bdf5deb2e398d81b68850435ab37c09",
+      "resolution": {
+        "resolution": "less@npm:4.9.1",
+        "version": "4.9.1",
+        "dependencies": {
+          "copy-anything": "^3.0.5",
+          "errno": "^0.1.1",
+          "graceful-fs": "^4.1.2",
+          "make-dir": "^5.1.0",
+          "mime": "^1.4.1",
+          "needle": "^3.1.0",
+          "parse-node-version": "^1.0.1",
+          "probe-image-size": "^7.2.3",
+          "source-map": "~0.6.0"
+        },
+        "optionalDependencies": [
+          "errno",
+          "graceful-fs",
+          "make-dir",
+          "mime",
+          "needle",
+          "probe-image-size",
+          "source-map"
+        ]
       }
     },
     "lightningcss@npm:^1.30.1": {
@@ -3988,6 +4142,13 @@
         "version": "4.18.1"
       }
     },
+    "lodash.merge@npm:^4.6.2": {
+      "checksum": "91a24fc6e9f7468842e562898b9c409ddf3ec2acd00d10ddcbeb860fa9aa239eb11853072ecf1246098da1033c0e52d994be5987a21972210d0beee23210dab5",
+      "resolution": {
+        "resolution": "lodash.merge@npm:4.6.2",
+        "version": "4.6.2"
+      }
+    },
     "lodash.sortedlastindex@npm:^4.1.0": {
       "checksum": "fcf1e43878e6c46401ab357e15738a52a1e192bd64b94703b5cdf67bdffde9d52e72095a4d2676f510a39544c8a3a2dec7ebbbd9caa616733f81175b13c54744",
       "resolution": {
@@ -4018,6 +4179,13 @@
       "resolution": {
         "resolution": "lowercase-keys@npm:2.0.0",
         "version": "2.0.0"
+      }
+    },
+    "make-dir@npm:^5.1.0": {
+      "checksum": "a6bacb333d45784156998eec09a678dd950663b49156a5f9ed52f1af93d6699d7b59c1e07da0f1e455939b5b959c3cf923be4092f2ce009afc5e416987e8d60a",
+      "resolution": {
+        "resolution": "make-dir@npm:5.1.0",
+        "version": "5.1.0"
       }
     },
     "marked@npm:18.0.14": {
@@ -4064,6 +4232,13 @@
           "braces": "^3.0.3",
           "picomatch": "^2.3.1"
         }
+      }
+    },
+    "mime@npm:^1.4.1": {
+      "checksum": "e81f67c2c0df7aa7ea516043ed9069969012b8bcf087a374eab8528f50b9c231b9fa63eb2e25632a6bfb1d9fe967abe0144974fbee81a81edfa04bc2fc2be106",
+      "resolution": {
+        "resolution": "mime@npm:1.6.0",
+        "version": "1.6.0"
       }
     },
     "mimic-fn@npm:^2.1.0": {
@@ -4131,7 +4306,14 @@
         }
       }
     },
-    "ms@npm:^2.1.3": {
+    "ms@npm:2.0.0": {
+      "checksum": "428f4f616dcfd136a1c573f140f98a653c8a6be88d9e7d7cd966f8aa9affe2b8d369cbeea98df7fd345fff289a622eb99308179f1d810abddc1c9c0d9248a63d",
+      "resolution": {
+        "resolution": "ms@npm:2.0.0",
+        "version": "2.0.0"
+      }
+    },
+    "ms@npm:^2.1.1, ms@npm:^2.1.3": {
       "checksum": "6bbb3b34df198b189cdd89fd4374e887ce8884ffe478d2bc7f0f5c9041fe8112521c67a0c5984d6a04810755d46a9bf89a514ac9776c5828cba207bcd8802892",
       "resolution": {
         "resolution": "ms@npm:2.1.3",
@@ -4181,6 +4363,29 @@
       "resolution": {
         "resolution": "nanoid@npm:3.3.19",
         "version": "3.3.19"
+      }
+    },
+    "needle@npm:^2.5.2": {
+      "checksum": "1c67983bc6a4b16c6bc38761ef354c44838b0c21e57625b228190cd37a9202254a6f25f6e07039bf50e8d8439c98100e6279e224da4bb9ee6aa85ec4a3fb0d01",
+      "resolution": {
+        "resolution": "needle@npm:2.9.1",
+        "version": "2.9.1",
+        "dependencies": {
+          "debug": "^3.2.6",
+          "iconv-lite": "^0.4.4",
+          "sax": "^1.2.4"
+        }
+      }
+    },
+    "needle@npm:^3.1.0": {
+      "checksum": "d37dbe534b119fcbcfe1e8123054a41733d2ecc89756296dd2657e65b02037445cb63d1909a74872ff571e389f4ac5630bec33d4cedafd268fd7c00d33c2088c",
+      "resolution": {
+        "resolution": "needle@npm:3.5.0",
+        "version": "3.5.0",
+        "dependencies": {
+          "iconv-lite": "^0.6.3",
+          "sax": "^1.2.4"
+        }
       }
     },
     "nice-try@npm:^1.0.4": {
@@ -4477,6 +4682,13 @@
         }
       }
     },
+    "parse-node-version@npm:^1.0.1": {
+      "checksum": "20fea52efc7c3d4b18fc205b59fb16133c68f1743df5e7dc7979e621fbb098fa1d41973efb215b335e85caf7c37f636072a3a38c25a7b943470ba81fb707c86d",
+      "resolution": {
+        "resolution": "parse-node-version@npm:1.0.1",
+        "version": "1.0.1"
+      }
+    },
     "path-exists@npm:^4.0.0": {
       "checksum": "b1e6e3f161c1d73a98ba4716e29aa2a8ac662f402c3cc1cd2a7f62a894c8c9d63c89dfcaef61b016d19e219194a384336b3994552bd77e77822f4d1bbf34a402",
       "resolution": {
@@ -4582,7 +4794,7 @@
         }
       }
     },
-    "postcss-selector-parser@npm:^7.1.5, postcss-selector-parser@npm:^7.1.6": {
+    "postcss-selector-parser@npm:7.1.6, postcss-selector-parser@npm:^7.1.5, postcss-selector-parser@npm:^7.1.6": {
       "checksum": "7aa1f8b45b58dc943af81a5cbc2eae846e50d1f9d2866d1bfd2e9556c33c7a3c6ade8bc62a38a74dbf77d5b41a93c54ace21b5643f7a5266d3ff7a87322b9fa0",
       "resolution": {
         "resolution": "postcss-selector-parser@npm:7.1.6",
@@ -4607,11 +4819,23 @@
         }
       }
     },
-    "postcss-value-parser@npm:^4.2.0": {
+    "postcss-value-parser@npm:4.2.0, postcss-value-parser@npm:^4.2.0": {
       "checksum": "0bfec051da8ef52017f473a4fef71204f2faa2dbc9b56179101dd080577c65d3676b8fa0216e0075f4542d36c3ef94fdaf94a66f296c4c5d3858e568bb7cc9c0",
       "resolution": {
         "resolution": "postcss-value-parser@npm:4.2.0",
         "version": "4.2.0"
+      }
+    },
+    "probe-image-size@npm:^7.2.3": {
+      "checksum": "098b48d8609a1e5d79da7551682e9f53bb6a938538f4b49fa33b6f24de3d6d6fe4cbc5f860005ef533274771e83a10080bca7cae3e664a401a12cd2788043fd2",
+      "resolution": {
+        "resolution": "probe-image-size@npm:7.4.0",
+        "version": "7.4.0",
+        "dependencies": {
+          "lodash.merge": "^4.6.2",
+          "needle": "^2.5.2",
+          "stream-parser": "~0.3.1"
+        }
       }
     },
     "proc-log@npm:^7.0.0": {
@@ -4630,6 +4854,13 @@
           "kleur": "^3.0.3",
           "sisteransi": "^1.0.5"
         }
+      }
+    },
+    "prr@npm:~1.0.1": {
+      "checksum": "0f1ab7fd1b171c49fdbff0ec765a9084226fcd500a2aba2a801f7e225994d4e1b4502c4f8f0567248db8e98cc683b81b5ff23fe40b1aff9f78998374978ffe4d",
+      "resolution": {
+        "resolution": "prr@npm:1.0.1",
+        "version": "1.0.1"
       }
     },
     "pump@npm:^3.0.0": {
@@ -4684,6 +4915,13 @@
           "string_decoder": "^1.1.1",
           "util-deprecate": "^1.0.1"
         }
+      }
+    },
+    "readdirp@npm:^5.0.0": {
+      "checksum": "64db7381648f23ccfa717d8d34cdb0b990396487f060f8566eda0bd28a6702345c9f695f7b1c7f480ad20d992e8b33d0c4a99c26f33a3405cc60c909f35385f2",
+      "resolution": {
+        "resolution": "readdirp@npm:5.1.1",
+        "version": "5.1.1"
       }
     },
     "readdirp@npm:~3.6.0": {
@@ -4779,11 +5017,34 @@
         "version": "5.2.1"
       }
     },
-    "safer-buffer@npm:^2.1.2": {
+    "safer-buffer@npm:>= 2.1.2 < 3, safer-buffer@npm:>= 2.1.2 < 3.0.0, safer-buffer@npm:^2.1.2": {
       "checksum": "58de357e9e57672d158dd46851abe1f83c9020f0d0a48e1277478e3ac7269cbc1fafaabbc5d166f12f799f9b1c7be437b0fc54d4e0b7fd0053b026f975449755",
       "resolution": {
         "resolution": "safer-buffer@npm:2.1.2",
         "version": "2.1.2"
+      }
+    },
+    "sass@npm:1.105.1, sass@npm:^1.88.0": {
+      "checksum": "3ca2a84c97a93c0f5a9af6ef5c0c86d7c39d9e063238cc97cdea7b7223d7ceec4ff8487a8fc326906bd4c2c0d690a3c76b1298313129ed059cccabdb48552c30",
+      "resolution": {
+        "resolution": "sass@npm:1.105.1",
+        "version": "1.105.1",
+        "dependencies": {
+          "@parcel/watcher": "^2.4.1",
+          "chokidar": "^5.0.0",
+          "immutable": "^5.1.5",
+          "source-map-js": ">=0.6.2 <2.0.0"
+        },
+        "optionalDependencies": [
+          "@parcel/watcher"
+        ]
+      }
+    },
+    "sax@npm:^1.2.4": {
+      "checksum": "84c432b9438efcc1cc3e94c20aafd9769530dfe580e32d86623b3465fa8b1c832528da740f69eeba780bbda5ad3ac8d98570d533e373c9c466980b18d7d162cc",
+      "resolution": {
+        "resolution": "sax@npm:1.6.1",
+        "version": "1.6.1"
       }
     },
     "sax@npm:~1.2.4": {
@@ -4791,6 +5052,13 @@
       "resolution": {
         "resolution": "sax@npm:1.2.4",
         "version": "1.2.4"
+      }
+    },
+    "sax@npm:~1.3.0": {
+      "checksum": "e6a304591f5b1dd475d3547302fa7a437da5d01249ec8b167afae2d81b3c702f552f9681495f8f5b91c8150d6153458e13007c1bea6225196c1cb81d579f7776",
+      "resolution": {
+        "resolution": "sax@npm:1.3.0",
+        "version": "1.3.0"
       }
     },
     "semver@npm:^5.5.0": {
@@ -4881,7 +5149,7 @@
         }
       }
     },
-    "source-map@npm:^0.6.0, source-map@npm:^0.6.1": {
+    "source-map@npm:^0.6.0, source-map@npm:^0.6.1, source-map@npm:~0.6.0": {
       "checksum": "c8417e7444767c46aa16ef45629bf2e701dea125646657bec0f85c9fcb07963720d74f2cb67bfa69245c8b7a0f6883255ef900d257999cc61a128f46dc5cc8fe",
       "resolution": {
         "resolution": "source-map@npm:0.6.1",
@@ -4893,6 +5161,13 @@
       "resolution": {
         "resolution": "source-map@npm:0.7.6",
         "version": "0.7.6"
+      }
+    },
+    "source-map-js@npm:>=0.6.2 <2.0.0": {
+      "checksum": "87e03b74effc8118d1c868a558e119a0ff2c5f5b6ec4e682378cebbfece8aff28167a8509cddbf413d6ce9bf50d6ed179e2870cbd963955a9b383087d1fc8e5e",
+      "resolution": {
+        "resolution": "source-map-js@npm:1.2.2",
+        "version": "1.2.2"
       }
     },
     "source-map-js@npm:^1.2.1": {
@@ -4921,6 +5196,16 @@
         "dependencies": {
           "buffer-from": "^1.0.0",
           "source-map": "^0.6.0"
+        }
+      }
+    },
+    "stream-parser@npm:~0.3.1": {
+      "checksum": "44549a0efde2b0784d6b4bfad324f4665e3700c40b05ea41524a4febe3c522a43d12b62c1653fff2e77fbbe3bb51978af7897c7b2b12d078845c36c50f0de7b3",
+      "resolution": {
+        "resolution": "stream-parser@npm:0.3.1",
+        "version": "0.3.1",
+        "dependencies": {
+          "debug": "2"
         }
       }
     },
@@ -5101,6 +5386,20 @@
         },
         "peerDependencies": {
           "stylelint": "^16.8.2 || ^17.0.0"
+        }
+      }
+    },
+    "stylus@npm:0.63.0, stylus@npm:^0.63.0": {
+      "checksum": "4c9de7b0485a3b15af6b40101dfe48b8042d4e4c4106beb94e859454a52c7438e39bf4fad181b6676eaa56296109332e71ed9a09f281b16c82aaa76f326ba93d",
+      "resolution": {
+        "resolution": "stylus@npm:0.63.0",
+        "version": "0.63.0",
+        "dependencies": {
+          "@adobe/css-tools": "~4.3.3",
+          "debug": "^4.3.2",
+          "glob": "^7.1.6",
+          "sax": "~1.3.0",
+          "source-map": "^0.7.3"
         }
       }
     },

@@ -35,6 +35,8 @@ view count =
                 [ a [ href "./", attribute "aria-current" "page" ] [ text "Playground" ]
                 , text " / "
                 , a [ href "./markdown.html" ] [ text "Markdown" ]
+                , text " / "
+                , a [ href "./variants.html" ] [ text "Variants" ]
                 ]
             , small [] [ text "A work in progress / 001" ]
             ]

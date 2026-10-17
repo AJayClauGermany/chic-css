@@ -28,5 +28,5 @@
 
 ### Extra
 
-- SCSS/Less/Stylus are not used by the app yet, but Stylelint is configured for them. Keep parser-specific rule exceptions scoped to those file extensions. This does not configure Parcel preprocessor compilation.
+- SCSS/Less/Stylus experiments live in `src/variants/`, with one native configuration file per language and `src/styles.css` as their shared core. Keep parser-specific rule exceptions scoped to those file extensions. Parcel's official transformers compile the comparison page; `yarn build:styles` emits standalone CSS and `yarn compare:styles --strict` checks default parity.
 - Oxfmt formats SCSS and Less, but not Stylus. Use `postcss-styl` for Stylus lint parsing; `stylelint-stylus` currently does not support Stylelint 17.

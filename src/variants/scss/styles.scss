@@ -1,0 +1,13 @@
+@use "sass:meta";
+@use "config";
+
+// Reuse the native CSS core instead of maintaining a second set of selectors.
+@include meta.load-css("../../styles.css");
+
+:root {
+  color-scheme: config.$color-scheme;
+
+  @each $name, $value in config.$tokens {
+    --chic-#{$name}: #{meta.inspect($value)};
+  }
+}
