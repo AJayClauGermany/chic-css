@@ -3,7 +3,7 @@
 ## Tech
 
 - Vanilla Browser CSS: Focus on modern (latest 3 release) of CSS
-- Node 24 LTS and Yarn Next 6 (Rust rewrite, currently a preview): Exact versions are pinned in `mise.toml`; keep Yarn aligned with `package.json`. Do not replace it with Yarn 4 or Corepack.
+- Node 24 LTS and Yarn 4: Exact versions are pinned in `mise.toml`; keep Yarn aligned with `package.json`. Yarn 4 is the baseline; Yarn 6 (Rust rewrite) is a later upgrade target, so avoid Yarn-4-only features that would block it. Do not use Corepack.
 - Parcel 3 (alpha): Extend the default configuration. Local plugins in `.parcelrc` cover gaps in the alpha (Markdown shell, Stylus, CSS license notice); keep them small. Parcel 3 has no Elm transformer: `scripts/elm.mjs` compiles Elm to the ignored `src/generated/elm.js`. Elm is being phased out; do not build new features on this bridge. Plugins run in QuickJS: no child processes, network, or `setTimeout`.
 - Elm 0.19.1: Installed locally through Yarn, with application dependencies in `elm.json`.
 
@@ -16,7 +16,7 @@
 
 ## Development
 
-- Setup: `mise trust`, `mise install`, `mise exec -- yarn switch trust --set true "$PWD"`, then `mise exec -- yarn install --immutable`.
+- Setup: `mise trust`, `mise install`, then `mise exec -- yarn install --immutable`.
 - Run: `mise exec -- yarn dev`.
 - Validate changes: `mise exec -- yarn check` and `mise exec -- yarn build`.
 - Format project files: `mise exec -- yarn format` (Oxfmt plus elm-format for `src/` and `review/src/`). Check without writing with `mise exec -- yarn format:check`.
@@ -24,7 +24,7 @@
 - Keep styles in `src/styles.css`, UI and state in `src/Main.elm`, and JavaScript limited to bootstrapping where possible.
 - Prefer semantic HTML and browser-native interactions before adding application state or utility classes.
 - Commit `yarn.lock`; do not commit generated output or dependency caches.
-- Yarn 6 disables dependency install scripts by default. Allow required scripts individually through `dependenciesMeta` in `package.json` rather than enabling all scripts.
+- Yarn disables dependency install scripts by default (`enableScripts: false`). Allow required scripts individually through `dependenciesMeta` in `package.json` rather than enabling all scripts.
 
 ### Extra
 
