@@ -1,5 +1,6 @@
 // Parcel 3 has no Elm transformer, and its plugins cannot start the Elm compiler.
 // Compile Elm here and hand Parcel a plain ES module at src/generated/elm.js.
+// Temporary: delete this script once the playground moves off Elm (see README).
 import { spawn } from "node:child_process";
 import { watch } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";

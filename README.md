@@ -104,6 +104,8 @@ Parcel extends its default configuration with one local Markdown transformer in 
 
 Parcel 3 has no Elm support, and its plugins cannot start the Elm compiler. `scripts/elm.mjs` runs `elm make`, wraps the output as an ES module in the ignored `src/generated/elm.js`, and `src/main.js` imports it. Production builds use `--optimize` and Elm's recommended Terser settings. `yarn dev` and `yarn build` run this step first.
 
+This Elm bridge is temporary: the playground is planned to move off Elm. When it does, remove `scripts/elm.mjs`, the `src/generated/` ignore entry, and the `terser` dependency, and change `dev`/`build` back to plain `parcel serve`/`parcel build` with the same entries. Also remove the Elm tooling: `elm`, `elm-format`, `elm-review`, their `dependenciesMeta`, `elm.json`, `review/`, `elm-stuff/`, and the Elm steps in `check`, `format`, and `lint`.
+
 Parcel 3 drops `/*! */` comments from CSS, so `parcel-optimizer-license.mjs` restores the upstream MIT notice from `src/styles.css` at the top of each CSS bundle. Parcel 3 runs these local plugins in an embedded QuickJS runtime, not Node. A Yarn `packageExtensions` entry in `.yarnrc.yml` keeps `debug` (used by Stylus) on CommonJS `supports-color` 7, because the ESM release fails to load there. Yarn uses `node_modules` for straightforward integration with the compiler and bundler. Browser targets cover the latest three releases of Chrome, Edge, Firefox, Safari, and iOS Safari.
 
 ## Formatting and Linting

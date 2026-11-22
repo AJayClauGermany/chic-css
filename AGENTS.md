@@ -4,7 +4,7 @@
 
 - Vanilla Browser CSS: Focus on modern (latest 3 release) of CSS
 - Node 24 LTS and Yarn Next 6 (Rust rewrite, currently a preview): Exact versions are pinned in `mise.toml`; keep Yarn aligned with `package.json`. Do not replace it with Yarn 4 or Corepack.
-- Parcel 3 (alpha): Extend the default configuration. Local plugins in `.parcelrc` cover gaps in the alpha (Markdown shell, Stylus, CSS license notice); keep them small. Parcel 3 has no Elm transformer: `scripts/elm.mjs` compiles Elm to the ignored `src/generated/elm.js`. Plugins run in QuickJS: no child processes, network, or `setTimeout`.
+- Parcel 3 (alpha): Extend the default configuration. Local plugins in `.parcelrc` cover gaps in the alpha (Markdown shell, Stylus, CSS license notice); keep them small. Parcel 3 has no Elm transformer: `scripts/elm.mjs` compiles Elm to the ignored `src/generated/elm.js`. Elm is being phased out; do not build new features on this bridge. Plugins run in QuickJS: no child processes, network, or `setTimeout`.
 - Elm 0.19.1: Installed locally through Yarn, with application dependencies in `elm.json`.
 
 ## Design Guidance
