@@ -24,9 +24,9 @@ mise exec -- yarn install --immutable
 mise exec -- yarn dev
 ```
 
-Open the URL printed by Parcel (normally <http://localhost:1234>). Parcel watches the source files and updates the page as you edit. Stop the server with `Ctrl+C`.
+Open <http://localhost:1234/index.html> (Parcel 3 lists the pages at `/`). Parcel watches the source files and updates the page as you edit; `scripts/elm.mjs` recompiles Elm when a `.elm` file changes, and reports Elm compiler errors in the terminal rather than the browser. Stop the server with `Ctrl+C`.
 
-`mise.toml` pins Node 24 LTS and [Yarn Next 6](https://v6.yarnpkg.com/concepts/yarn-6/), the Rust rewrite, at `6.0.0-rc.22`. mise installs the official Yarn release from `yarnpkg/zpm`; `package.json` pins the same version for Yarn Switch. Corepack and Yarn 4 are not used. Elm 0.19.1 and Parcel 2 are local development dependencies installed by Yarn; no global Elm or Parcel installation is needed. The first tool install and Elm compilation need internet access to download packages.
+`mise.toml` pins Node 24 LTS and [Yarn Next 6](https://v6.yarnpkg.com/concepts/yarn-6/), the Rust rewrite, at `6.0.0-rc.22`. mise installs the official Yarn release from `yarnpkg/zpm`; `package.json` pins the same version for Yarn Switch. Corepack and Yarn 4 are not used. Elm 0.19.1 and Parcel 3 (alpha) are local development dependencies installed by Yarn; no global Elm or Parcel installation is needed. The first tool install and Elm compilation need internet access to download packages.
 
 Yarn 6 is a preview. This pinned release provides binaries for Apple Silicon macOS and Linux, but not Intel macOS or native Windows. Its `yarn.lock` uses the new JSON format. Dependency install scripts remain disabled by default, with explicit exceptions for the Elm compiler and formatter in `package.json`. Yarn Switch also requires project trust before running scripts: the command above trusts only this project. Use the absolute path (`"$PWD"`), not `.` with this preview.
 
@@ -83,7 +83,7 @@ gutter: ~"var(--site-gutter, clamp(1rem, 4vw, 3rem))";
 
 Less escaping and Stylus `unquote()` prevent compile-time functions from interpreting browser expressions. SCSS uses `meta.inspect()` to retain quotes in font stacks. Runtime custom-property overrides still work; add your own stylesheet after the compiled build, or scope overrides to a subtree. No preprocessor or JavaScript is needed by consumers of the compiled CSS.
 
-Parcel's official Sass, Less, and Stylus transformers compile the previews and watch imported configs. The Stylus transformer enables literal CSS inclusion by default so Stylus does not reinterpret the shared modern CSS. No additional Parcel configuration is needed. The original playground and Markdown page continue using plain CSS.
+Parcel's official Sass and Less transformers compile the previews and watch imported configs. Stylus uses the local `parcel-transformer-stylus.mjs` with the same options as `scripts/styles.mjs`: the official Parcel 3 alpha plugin makes Stylus parse the imported CSS instead of including it literally, which collapses native `min()` values. The original playground and Markdown page continue using plain CSS.
 
 `mise exec -- yarn build:styles` writes `chic.css`, `chic.scss.css`, `chic.less.css`, and `chic.stylus.css` to `dist/styles/`. Use one of these self-contained stylesheets in another site. This command does not build the demo site; `yarn build` builds the site with Parcel's hashed assets.
 
@@ -102,7 +102,11 @@ Parcel's official Sass, Less, and Stylus transformers compile the previews and w
 
 Parcel extends its default configuration with one local Markdown transformer in `parcel-transformer-markdown.mjs`. Marked converts the repository-authored Markdown to HTML at build time, with GitHub-flavored tables and strikethrough enabled. The transformer supplies a classless document shell; Parcel's normal HTML pipeline bundles its shared stylesheet, local image, and page links. The development and build commands include `src/index.html`, `src/markdown.md`, and `src/variants.html` as entries. No Markdown parser or application JavaScript is needed to read the production Markdown page. Marked does not sanitize raw HTML: this pipeline is for trusted repository content, not user-submitted Markdown.
 
-Parcel's official Elm transformer is installed explicitly so the build does not need to auto-install it. Yarn uses `node_modules` for straightforward integration with the compiler and bundler. Browser targets cover the latest three releases of Chrome, Edge, Firefox, Safari, and iOS Safari.
+Parcel 3 has no Elm support, and its plugins cannot start the Elm compiler. `scripts/elm.mjs` runs `elm make`, wraps the output as an ES module in the ignored `src/generated/elm.js`, and `src/main.js` imports it. Production builds use `--optimize` and Elm's recommended Terser settings. `yarn dev` and `yarn build` run this step first.
+
+This Elm bridge is temporary: the playground is planned to move off Elm. When it does, remove `scripts/elm.mjs`, the `src/generated/` ignore entry, and the `terser` dependency, and change `dev`/`build` back to plain `parcel serve`/`parcel build` with the same entries. Also remove the Elm tooling: `elm`, `elm-format`, `elm-review`, their `dependenciesMeta`, `elm.json`, `review/`, `elm-stuff/`, and the Elm steps in `check`, `format`, and `lint`.
+
+Parcel 3 drops `/*! */` comments from CSS, so `parcel-optimizer-license.mjs` restores the upstream MIT notice from `src/styles.css` at the top of each CSS bundle. Parcel 3 runs these local plugins in an embedded QuickJS runtime, not Node. A Yarn `packageExtensions` entry in `.yarnrc.yml` keeps `debug` (used by Stylus) on CommonJS `supports-color` 7, because the ESM release fails to load there. Yarn uses `node_modules` for straightforward integration with the compiler and bundler. Browser targets cover the latest three releases of Chrome, Edge, Firefox, Safari, and iOS Safari.
 
 ## Formatting and Linting
 

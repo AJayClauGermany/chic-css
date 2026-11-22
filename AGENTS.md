@@ -4,7 +4,7 @@
 
 - Vanilla Browser CSS: Focus on modern (latest 3 release) of CSS
 - Node 24 LTS and Yarn Next 6 (Rust rewrite, currently a preview): Exact versions are pinned in `mise.toml`; keep Yarn aligned with `package.json`. Do not replace it with Yarn 4 or Corepack.
-- Parcel v2: Use the default configuration and `src/index.html` entry point. Avoid custom configuration unless a concrete requirement needs it.
+- Parcel 3 (alpha): Extend the default configuration. Local plugins in `.parcelrc` cover gaps in the alpha (Markdown shell, Stylus, CSS license notice); keep them small. Parcel 3 has no Elm transformer: `scripts/elm.mjs` compiles Elm to the ignored `src/generated/elm.js`. Elm is being phased out; do not build new features on this bridge. Plugins run in QuickJS: no child processes, network, or `setTimeout`.
 - Elm 0.19.1: Installed locally through Yarn, with application dependencies in `elm.json`.
 
 ## Design Guidance
@@ -28,5 +28,5 @@
 
 ### Extra
 
-- SCSS/Less/Stylus experiments live in `src/variants/`, with one native configuration file per language and `src/styles.css` as their shared core. Keep parser-specific rule exceptions scoped to those file extensions. Parcel's official transformers compile the comparison page; `yarn build:styles` emits standalone CSS and `yarn compare:styles --strict` checks default parity.
+- SCSS/Less/Stylus experiments live in `src/variants/`, with one native configuration file per language and `src/styles.css` as their shared core. Keep parser-specific rule exceptions scoped to those file extensions. Parcel's Sass and Less transformers and the local Stylus transformer compile the comparison page; `yarn build:styles` emits standalone CSS and `yarn compare:styles --strict` checks default parity.
 - Oxfmt formats SCSS and Less, but not Stylus. Use `postcss-styl` for Stylus lint parsing; `stylelint-stylus` currently does not support Stylelint 17.
