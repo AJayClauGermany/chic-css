@@ -19,16 +19,15 @@ Install [mise](https://mise.jdx.dev/getting-started.html), then run these comman
 ```sh
 mise trust
 mise install
-mise exec -- yarn switch trust --set true "$PWD"
 mise exec -- yarn install --immutable
 mise exec -- yarn dev
 ```
 
 Open <http://localhost:1234/index.html> (Parcel 3 lists the pages at `/`). Parcel watches the source files and updates the page as you edit; `scripts/elm.mjs` recompiles Elm when a `.elm` file changes, and reports Elm compiler errors in the terminal rather than the browser. Stop the server with `Ctrl+C`.
 
-`mise.toml` pins Node 24 LTS and [Yarn Next 6](https://v6.yarnpkg.com/concepts/yarn-6/), the Rust rewrite, at `6.0.0-rc.22`. mise installs the official Yarn release from `yarnpkg/zpm`; `package.json` pins the same version for Yarn Switch. Corepack and Yarn 4 are not used. Elm 0.19.1 and Parcel 3 (alpha) are local development dependencies installed by Yarn; no global Elm or Parcel installation is needed. The first tool install and Elm compilation need internet access to download packages.
+`mise.toml` pins Node 24 LTS and [Yarn 4](https://yarnpkg.com/) at `4.19.0`; `package.json` pins the same version in `packageManager`. mise installs Yarn directly, so Corepack is not used. Elm 0.19.1 and Parcel 3 (alpha) are local development dependencies installed by Yarn; no global Elm or Parcel installation is needed. The first tool install and Elm compilation need internet access to download packages.
 
-Yarn 6 is a preview. This pinned release provides binaries for Apple Silicon macOS and Linux, but not Intel macOS or native Windows. Its `yarn.lock` uses the new JSON format. Dependency install scripts remain disabled by default, with explicit exceptions for the Elm compiler and formatter in `package.json`. Yarn Switch also requires project trust before running scripts: the command above trusts only this project. Use the absolute path (`"$PWD"`), not `.` with this preview.
+Yarn 4 is the stable baseline; the project has also been run on the Yarn 6 preview (the Rust rewrite), and the upgrade from 4 to 6 needs no project changes beyond the version pins and regenerating `yarn.lock` in Yarn 6's JSON format. Dependency install scripts are disabled by default in this Yarn release, with explicit exceptions for the Elm compiler and formatter in `package.json`.
 
 If mise is [activated in your shell](https://mise.jdx.dev/getting-started.html#activate-mise), you can omit `mise exec --` and use `yarn dev` directly.
 
