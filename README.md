@@ -8,9 +8,103 @@ To sum up, the goal is to be stylish CSS for a modern age.
 
 ## Design References
 
-Chota is the visual baseline, Pico informs classless semantic styling, Cirrus provides the component reference, and Tachyons informs a small optional utility layer. Prefer native HTML behavior and meaningful accessibility states over extra classes or CSS-only interaction tricks. Open Props is a future token-compatibility target, not a visual direction or current dependency; PostCSS integration is out of scope for now.
+Chota is the visual baseline, Pico informs classless semantic styling, Cirrus provides the component reference, and Tachyons informs a small optional utility layer. Prefer native HTML behavior and meaningful accessibility states over extra classes or CSS-only interaction tricks. Open Props compatibility lives at the token boundary (an optional adapter file), not as a visual direction or dependency; PostCSS integration is out of scope for now. The print module follows the spirit of [Tufte CSS](https://github.com/edwardtufte/tufte-css) and [Gutenberg](https://github.com/BafS/Gutenberg).
 
 See the [CSS framework research](./inspired-css-frameworks/RESEARCH_INDEX.md) for verified code licenses, popularity and size notes, smaller alternatives, and what to borrow or avoid. These are selective references, not frameworks to combine wholesale.
+
+## Using Chic CSS
+
+### Modules
+
+Everything lives in `packages/css/` as plain CSS. Only the core is required; load the others after it.
+
+| File               | Purpose                                                                                                                                                                                                                |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `styles.css`       | The core: settings, derived tokens, classless element styles, the page shell, a few opt-in components, and Tachyons-style utilities. No motion.                                                                        |
+| `motion.css`       | Transitions, dialogs and disclosures that ease open, view transitions, a spinning `aria-busy` ring, and entrance, scroll-reveal, and hover utilities. All of it is off under `prefers-reduced-motion`.                 |
+| `print.css`        | Book-like printing: serif text, justification, hyphenation, first-line indents, small caps, side notes, written-out link URLs, page numbers, and no screen chrome. Adds `.no-print`, `.print-only`, and `.page-break`. |
+| `open-props.css`   | Optional adapter that maps Chic settings onto Open Props sizes, radius, fonts, and easing, with Chic's values as fallbacks.                                                                                            |
+| `chota-bridge.css` | Temporary migration aid: Chota's custom properties, `.row`/`.col-*`, `.nav-*`, common text utilities, and `body.dark`, answered by Chic tokens.                                                                        |
+
+Rules sit in cascade layers (`chic.tokens`, `chic.base`, `chic.components`, `chic.motion`, `chic.print`), so any unlayered CSS you write wins without specificity fights. Utilities are unlayered on purpose and behave like ordinary classes.
+
+### Configuration
+
+All styling derives from one block of settings on `:root` at the top of `styles.css`. Override any of them in your own stylesheet:
+
+```css
+:root {
+  --chic-primary: #6b3fa0;
+  --chic-background: #fffdf8;
+  --chic-font-body: var(--chic-font-serif);
+  --chic-width: 64rem;
+}
+```
+
+| Setting                                                        | Default                  | Drives                                                                  |
+| -------------------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------- |
+| `--chic-color-scheme`                                          | `light dark`             | Automatic dark mode; `light` or `dark` fixes one scheme                 |
+| `--chic-primary`                                               | `#127c4a`                | Links, primary buttons, focus rings, callouts, current-page markers     |
+| `--chic-primary-dark` (optional)                               | primary, lightened       | The primary color on dark backgrounds                                   |
+| `--chic-background`, `--chic-background-dark`                  | `#fff`, `#18191c`        | Page and card surfaces; every tint and border is mixed from these       |
+| `--chic-text`, `--chic-text-dark`                              | `#333`, `#e8e8ea`        | Body text, muted text, control borders                                  |
+| `--chic-error`, `--chic-success`                               | `#c53030`, `#2b7a3b`     | Validation states and inline code                                       |
+| `--chic-font-sans`, `--chic-font-serif`, `--chic-font-mono`    | system stacks            | Font families                                                           |
+| `--chic-font-body`, `--chic-font-heading`, `--chic-font-print` | sans, body, serif        | Which family the page, headings, and printed pages use                  |
+| `--chic-font-size`, `--chic-line-height`                       | `100%`, `1.6`            | Root type size and rhythm                                               |
+| `--chic-space`                                                 | `1rem`                   | Spacing scale `--chic-space-1` to `-5` (0.25, 0.5, 1, 2, 4 times)       |
+| `--chic-radius`                                                | `0.25rem`                | Corners                                                                 |
+| `--chic-width`, `--chic-measure`                               | `72rem`, `42rem`         | Page column, and the reading column used when `main` holds an `article` |
+| `--chic-gutter`                                                | `clamp(1rem, 4vw, 2rem)` | Space between the page column and the window edge                       |
+| `--chic-duration`, `--chic-ease`                               | `0.2s`, ease-out curve   | All timing in `motion.css`                                              |
+
+From these, the core derives role tokens such as `--chic-bg`, `--chic-fg`, `--chic-accent`, `--chic-on-accent` (black or white, whichever reads better on the accent), `--chic-subtle`, `--chic-border`, `--chic-control`, `--chic-muted`, `--chic-tint`, `--chic-danger`, `--chic-positive`, `--chic-code`, and `--chic-shadow`, using `light-dark()`, `color-mix()`, and relative colors. The default palette was checked for WCAG AA text contrast in both schemes, including links and muted text on tinted backgrounds; check again when you change colors. You can override a derived token directly too, for example `--chic-code: currentcolor` for uncolored inline code.
+
+### Dark mode and themes
+
+- With the default `--chic-color-scheme: light dark`, pages follow the visitor's system setting.
+- `data-theme="dark"` or `data-theme="light"` on any element switches that element and its contents; on `<html>` it switches the page, which is all a theme toggle script needs to set.
+- `<select data-theme-picker>` with `auto`, `light`, and `dark` options switches the page with CSS alone (`:has()`); a script is only needed to remember the choice (see `site/src/theme.js`).
+- Any element with a `data-theme` attribute re-derives the palette from settings set on it: `<section data-theme style="--chic-primary: #6b3fa0">`.
+
+### Structure conventions
+
+Styling follows the HTML you already write:
+
+- `body > header`, `main`, and `footer` share a centered column of `--chic-width`. The first link in `body > header` is the brand, a `nav` in any header or footer is a horizontal menu, and `aria-current="page"` marks the current link. A first in-page link in `body` is a skip link, hidden until focused.
+- A `main` that directly contains an `article` is a reading page and narrows to `--chic-measure`. `article > header` paragraphs are metadata, `article > footer` is separated by a rule, and articles directly in `main` (a blog index) are separated from each other.
+- An `aside` inside an `article` is a callout on screen and a side note in the margin when printed.
+- `nav[aria-label="Breadcrumb"] > ol` gets separators; `hgroup` paragraphs are subtitles; `role="doc-endnotes"` or a Markdown footnotes section is set small.
+- Forms: labels sit above controls, a `small` right after a control is its hint, `:user-invalid` and `aria-invalid` show errors (and color the hint), and submit buttons are primary while other buttons are neutral, as in Chota. `role="group"` and `role="search"` join controls into one row.
+- YouTube and Vimeo embeds keep a 16:9 shape at any width; `aria-busy="true"` shows a progress ring.
+
+### Opt-in components and utilities
+
+Components: `.grid` (responsive columns; set `--chic-grid-min` to change the breakpoint), `.cluster` (wrapping row without bullets), `.card` (raised panel; leading media runs to its edges), `.tag`, button modifiers `.primary`, `.outline`, `.clear`, `.button` for links, `.container`, and `table.striped`.
+
+Utilities use the Tachyons grammar on Chic tokens with logical properties (`v`/`h` mean block/inline, `t`/`b` block start/end, `l`/`r` inline start/end): spacing `ma pa mv pv mh ph mt mb ml mr pt pb pl pr gap` with steps `0`–`5`, plus `center`, `ml-auto`, `mr-auto`; layout `dn di db dib flex inline-flex flex-wrap flex-column flex-auto flex-none items-* justify-*`; type `f1`–`f7 tl tc tr b fw5 fw6 normal i ttu tracked lh-solid lh-title lh-copy sans-serif serif code measure nowrap truncate`; color `accent muted danger positive color-inherit bg-subtle bg-surface bg-tint bg-accent`; shape `ba bt bb bn br0 br1 br2 br-100 br-pill shadow-1`; size `w1`–`w5 h1`–`h5 w-100 w-auto mw-100 mw-none aspect-16x9 aspect-4x3 aspect-1x1`; and `list overflow-auto overflow-hidden clip`. `motion.css` adds `fade-in slide-up scale-in reveal dim grow lift` (stagger with `--chic-delay`).
+
+### Migrating from Chota
+
+1. Swap Chota's stylesheet for `styles.css` (plus `motion.css` and `print.css` if wanted) and add `chota-bridge.css`. Existing `.row`, `.col-*`, `.nav` wrappers, `.text-center`, `.is-center`, `.hide-pr`, Chota's custom properties in your own CSS, and a `body.dark` theme class keep working. Check a live site first with `node scripts/restyle.mjs <url> --keep your.css --modules styles,motion,print,chota-bridge`.
+2. Chota sets `html { font-size: 62.5% }`, so its `1rem` is 10px; Chic keeps the browser's 16px. Divide rem lengths in your own CSS by 1.6.
+3. Convert templates at your own pace, then delete the bridge:
+
+| Chota                                                          | Chic                                                             |
+| -------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `nav.nav > .container > .nav-left…`                            | `body > header` with a brand link, a `nav`, and any controls     |
+| `.row` + `.col`, `.col-6`                                      | `.grid` around the items (or nothing, when items simply stack)   |
+| `.text-center`, `.is-center`                                   | `.tc`, or `.flex .items-center .justify-center`                  |
+| `.button.primary`, `.button.outline`                           | `.button.primary`, `.button.outline` (unchanged)                 |
+| `.card`, `.tag`, `.container`                                  | unchanged                                                        |
+| `.hide-pr`, `.is-hidden`, `.is-full-width`                     | `.no-print` (print.css), `.dn`, `.w-100`                         |
+| `.text-primary`, `.text-grey`                                  | `.accent`, `.muted`                                              |
+| `body.dark`                                                    | `data-theme="dark"` on `<html>`, or `<select data-theme-picker>` |
+| `--color-primary`, `--color-lightGrey`, `--bg-secondary-color` | `--chic-accent`, `--chic-border`, `--chic-subtle`                |
+
+### Open Props
+
+Chic never requires Open Props and never redefines its names. To share an Open Props theme, load Open Props, then `styles.css`, then `open-props.css`, which maps `--chic-space` to `--size-3`, `--chic-radius` to `--radius-2`, the font stacks to `--font-sans`/`--font-serif`/`--font-mono`, and `--chic-ease` to `--ease-3`, each with Chic's own value as the fallback. Add lines such as `--chic-primary: var(--green-9, #127c4a)` to adopt more.
 
 ## Run Locally
 
@@ -35,19 +129,22 @@ If mise is [activated in your shell](https://mise.jdx.dev/getting-started.html#a
 
 The repository is a Yarn workspace. Each stylesheet flavor is its own package, and the demo site consumes them like any other dependency:
 
-| Workspace                 | Package            | Contents                                                                  |
-| ------------------------- | ------------------ | ------------------------------------------------------------------------- |
-| `packages/css/`           | `@chic-css/css`    | `styles.css`: the native CSS framework and the shared core of every build |
-| `packages/scss/`          | `@chic-css/scss`   | `src/` Sass entry and config, compiled by `build.mjs` to `dist/`          |
-| `packages/less/`          | `@chic-css/less`   | `src/` Less entry and config, compiled by `build.mjs` to `dist/`          |
-| `packages/stylus/`        | `@chic-css/stylus` | `src/` Stylus entry and config, compiled by `build.mjs` to `dist/`        |
-| `site/`                   | `@chic-css/site`   | The playground, Markdown baseline, and variant comparison pages (Parcel)  |
-| `scripts/` (project root) | none               | Parity checks and tests across the variant packages                       |
+| Workspace                 | Package            | Contents                                                                          |
+| ------------------------- | ------------------ | --------------------------------------------------------------------------------- |
+| `packages/css/`           | `@chic-css/css`    | `styles.css` (the core and shared source of every build) and the optional modules |
+| `packages/scss/`          | `@chic-css/scss`   | `src/` Sass entry and config, compiled by `build.mjs` to `dist/`                  |
+| `packages/less/`          | `@chic-css/less`   | `src/` Less entry and config, compiled by `build.mjs` to `dist/`                  |
+| `packages/stylus/`        | `@chic-css/stylus` | `src/` Stylus entry and config, compiled by `build.mjs` to `dist/`                |
+| `site/`                   | `@chic-css/site`   | Overview, references, example sites, and variant comparison pages (Parcel)        |
+| `scripts/` (project root) | none               | Parity checks, tests, screenshots, and the restyle preview                        |
 
-- `site/src/index.html`: The playground, plain semantic HTML. `site/src/main.js` adds the one piece of state (a counter); everything else works without JavaScript.
-- `site/src/markdown.md`: The classless Markdown baseline, served as `/markdown.html`. Edit this file to compare headings, prose, lists, quotations, code, tables, and images with no component classes or page-specific CSS.
-- `site/src/elements.html`: The element reference. Every native element, input type, and state the stylesheet targets (plus common ones it does not yet), with no classes or JavaScript, including a right-to-left section for checking logical properties. When you add or change a rule, make sure its element appears here.
+- `site/src/index.html`: The overview: modules, settings, and structure conventions, styled by Chic itself.
+- `site/src/elements.html`: The element reference. Every native element, input type, and state the stylesheet targets, with no classes or JavaScript, including a right-to-left section for checking logical properties. When you add or change a rule, make sure its element appears here.
+- `site/src/components.html`: Every opt-in class: buttons, joined controls, cards, tags, themed sections, utilities, motion utilities, and a dialog.
+- `site/src/portfolio.html`, `blog.html`, `post.html`: An example personal site (homepage, blog index, and blog post with comments) in plain semantic HTML. The post shows the reading layout and is the best page to print.
+- `site/src/markdown.md`: The classless Markdown baseline, served as `/markdown.html` inside an `article`.
 - `site/src/variants.html`: Native HTML comparison samples, with a small stylesheet switcher in `site/src/variants.js`.
+- `site/src/theme.js`: Remembers the theme picker's choice; the picker itself works without it.
 
 Pages reference stylesheets by package, for example `<link rel="stylesheet" href="npm:@chic-css/css/styles.css">` or `new URL("npm:@chic-css/less/dist/styles.css", import.meta.url)`. Yarn links the workspaces into `node_modules`, so this resolves to the local packages.
 
@@ -64,6 +161,7 @@ Pages reference stylesheets by package, for example `<link rel="stylesheet" href
 | `mise exec -- yarn dev:parcel3` / `build:parcel3` | Run the site on the Parcel 3 preview instead of Parcel 2.                    |
 | `mise exec -- yarn try:yarn6`                     | Install, check, and build a temporary copy with Yarn 6.                      |
 | `mise exec -- yarn screenshots`                   | Capture every page from the running dev server into `screenshots/`.          |
+| `node scripts/restyle.mjs <url>`                  | Preview any site with Chic in place of its stylesheets, into `restyle/`.     |
 | `mise exec -- yarn build:styles`                  | Build only the SCSS, Less, and Stylus packages into `packages/*/dist/`.      |
 | `mise exec -- yarn compare:styles`                | Check shared-rule parity and report configured token differences.            |
 | `mise exec -- yarn test:styles`                   | Test configuration propagation and guard shared CSS against regressions.     |
@@ -73,7 +171,9 @@ Pages reference stylesheets by package, for example `<link rel="stylesheet" href
 
 With `yarn dev` running, `mise exec -- yarn screenshots` captures every page (each `site/src/*.html` plus the Markdown page) at desktop and mobile widths into `screenshots/`, which is not committed. It reports console errors, failed requests, and horizontal overflow, and exits with an error if it finds any.
 
-`--reference` renders the same HTML with the research stylesheets in `inspired-css-frameworks/` instead of Chic CSS, to compare the baseline against its references: for example `yarn screenshots --reference chic,chota,pico --pages markdown,elements`. Use `all` for every reference and `browser` for no stylesheet at all. Class-based components in those frameworks do not apply to Chic's markup, so compare element defaults rather than layout. Other options: `--pages`, `--viewports desktop,mobile`, `--scheme dark`, `--scale 2`, and `--url`.
+`--reference` renders the same HTML with the research stylesheets in `inspired-css-frameworks/` instead of Chic CSS, to compare the baseline against its references: for example `yarn screenshots --reference chic,chota,pico --pages markdown,elements`. Use `all` for every reference and `browser` for no stylesheet at all. Class-based components in those frameworks do not apply to Chic's markup, so compare element defaults rather than layout. Other options: `--pages`, `--viewports desktop,mobile`, `--scheme dark` (files end in `-dark`), `--media print` (print styles, files end in `-print`), `--scale 2`, and `--url`.
+
+`node scripts/restyle.mjs <url>...` loads existing pages, saves them as they are, then removes their stylesheets (except those matched by `--keep`), injects the local Chic modules named by `--modules`, and saves them again into `restyle/`, reporting horizontal overflow. Use it to judge how far a site is from a drop-in switch.
 
 The script uses [Playwright](https://playwright.dev/), pinned as a development dependency. Its browser is a separate download: run `mise exec -- yarn playwright install chromium` once (it needs internet access). When upgrading Playwright, run that again, because each version expects its own browser build.
 
@@ -94,29 +194,29 @@ Edit **one configuration file for the language you want to try**:
 | Less         | `packages/less/src/config.less`              | Variables, detached ruleset, and `each()` |
 | Stylus       | `packages/stylus/src/config.styl`            | Variables, hash, and iteration            |
 
-These are **native configuration adapters over a shared CSS core**, not three separate rewrites of every selector. Each entry includes `packages/css/styles.css`, then emits a final `:root` block with the configured `--chic-*` properties and `color-scheme`. Default values match the baseline. This adds a small duplicate token block, but keeps component behavior, selector specificity, focus handling, forced colors, and upstream license notices in one place. No PostCSS transformation pipeline or framework dependency is introduced; the comparison script only uses the existing PostCSS parser to inspect output.
+These are **native configuration adapters over a shared CSS core**, not three separate rewrites of every selector. Each entry includes `packages/css/styles.css`, then emits a final `:root` block with the configured `--chic-*` settings (including `--chic-color-scheme`). Default values match the baseline. This adds a small duplicate token block, but keeps component behavior, selector specificity, focus handling, forced colors, and upstream license notices in one place. No PostCSS transformation pipeline or framework dependency is introduced; the comparison script only uses the existing PostCSS parser to inspect output.
 
-For example, change the `accent` entry to `#6b3fa0`, `space-3` to `1.25rem`, or `content-width` to `64rem` in your chosen config. Every existing `var(--chic-...)` consumer follows that change. The files cover the current palette, five spacing values, radius, content width, gutter, font stacks, and native control color scheme. They deliberately do not turn every fixed component dimension into a new setting. Check contrast when changing colors; setting `color-scheme` alone does not create a matching dark palette.
+For example, change the `primary` entry to `#6b3fa0`, `space` to `1.25rem`, or `width` to `64rem` in your chosen config. Every color, space, and font derives from these settings, so nothing else needs editing. The optional `primary-dark` setting is commented out in each file; uncomment it to choose the dark-mode primary yourself. Check contrast when changing colors.
 
 Keep responsive and runtime logic native. For a gutter tied to a site token, use these values in the appropriate map/ruleset/hash:
 
 ```scss
-"gutter": var(--site-gutter, clamp(1rem, 4vw, 3rem)),
+"gutter": var(--site-gutter, clamp(1rem, 4vw, 2rem)),
 ```
 
 ```less
-gutter: ~"var(--site-gutter, clamp(1rem, 4vw, 3rem))";
+gutter: ~"var(--site-gutter, clamp(1rem, 4vw, 2rem))";
 ```
 
 ```stylus
-'gutter': unquote('var(--site-gutter, clamp(1rem, 4vw, 3rem)')),
+'gutter': unquote('var(--site-gutter, clamp(1rem, 4vw, 2rem))'),
 ```
 
 Less escaping and Stylus `unquote()` prevent compile-time functions from interpreting browser expressions. SCSS uses `meta.inspect()` to retain quotes in font stacks. Runtime custom-property overrides still work; add your own stylesheet after the compiled build, or scope overrides to a subtree. No preprocessor or JavaScript is needed by consumers of the compiled CSS.
 
-Each preprocessor package compiles itself with its own compiler's JavaScript API in a short `build.mjs` (Dart Sass, Less with `math: "parens-division"`, Stylus with `include css` so the core is copied literally). `yarn build:styles` writes `packages/scss/dist/styles.css`, `packages/less/dist/styles.css`, and `packages/stylus/dist/styles.css`; `packages/css/styles.css` is already final. Use any of these self-contained stylesheets in another site.
+Each preprocessor package compiles itself with its own compiler's JavaScript API in a short `build.mjs` (Dart Sass, Less with `math: "parens-division"`, Stylus with `include css` so the core is copied literally). `yarn build:styles` writes `packages/scss/dist/styles.css`, `packages/less/dist/styles.css`, and `packages/stylus/dist/styles.css`; `packages/css/styles.css` is already final. Use any of these self-contained stylesheets in another site; the optional modules in `packages/css/` read the same tokens, so they work with every build unchanged.
 
-`mise exec -- yarn compare:styles` checks that shared selectors, declarations, their order, token coverage, and the license survive compilation, then lists intentional configuration differences. Add `--strict` to require zero token differences, useful when verifying unchanged defaults. The comparison ignores formatting, attribute quote style, and Sass's equivalent removal of redundant `calc()` wrappers inside CSS math functions. It is structural validation, not a browser screenshot or accessibility audit. `yarn check` includes regression tests and configuration-edit smoke tests while allowing intentional theme differences.
+`mise exec -- yarn compare:styles` checks that shared selectors, declarations, their order, token coverage, and the license survive compilation, then lists intentional configuration differences. Add `--strict` to require zero token differences, useful when verifying unchanged defaults. The comparison ignores formatting, attribute quote style, and Sass's equivalent removal of redundant `calc()` wrappers inside CSS math functions. It is structural validation, not a browser screenshot or accessibility audit. `yarn check` includes regression tests and configuration-edit smoke tests while allowing intentional theme differences. A further test checks that every `--chic-*` token used by the core or a module is declared by the core's settings or derived tokens, so the single configuration root stays complete.
 
 ## Build Tooling
 
