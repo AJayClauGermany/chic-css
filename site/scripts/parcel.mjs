@@ -10,7 +10,13 @@ const suffix = parcel3 ? "-parcel3" : "";
 export function runParcel(mode, extraArgs = []) {
   const distDir = mode === "serve" ? `dist-dev${suffix}` : `dist${suffix}`;
   console.log(`Using ${parcel3 ? "Parcel 3 (preview)" : "Parcel 2"}; output in ${distDir}/`);
-  const child = spawn(command, [mode, "src/*.html", "--dist-dir", distDir, ...extraArgs], {
+  // --no-cache: Parcel 2's watcher can miss a file that is deleted and recreated (git
+  // checkout, stash, or switch while the server runs), and its cache would then carry the
+  // stale result into the next run. The site builds in about a second without it.
+  // Parcel 3 has no such option.
+  const cache = parcel3 ? [] : ["--no-cache"];
+  const args = [mode, "src/*.html", "--dist-dir", distDir, ...cache, ...extraArgs];
+  const child = spawn(command, args, {
     cwd: new URL("..", import.meta.url),
     stdio: "inherit",
   });

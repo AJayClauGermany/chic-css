@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Every native element and state Chic CSS styles, without classes, for checking the baseline."
+    />
+    <title>Chic CSS | Element Reference</title>
+    <link rel="stylesheet" href="npm:@chic-css/css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <a href="./index.html">Chic CSS</a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html">Playground</a> / <a href="./markdown.html">Markdown</a> /
+        <a href="./elements.html" aria-current="page">Elements</a> /
+        <a href="./variants.html">Variants</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Element reference</h1>
+      <p>
+        Native elements and states in one place, with no classes and no JavaScript. When a
+        stylesheet rule is added or changed, its element should appear here. Elements without Chic
+        styles yet show the browser default, which is useful to see too.
+      </p>
+
+      <section aria-labelledby="text-level">
+        <h2 id="text-level">Text-level semantics</h2>
+        <p>
+          A <a href="#text-level">link</a>, <strong>strong</strong>, <b>bold</b>, <em>emphasis</em>,
+          <i>idiomatic</i>, <mark>marked</mark>, <small>small print</small>,
+          <s>no longer accurate</s>, <del>deleted</del> and <ins>inserted</ins> text. Formulas such
+          as H<sub>2</sub>O and E = mc<sup>2</sup>. The
+          <abbr title="World Wide Web Consortium">W3C</abbr> defines a <dfn>user agent</dfn> as the
+          software that renders the page.
+        </p>
+        <p>
+          <q>Quoted inline text</q> from <cite>A Cited Work</cite>. Press <kbd>Ctrl</kbd> +
+          <kbd>C</kbd> to copy; the program prints <samp>Done.</samp> after setting
+          <var>x</var> with <code>let x = 1;</code> on
+          <time datetime="2026-11-29">29 November 2026</time>.
+        </p>
+      </section>
+
+      <section aria-labelledby="headings">
+        <h2 id="headings">Headings</h2>
+        <h3>Heading level three</h3>
+        <h4>Heading level four</h4>
+        <h5>Heading level five</h5>
+        <h6>Heading level six</h6>
+        <p>Body text follows the smallest heading.</p>
+      </section>
+
+      <section aria-labelledby="lists">
+        <h2 id="lists">Lists</h2>
+        <ul>
+          <li>Unordered item</li>
+          <li>
+            Item with a nested list
+            <ol>
+              <li>Nested ordered item</li>
+              <li>Another nested item</li>
+            </ol>
+          </li>
+          <li>Last unordered item</li>
+        </ul>
+        <ol start="3">
+          <li>Ordered list starting at three</li>
+          <li>Next step</li>
+        </ol>
+        <dl>
+          <dt>Description term</dt>
+          <dd>Its description, indented from the term.</dd>
+          <dt>Second term</dt>
+          <dd>First description of the second term.</dd>
+          <dd>Second description of the second term.</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="blocks">
+        <h2 id="blocks">Blocks and media</h2>
+        <blockquote>
+          <p>A quotation with an attribution in its footer.</p>
+          <footer>
+            <cite>Someone Quotable</cite>
+          </footer>
+        </blockquote>
+        <hr />
+        <figure>
+          <img
+            src="./markdown-landscape.svg"
+            alt="A simple landscape with two green hills and an orange sun."
+            width="1200"
+            height="400"
+          />
+          <figcaption>A figure caption below an image.</figcaption>
+        </figure>
+        <figure>
+          <pre tabindex="0" aria-label="CSS example"><code>:where(figure) {
+  margin-inline: 0;
+}</code></pre>
+          <figcaption>A figure caption below a code block.</figcaption>
+        </figure>
+        <address>
+          Chic CSS<br />
+          An address block, rendered in the browser default style.
+        </address>
+      </section>
+
+      <section aria-labelledby="tables">
+        <h2 id="tables">Tables</h2>
+        <table>
+          <caption>
+            A table with header, body, and footer groups
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Token</th>
+              <th scope="col">Value</th>
+              <th scope="col">Used by</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>--chic-space-2</code></th>
+              <td>0.5rem</td>
+              <td>Labels, clusters</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--chic-space-3</code></th>
+              <td>1rem</td>
+              <td>Block spacing, padding</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>--chic-space-4</code></th>
+              <td>2rem</td>
+              <td>Grid gaps, rules</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Total</th>
+              <td colspan="2">Three spacing tokens shown</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section aria-labelledby="forms">
+        <h2 id="forms">Forms</h2>
+        <!-- Outside a dialog, method="dialog" validates without sending data or navigating. -->
+        <form method="dialog">
+          <fieldset>
+            <legend>Text inputs</legend>
+            <label for="el-text">Text</label>
+            <input id="el-text" type="text" placeholder="Placeholder text" />
+            <label for="el-email">Email (required)</label>
+            <input id="el-email" type="email" required />
+            <label for="el-password">Password</label>
+            <input id="el-password" type="password" autocomplete="off" />
+            <label for="el-search">Search</label>
+            <input id="el-search" type="search" />
+            <label for="el-url">URL</label>
+            <input id="el-url" type="url" placeholder="https://example.com" />
+            <label for="el-tel">Telephone</label>
+            <input id="el-tel" type="tel" />
+            <label for="el-number">Number</label>
+            <input id="el-number" type="number" min="0" max="10" value="3" />
+            <label for="el-textarea">Textarea</label>
+            <textarea id="el-textarea" rows="3"></textarea>
+          </fieldset>
+          <fieldset>
+            <legend>Dates and pickers</legend>
+            <label for="el-date">Date</label>
+            <input id="el-date" type="date" />
+            <label for="el-time">Time</label>
+            <input id="el-time" type="time" />
+            <label for="el-datetime">Date and time</label>
+            <input id="el-datetime" type="datetime-local" />
+            <label for="el-month">Month</label>
+            <input id="el-month" type="month" />
+            <label for="el-color">Color</label>
+            <input id="el-color" type="color" value="#315b47" />
+            <label for="el-file">File</label>
+            <input id="el-file" type="file" />
+            <label for="el-range">Range</label>
+            <input id="el-range" type="range" min="0" max="10" value="7" />
+          </fieldset>
+          <fieldset>
+            <legend>Choices</legend>
+            <label for="el-select">Select</label>
+            <select id="el-select">
+              <optgroup label="Light">
+                <option>Linen</option>
+                <option>Sage</option>
+              </optgroup>
+              <optgroup label="Dark">
+                <option>Forest</option>
+              </optgroup>
+            </select>
+            <label for="el-multiple">Multiple select</label>
+            <select id="el-multiple" multiple size="3">
+              <option selected>Typography</option>
+              <option>Forms</option>
+              <option selected>Tables</option>
+            </select>
+            <label for="el-datalist">Input with suggestions</label>
+            <input id="el-datalist" list="el-references" />
+            <datalist id="el-references">
+              <option value="Chota"></option>
+              <option value="Pico"></option>
+              <option value="Cirrus"></option>
+              <option value="Tachyons"></option>
+            </datalist>
+            <label><input type="checkbox" checked /> Checked checkbox</label>
+            <label><input type="checkbox" /> Unchecked checkbox</label>
+            <fieldset>
+              <legend>Radio group</legend>
+              <label><input type="radio" name="el-radio" checked /> First option</label>
+              <label><input type="radio" name="el-radio" /> Second option</label>
+              <label><input type="radio" name="el-radio" disabled /> Disabled option</label>
+            </fieldset>
+          </fieldset>
+          <fieldset>
+            <legend>States</legend>
+            <label for="el-hint">With a hint</label>
+            <input id="el-hint" type="text" aria-describedby="el-hint-text" />
+            <small id="el-hint-text">Hints follow their control.</small>
+            <label for="el-invalid">Invalid</label>
+            <input
+              id="el-invalid"
+              type="email"
+              value="not an email"
+              aria-invalid="true"
+              aria-describedby="el-invalid-text"
+            />
+            <small id="el-invalid-text">Enter an address such as name@example.com.</small>
+            <label for="el-readonly">Read only</label>
+            <input id="el-readonly" type="text" value="Read-only value" readonly />
+            <label for="el-disabled">Disabled</label>
+            <input id="el-disabled" type="text" value="Disabled value" disabled />
+            <label for="el-disabled-select">Disabled select</label>
+            <select id="el-disabled-select" disabled>
+              <option>Unavailable</option>
+            </select>
+          </fieldset>
+          <p>
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+            <button type="button">Button</button>
+            <button type="button" disabled>Disabled</button>
+          </p>
+          <p>
+            <input type="submit" value="Input submit" />
+            <input type="reset" value="Input reset" />
+            <input type="button" value="Input button" />
+          </p>
+        </form>
+      </section>
+
+      <section aria-labelledby="indicators">
+        <h2 id="indicators">Indicators</h2>
+        <label for="el-progress">Progress: 3 of 5</label>
+        <progress id="el-progress" value="3" max="5">60%</progress>
+        <label for="el-progress-indeterminate">Indeterminate progress</label>
+        <progress id="el-progress-indeterminate">Loading</progress>
+        <label for="el-meter-optimum">Meter in the optimum range</label>
+        <meter id="el-meter-optimum" min="0" max="100" low="30" high="70" optimum="80" value="85">
+          85 of 100
+        </meter>
+        <label for="el-meter-low">Meter in the low range</label>
+        <meter id="el-meter-low" min="0" max="100" low="30" high="70" optimum="80" value="20">
+          20 of 100
+        </meter>
+        <p>
+          <label for="el-output">Output</label>
+          <output id="el-output" for="el-range">The range above is set to 7.</output>
+        </p>
+      </section>
+
+      <section aria-labelledby="disclosure">
+        <h2 id="disclosure">Disclosure</h2>
+        <details>
+          <summary>A closed disclosure</summary>
+          <p>Hidden until opened.</p>
+        </details>
+        <details open>
+          <summary>An open disclosure</summary>
+          <p>Visible content directly after the summary.</p>
+        </details>
+        <p>Exclusive accordion: opening one closes the others in the group.</p>
+        <details name="el-accordion">
+          <summary>First panel</summary>
+          <p>First panel content.</p>
+        </details>
+        <details name="el-accordion">
+          <summary>Second panel</summary>
+          <p>Second panel content.</p>
+        </details>
+      </section>
+
+      <section aria-labelledby="direction" lang="ar" dir="rtl">
+        <h2 id="direction">اتجاه النص</h2>
+        <p>
+          هذه فقرة من اليمين إلى اليسار للتحقق من الخصائص المنطقية مثل الهوامش والحدود.
+          (Right-to-left sample for checking logical properties.)
+        </p>
+        <blockquote>
+          <p>اقتباس قصير.</p>
+        </blockquote>
+        <ul>
+          <li>العنصر الأول</li>
+          <li>العنصر الثاني</li>
+        </ul>
+        <label for="el-rtl">الاسم</label>
+        <input id="el-rtl" type="text" />
+        <label><input type="checkbox" /> خيار</label>
+      </section>
+    </main>
+    <footer>
+      <small>Chic CSS / Element reference. Native HTML. No classes.</small>
+    </footer>
+  </body>
+</html>

@@ -19,6 +19,8 @@
 - Setup: `mise trust`, `mise install`, then `mise exec -- yarn install --immutable`.
 - Run: `mise exec -- yarn dev`.
 - Validate changes: `mise exec -- yarn check` and `mise exec -- yarn build`.
+- Review visual changes: with `yarn dev` running, `mise exec -- yarn screenshots` saves every page to `screenshots/`; add `--reference chota,pico` (or `all`) to render the same HTML with the research stylesheets. Restart `yarn dev` after `git checkout`/`stash`/branch switches, which Parcel's watcher can miss.
+- Show every styled element on `site/src/elements.html` (classless, no JavaScript), so its appearance can be reviewed.
 - Format project files: `mise exec -- yarn format` (Oxfmt). Check without writing with `mise exec -- yarn format:check`.
 - Lint: `mise exec -- yarn lint` (Stylelint for package sources, never `dist/`).
 - Keep framework styles in `packages/css/styles.css`, demo pages in `site/src/`, and JavaScript limited to small progressive enhancements.

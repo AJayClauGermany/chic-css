@@ -23,6 +23,7 @@
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "lint": "stylelint \"packages/*/{*.css,src/**/*.{scss,less,styl,stylus}}\" --max-warnings 0",
+    "screenshots": "node scripts/screenshots.mjs",
     "try:yarn6": "node scripts/try-yarn6.mjs"
   },
   "devDependencies": {
