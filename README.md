@@ -25,6 +25,8 @@ mise exec -- yarn dev
 
 Open <http://localhost:1234/>. `yarn dev` builds the three preprocessor packages once, then runs every workspace's `dev` script in parallel: each preprocessor package rebuilds its `dist/styles.css` when its sources or the core CSS change, and the site re-renders the Markdown page and runs Parcel's dev server, which reloads the page. Compiler errors appear in the terminal. Stop everything with `Ctrl+C`.
 
+Parcel 2 runs without its file cache (`--no-cache`), so a restart always rebuilds from the files on disk. Restart `yarn dev` after `git checkout`, `git stash`, or a branch switch: Parcel's watcher can miss files that are deleted and recreated, and keeps serving the old version until it restarts. Ordinary editor saves are picked up live.
+
 `mise.toml` pins Node 24 LTS and [Yarn 4](https://yarnpkg.com/) at `4.19.0`; `package.json` pins the same version in `packageManager`. mise installs Yarn directly, so Corepack is not used. Parcel and the preprocessors are local development dependencies installed by Yarn; nothing needs a global install. The first install needs internet access.
 
 If mise is [activated in your shell](https://mise.jdx.dev/getting-started.html#activate-mise), you can omit `mise exec --` and use `yarn dev` directly.
@@ -44,6 +46,7 @@ The repository is a Yarn workspace. Each stylesheet flavor is its own package, a
 
 - `site/src/index.html`: The playground, plain semantic HTML. `site/src/main.js` adds the one piece of state (a counter); everything else works without JavaScript.
 - `site/src/markdown.md`: The classless Markdown baseline, served as `/markdown.html`. Edit this file to compare headings, prose, lists, quotations, code, tables, and images with no component classes or page-specific CSS.
+- `site/src/elements.html`: The element reference. Every native element, input type, and state the stylesheet targets (plus common ones it does not yet), with no classes or JavaScript, including a right-to-left section for checking logical properties. When you add or change a rule, make sure its element appears here.
 - `site/src/variants.html`: Native HTML comparison samples, with a small stylesheet switcher in `site/src/variants.js`.
 
 Pages reference stylesheets by package, for example `<link rel="stylesheet" href="npm:@chic-css/css/styles.css">` or `new URL("npm:@chic-css/less/dist/styles.css", import.meta.url)`. Yarn links the workspaces into `node_modules`, so this resolves to the local packages.
@@ -60,10 +63,21 @@ Pages reference stylesheets by package, for example `<link rel="stylesheet" href
 | `mise exec -- yarn build`                         | Build every package, then the production site into `site/dist/`.             |
 | `mise exec -- yarn dev:parcel3` / `build:parcel3` | Run the site on the Parcel 3 preview instead of Parcel 2.                    |
 | `mise exec -- yarn try:yarn6`                     | Install, check, and build a temporary copy with Yarn 6.                      |
+| `mise exec -- yarn screenshots`                   | Capture every page from the running dev server into `screenshots/`.          |
 | `mise exec -- yarn build:styles`                  | Build only the SCSS, Less, and Stylus packages into `packages/*/dist/`.      |
 | `mise exec -- yarn compare:styles`                | Check shared-rule parity and report configured token differences.            |
 | `mise exec -- yarn test:styles`                   | Test configuration propagation and guard shared CSS against regressions.     |
 | `mise exec -- yarn workspace <name> <script>`     | Run one package's script, for example `yarn workspace @chic-css/less build`. |
+
+## Visual Review
+
+With `yarn dev` running, `mise exec -- yarn screenshots` captures every page (each `site/src/*.html` plus the Markdown page) at desktop and mobile widths into `screenshots/`, which is not committed. It reports console errors, failed requests, and horizontal overflow, and exits with an error if it finds any.
+
+`--reference` renders the same HTML with the research stylesheets in `inspired-css-frameworks/` instead of Chic CSS, to compare the baseline against its references: for example `yarn screenshots --reference chic,chota,pico --pages markdown,elements`. Use `all` for every reference and `browser` for no stylesheet at all. Class-based components in those frameworks do not apply to Chic's markup, so compare element defaults rather than layout. Other options: `--pages`, `--viewports desktop,mobile`, `--scheme dark`, `--scale 2`, and `--url`.
+
+The script uses [Playwright](https://playwright.dev/), pinned as a development dependency. Its browser is a separate download: run `mise exec -- yarn playwright install chromium` once (it needs internet access). When upgrading Playwright, run that again, because each version expects its own browser build.
+
+## Deployment
 
 The production site is static and can be deployed from `site/dist/` to any static host. `dist*/` output folders, dependency directories, build caches, and the rendered `site/src/markdown.html` are not committed. Keep `yarn.lock` in version control for reproducible installs.
 

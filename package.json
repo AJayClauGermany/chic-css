@@ -23,10 +23,12 @@
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "lint": "stylelint \"packages/*/{*.css,src/**/*.{scss,less,styl,stylus}}\" --max-warnings 0",
+    "screenshots": "node scripts/screenshots.mjs",
     "try:yarn6": "node scripts/try-yarn6.mjs"
   },
   "devDependencies": {
     "oxfmt": "0.70.0",
+    "playwright": "1.63.0",
     "postcss": "8.5.28",
     "postcss-less": "6.0.0",
     "postcss-selector-parser": "7.1.6",

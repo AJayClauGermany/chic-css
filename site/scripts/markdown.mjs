@@ -28,7 +28,7 @@ export async function renderMarkdown() {
       <a href="./index.html">Chic CSS</a>
       <nav aria-label="Main navigation">
         <a href="./index.html">Playground</a> / <a href="./markdown.html" aria-current="page">Markdown</a>
-        / <a href="./variants.html">Variants</a>
+        / <a href="./elements.html">Elements</a> / <a href="./variants.html">Variants</a>
       </nav>
     </header>
     <main>${content}</main>
