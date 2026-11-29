@@ -1,5 +1,9 @@
 export default {
   extends: ["stylelint-config-standard"],
+  rules: {
+    // CSS Overflow 5 scroll-spy state, shipped in Chromium; not yet in Stylelint's list.
+    "selector-pseudo-class-no-unknown": [true, { ignorePseudoClasses: ["target-current"] }],
+  },
   overrides: [
     {
       files: ["**/*.scss"],

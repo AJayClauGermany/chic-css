@@ -5,8 +5,6 @@
 @include meta.load-css("../../css/styles.css");
 
 :root {
-  color-scheme: config.$color-scheme;
-
   @each $name, $value in config.$tokens {
     --chic-#{$name}: #{meta.inspect($value)};
   }

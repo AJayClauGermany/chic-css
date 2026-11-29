@@ -72,6 +72,15 @@ Keep these as optional reading, each for one distinct lesson. All are below the 
 
 Sakura and Picnic occur in both discovery lists; Tacit is in troxler's Class-less and gabrielizalo's Lightweight sections. Almond adds a useful lead from the latter's Lightweight list. Simple.css was just above this pass's screen at 5,014 stars and overlaps these semantic-baseline lessons, so the shortlist stops here rather than growing another catalog. Older references can still teach useful CSS; none is being selected as a maintained runtime dependency.
 
+## Print References
+
+Checked **2026-11-29 (UTC)** for the optional print module. Both licenses were read from the repositories' `LICENSE` files. `print.css` follows their ideas without copying code.
+
+| Reference                    | Code License | Borrow / Avoid                                                                                                                                                                   |
+| ---------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Tufte CSS][tufte], 1.9.0    | MIT          | Book typography: restrained headings, italics for lower levels, small caps to open a text, side notes in a wide margin. Avoid its web-specific width math and font files.        |
+| [Gutenberg][gutenberg], 0.7.0 | MIT          | Print hygiene: written-out link URLs and abbreviations, repeated table headers, avoided breaks inside blocks, orphans and widows. Avoid its heavy `!important` resets.          |
+
 ## Accessibility and CSS-Only Boundaries
 
 The goal is for correct HTML to be the easiest way to get good styling. Follow [WAI's principle that a role is a promise][aria-principles], not a class-name substitute.
@@ -86,12 +95,12 @@ The goal is for correct HTML to be the easiest way to get good styling. Follow [
 
 [Open Props][props-docs] ships ordinary custom-property CSS and optional packs, so token consumption does **not** inherently require PostCSS. Its documentation's 4.0 kB full-bundle figure is **minified plus Brotli**, not comparable to uncompressed or gzip figures above. Do not import its optional normalize/buttons styles as a shortcut: they would introduce a competing visual baseline.
 
-Keep a small Chic-owned semantic token surface, with a future opt-in mapping to upstream primitives and standalone fallbacks. For example, this is an illustrative boundary, not implemented CSS:
+Keep a small Chic-owned semantic token surface, with an opt-in mapping to upstream primitives and standalone fallbacks. `packages/css/open-props.css` implements this boundary; for example:
 
 ```css
 :root {
-  --chic-space-content: var(--size-3, 1rem);
-  --chic-radius-control: var(--radius-2, 0.25rem);
+  --chic-space: var(--size-3, 1rem);
+  --chic-radius: var(--radius-2, 0.25rem);
 }
 ```
 
@@ -140,3 +149,5 @@ No clones were needed for this pass. If later source review needs local copies, 
 [aria-principles]: https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/
 [aria-disabled]: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled
 [dialog]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog
+[tufte]: https://github.com/edwardtufte/tufte-css
+[gutenberg]: https://github.com/BafS/Gutenberg

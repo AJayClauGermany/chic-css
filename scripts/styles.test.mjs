@@ -24,9 +24,9 @@ for (const [name, variant] of Object.entries(variants)) {
     const file = resolve(fixture, name, variant.config);
     let config = await readFile(file, "utf8");
     const replacements = {
-      accent: "#123456",
-      "space-3": "1.5rem",
-      "content-width": "64rem",
+      primary: "#123456",
+      space: "1.5rem",
+      width: "64rem",
       gutter:
         name === "scss"
           ? "var(--site-gutter, clamp(1rem, 5vw, 4rem))"
@@ -56,8 +56,8 @@ test("comparison rejects selector, value, order, license, and token regressions"
   const css = await compileVariant("less");
   for (const broken of [
     css.replace(":focus-visible", ":focus"),
-    css.replace("outline-offset: 4px", "outline-offset: 0"),
-    css.replace("color-scheme: light;", "--chic-background: #f5f3e9; color-scheme: light;"),
+    css.replace("outline-offset: 2px", "outline-offset: 0"),
+    css.replace(/--chic-radius: [^;]+;(?![\s\S]*--chic-radius)/, "$& --chic-radius: 1rem;"),
     css.replace("Copyright (c) 2017 Jenil Gogari", "Copyright removed"),
     css.replace(/--chic-radius: [^;]+;(?![\s\S]*--chic-radius)/, ""),
     css.replace(/--chic-radius: [^;]+;(?![\s\S]*--chic-radius)/, "--chic-radius: 1rem !important;"),
@@ -67,11 +67,39 @@ test("comparison rejects selector, value, order, license, and token regressions"
 });
 
 test("math normalization preserves grouping when calc is part of a larger expression", async () => {
-  const original = "min(calc(100% - 2 * var(--chic-gutter)),";
+  const original = "min(100% - 2 * var(--chic-gutter),";
   const grouped = "min(calc(100% - 2 * var(--chic-gutter)) * 2,";
   const ungrouped = "min(100% - 2 * var(--chic-gutter) * 2,";
   const css = await compileVariant("less");
   assert.throws(() =>
     compareVariant(baseline.replace(original, grouped), css.replace(original, ungrouped)),
   );
+});
+
+test("every token the core and its modules use is declared by the core's :root", async () => {
+  // Per-element hooks are documented inputs with a fallback, not root settings.
+  const hooks = new Set(["--chic-grid-min", "--chic-delay", "--chic-row-gap"]);
+  // Optional settings are read with a fallback, e.g. var(--chic-primary-dark, ...).
+  const declared = new Set([
+    ...baseline.match(/--chic-[\w-]+(?=:)/g),
+    ...[...baseline.matchAll(/var\((--chic-[\w-]+),/g)].map(([, name]) => name),
+  ]);
+  for (const file of [
+    "styles.css",
+    "motion.css",
+    "print.css",
+    "open-props.css",
+    "chota-bridge.css",
+  ]) {
+    const css = await readFile(resolve(packagesRoot, "css", file), "utf8");
+    for (const [, name] of css.matchAll(/var\((--chic-[\w-]+)/g)) {
+      assert.ok(declared.has(name) || hooks.has(name), `${file} uses undeclared ${name}`);
+    }
+    // Modules may override derived tokens (print forces ink colors) but never invent settings.
+    if (file !== "styles.css") {
+      for (const [name] of css.matchAll(/--chic-[\w-]+(?=:)/g)) {
+        assert.ok(declared.has(name) || hooks.has(name), `${file} declares unknown ${name}`);
+      }
+    }
+  }
 });

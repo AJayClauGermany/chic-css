@@ -1,0 +1,51 @@
+/*
+ * Chic CSS Open Props adapter (optional). Load after Open Props and Chic CSS:
+ *   <link rel="stylesheet" href="https://unpkg.com/open-props">
+ *   <link rel="stylesheet" href="styles.css">
+ *   <link rel="stylesheet" href="open-props.css">
+ *
+ * Chic stays the visual design; this file only maps Chic settings onto Open
+ * Props primitives (https://github.com/argyleink/open-props, MIT; token names
+ * only, no code copied). Every mapping falls back to Chic's own default, so the
+ * page still works if Open Props is missing. Chic never redefines Open Props
+ * names. Uncomment or add lines to adopt more of an Open Props theme, e.g.
+ *   --chic-primary: var(--green-9, #127c4a);
+ */
+
+:root {
+  --chic-font-sans: var(
+    --font-sans,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    roboto,
+    ubuntu,
+    cantarell,
+    "Noto Sans",
+    "Helvetica Neue",
+    sans-serif
+  );
+  --chic-font-serif: var(
+    --font-serif,
+    charter,
+    "Bitstream Charter",
+    "Sitka Text",
+    cambria,
+    georgia,
+    serif
+  );
+  --chic-font-mono: var(
+    --font-mono,
+    ui-monospace,
+    "SFMono-Regular",
+    "SF Mono",
+    menlo,
+    monaco,
+    consolas,
+    "Liberation Mono",
+    monospace
+  );
+  --chic-space: var(--size-3, 1rem);
+  --chic-radius: var(--radius-2, 0.25rem);
+  --chic-ease: var(--ease-3, cubic-bezier(0.25, 0, 0.3, 1));
+}

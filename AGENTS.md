@@ -21,10 +21,15 @@
 - Run: `mise exec -- yarn dev`.
 - Validate changes: `mise exec -- yarn check` and `mise exec -- yarn build`.
 - Review visual changes: with `yarn dev` running, `mise exec -- yarn screenshots` saves every page to `screenshots/`; add `--reference chota,pico` (or `all`) to render the same HTML with the research stylesheets. Restart `yarn dev` after `git checkout`/`stash`/branch switches, which Parcel's watcher can miss.
-- Show every styled element on `site/src/elements.html` (classless, no JavaScript), so its appearance can be reviewed.
+- Show every styled element on `site/src/elements.html` (classless, no JavaScript), so its appearance can be reviewed. Opt-in classes and utilities go on `site/src/components.html`.
 - Format project files: `mise exec -- yarn format` (Oxfmt). Check without writing with `mise exec -- yarn format:check`.
 - Lint: `mise exec -- yarn lint` (Stylelint for package sources, never `dist/`).
-- Keep framework styles in `packages/css/styles.css`, demo pages in `site/src/`, and JavaScript limited to small progressive enhancements.
+- Keep the framework core in `packages/css/styles.css` and optional modules beside it (`motion.css`, `print.css`, `open-props.css`, `chota-bridge.css`). Demo pages live in `site/src/`; keep JavaScript limited to small progressive enhancements.
+- One configuration root: every value derives from the settings block at the top of `styles.css` (mirrored in each preprocessor config). Modules only read `--chic-*` tokens the core declares; `yarn test:styles` enforces this. Add a setting only when users genuinely need to change it, and add it to all three preprocessor configs.
+- Core rules live in cascade layers (`chic.tokens`, `chic.base`, `chic.components`; modules fill `chic.motion` and `chic.print`); utilities stay unlayered. Within a layer, `:where()` rules tie at zero specificity, so later rules win: put contextual overrides after the generic rule they refine.
+- No motion in the core; anything animated goes in `motion.css` behind `prefers-reduced-motion: no-preference`.
+- HTML is the structure, CSS the style and temporary state, JavaScript the exception (persistence and the like). Target the latest Chromium for state features (`:has()`, popover, invoker commands, scroll markers, `:target-current`) and make sure other browsers still get something usable. Cover each stateful feature in `scripts/browser.test.mjs`, which runs Chromium with JavaScript disabled (`yarn test:browser`, part of `yarn check`), and review pages with `yarn screenshots --no-js`.
+- Check dark mode and print as well as light screens: `yarn screenshots --scheme dark` and `--media print`. `node scripts/restyle.mjs <url>` previews an existing site with Chic.
 - Prefer semantic HTML and browser-native interactions before adding application state or utility classes.
 - Commit `yarn.lock`; do not commit generated output or dependency caches.
 - Yarn disables dependency install scripts by default (`enableScripts: false`). Allow required scripts individually through `dependenciesMeta` in `package.json` rather than enabling all scripts.

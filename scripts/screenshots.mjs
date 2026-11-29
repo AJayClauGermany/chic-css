@@ -3,6 +3,9 @@
 //   node scripts/screenshots.mjs                      Chic CSS, desktop and mobile
 //   node scripts/screenshots.mjs --reference chota    the same pages styled by a reference
 //   node scripts/screenshots.mjs --reference all --pages markdown,elements
+//   node scripts/screenshots.mjs --scheme dark        dark color scheme (files end in -dark)
+//   node scripts/screenshots.mjs --media print        print styles (files end in -print)
+//   node scripts/screenshots.mjs --no-js              JavaScript disabled (files end in -nojs)
 //
 // Pages come from the running dev server (`yarn dev`, or --url for another server). Images
 // go to screenshots/ (ignored by Git). A reference run strips the page's stylesheets and
@@ -29,6 +32,8 @@ const { values } = parseArgs({
     viewports: { type: "string", default: Object.keys(viewports).join(",") },
     reference: { type: "string" },
     scheme: { type: "string", default: "light" },
+    media: { type: "string", default: "screen" },
+    "no-js": { type: "boolean", default: false },
     scale: { type: "string", default: "1" },
   },
 });
@@ -68,6 +73,15 @@ const split = (list) =>
 const pages = values.pages ? split(values.pages) : await listPages();
 const sizes = split(values.viewports);
 for (const size of sizes) if (!viewports[size]) fail(`Unknown viewport: ${size}`);
+if (!["light", "dark"].includes(values.scheme)) fail(`Unknown scheme: ${values.scheme}`);
+if (!["screen", "print"].includes(values.media)) fail(`Unknown media: ${values.media}`);
+const variant = [
+  values.scheme === "dark" && "-dark",
+  values.media === "print" && "-print",
+  values["no-js"] && "-nojs",
+]
+  .filter(Boolean)
+  .join("");
 
 // "chic" is the project's own stylesheet; "browser" removes all styles.
 let themes = ["chic"];
@@ -105,9 +119,11 @@ for (const theme of themes) {
       viewport: viewports[size],
       deviceScaleFactor: Number(values.scale),
       colorScheme: values.scheme,
+      javaScriptEnabled: !values["no-js"],
     });
     for (const name of pages) {
       const page = await context.newPage();
+      await page.emulateMedia({ media: values.media });
       const errors = [];
       page.on("console", (msg) => msg.type() === "error" && errors.push(msg.text()));
       page.on("pageerror", (error) => errors.push(error.message));
@@ -132,7 +148,7 @@ for (const theme of themes) {
       );
       if (overflow > 0 && theme === "chic") errors.push(`horizontal overflow: ${overflow}px`);
       const suffix = theme === "chic" ? "" : `-${theme}`;
-      const file = resolve(out, `${name}-${size}${suffix}.png`);
+      const file = resolve(out, `${name}-${size}${suffix}${variant}.png`);
       await page.screenshot({ path: file, fullPage: true });
       problems += errors.length;
       console.log(

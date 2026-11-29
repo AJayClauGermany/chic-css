@@ -1,0 +1,204 @@
+/*!
+ * Chic CSS Chota bridge (optional, temporary). Load after styles.css on a site
+ * that is moving from Chota, so its existing classes and custom properties keep
+ * working while templates are converted to plain semantic HTML. Delete it once
+ * no template uses these names. Class and property names follow Chota:
+ * https://github.com/jenil/chota/blob/7d780731421fc987d8f7a1c8f66c730d8573684c/dist/chota.css
+ * Copyright (c) 2017 Jenil Gogari, MIT License (notice reproduced in styles.css).
+ *
+ * Chota sets html { font-size: 62.5% }, so its 1rem is 10px; Chic keeps 1rem at
+ * the browser default (usually 16px). Divide rem lengths in your own CSS by 1.6.
+ */
+
+/* Chota's custom properties, answered by Chic tokens (light and dark aware). */
+/* stylelint-disable custom-property-pattern -- these are Chota's own names */
+:root {
+  --bg-color: var(--chic-bg);
+  --bg-secondary-color: var(--chic-subtle);
+  --color-primary: var(--chic-accent);
+  --color-lightGrey: var(--chic-border);
+  --color-grey: var(--chic-muted);
+  --color-darkGrey: var(--chic-fg);
+  --color-error: var(--chic-danger);
+  --color-success: var(--chic-positive);
+  --grid-maxWidth: var(--chic-width);
+  --grid-gutter: var(--chic-space-4);
+  --font-color: var(--chic-fg);
+  --font-family-sans: var(--chic-font-sans);
+  --font-family-mono: var(--chic-font-mono);
+  --chic-color-scheme: light;
+}
+/* stylelint-enable custom-property-pattern */
+
+/* Chota themes switch with body.dark; Chota is light otherwise (see :root above). */
+:root:has(> body.dark) {
+  --chic-color-scheme: dark;
+}
+
+@layer chic.components {
+  /* Header navigation: .nav > .container > .nav-left / .nav-center / .nav-right */
+  .nav,
+  .nav > .container {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--chic-space-2) var(--chic-space-3);
+  }
+
+  .nav-left,
+  .nav-center,
+  .nav-right {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--chic-space-1) var(--chic-space-3);
+  }
+
+  .nav-center {
+    justify-content: center;
+  }
+
+  .nav-right {
+    justify-content: end;
+  }
+
+  .nav .brand {
+    color: inherit;
+    font-size: 1.25em;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Twelve-column rows. Explicit class names, no [class*="col-"] matching. */
+  .row {
+    --chic-row-gap: var(--chic-space-4);
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--chic-row-gap);
+  }
+
+  .row > :is(.col, .col-1, .col-2, .col-3, .col-4, .col-5, .col-6) {
+    min-inline-size: 0;
+    margin-block-end: var(--chic-space-3);
+  }
+
+  .row > :is(.col-7, .col-8, .col-9, .col-10, .col-11, .col-12) {
+    min-inline-size: 0;
+    margin-block-end: var(--chic-space-3);
+  }
+
+  .col {
+    flex: 1 1 0;
+  }
+
+  .col-1 {
+    flex: 0 0 calc((100% + var(--chic-row-gap)) / 12 - var(--chic-row-gap));
+  }
+
+  .col-2 {
+    flex: 0 0 calc((100% + var(--chic-row-gap)) / 6 - var(--chic-row-gap));
+  }
+
+  .col-3 {
+    flex: 0 0 calc((100% + var(--chic-row-gap)) / 4 - var(--chic-row-gap));
+  }
+
+  .col-4 {
+    flex: 0 0 calc((100% + var(--chic-row-gap)) / 3 - var(--chic-row-gap));
+  }
+
+  .col-5 {
+    flex: 0 0 calc((100% + var(--chic-row-gap)) * 5 / 12 - var(--chic-row-gap));
+  }
+
+  .col-6 {
+    flex: 0 0 calc((100% + var(--chic-row-gap)) / 2 - var(--chic-row-gap));
+  }
+
+  .col-7 {
+    flex: 0 0 calc((100% + var(--chic-row-gap)) * 7 / 12 - var(--chic-row-gap));
+  }
+
+  .col-8 {
+    flex: 0 0 calc((100% + var(--chic-row-gap)) * 2 / 3 - var(--chic-row-gap));
+  }
+
+  .col-9 {
+    flex: 0 0 calc((100% + var(--chic-row-gap)) * 3 / 4 - var(--chic-row-gap));
+  }
+
+  .col-10 {
+    flex: 0 0 calc((100% + var(--chic-row-gap)) * 5 / 6 - var(--chic-row-gap));
+  }
+
+  .col-11 {
+    flex: 0 0 calc((100% + var(--chic-row-gap)) * 11 / 12 - var(--chic-row-gap));
+  }
+
+  .col-12 {
+    flex: 0 0 100%;
+  }
+
+  /* Like Chota, columns stack on small screens. */
+  @media (width < 600px) {
+    .row > :is(.col, .col-1, .col-2, .col-3, .col-4, .col-5, .col-6) {
+      flex: 0 0 100%;
+    }
+
+    .row > :is(.col-7, .col-8, .col-9, .col-10, .col-11) {
+      flex: 0 0 100%;
+    }
+  }
+}
+
+/* Chota utilities, mapped to their Chic equivalents (in comments). */
+.text-left {
+  text-align: start; /* .tl */
+}
+
+.text-center {
+  text-align: center; /* .tc */
+}
+
+.text-right {
+  text-align: end; /* .tr */
+}
+
+.text-primary {
+  color: var(--chic-accent); /* .accent */
+}
+
+.text-grey {
+  color: var(--chic-muted); /* .muted */
+}
+
+.is-center {
+  display: flex; /* .flex .items-center .justify-center */
+  align-items: center;
+  justify-content: center;
+}
+
+.is-full-width {
+  inline-size: 100%; /* .w-100 */
+}
+
+.is-hidden {
+  display: none; /* .dn */
+}
+
+.pull-right {
+  float: inline-end;
+}
+
+.pull-left {
+  float: inline-start;
+}
+
+@media print {
+  .hide-pr {
+    display: none !important; /* .no-print, from print.css */
+  }
+}

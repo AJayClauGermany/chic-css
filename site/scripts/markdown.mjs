@@ -24,15 +24,23 @@ export async function renderMarkdown() {
     <link rel="stylesheet" href="npm:@chic-css/css/styles.css">
   </head>
   <body>
+    <a href="#content">Skip to content</a>
     <header>
       <a href="./index.html">Chic CSS</a>
-      <nav aria-label="Main navigation">
-        <a href="./index.html">Playground</a> / <a href="./markdown.html" aria-current="page">Markdown</a>
-        / <a href="./elements.html">Elements</a> / <a href="./variants.html">Variants</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./elements.html">Elements</a></li>
+          <li><a href="./components.html">Components</a></li>
+          <li><a href="./portfolio.html">Portfolio</a></li>
+          <li><a href="./blog.html">Blog</a></li>
+          <li><a href="./markdown.html" aria-current="page">Markdown</a></li>
+          <li><a href="./variants.html">Variants</a></li>
+        </ul>
       </nav>
     </header>
-    <main>${content}</main>
-    <footer><small>Chic CSS / Markdown content. Native HTML. No page-specific styles.</small></footer>
+    <main id="content"><article>${content}</article></main>
+    <footer><p>Chic CSS / Markdown content. Native HTML. No page-specific styles.</p></footer>
   </body>
 </html>
 `,

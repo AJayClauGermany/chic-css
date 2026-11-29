@@ -5,139 +5,260 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Chic CSS: a playground for semantic HTML, modern CSS, and a little JavaScript."
+      content="Chic CSS: classless, semantic CSS for portfolios and blogs, configured from one root."
     />
-    <title>Chic CSS | The Playground</title>
+    <title>Chic CSS | Overview</title>
     <link rel="stylesheet" href="npm:@chic-css/css/styles.css" />
-    <script type="module" src="./main.js"></script>
+    <link rel="stylesheet" href="npm:@chic-css/css/motion.css" />
+    <link rel="stylesheet" href="npm:@chic-css/css/print.css" />
+    <script type="module" src="./theme.js"></script>
   </head>
   <body>
-    <div class="chic-page">
-      <header>
-        <a href="./index.html">Chic CSS</a>
-        <nav aria-label="Main navigation">
-          <a href="./index.html" aria-current="page">Playground</a> /
-          <a href="./markdown.html">Markdown</a> / <a href="./elements.html">Elements</a> /
-          <a href="./variants.html">Variants</a>
-        </nav>
-        <small>A work in progress / 001</small>
-      </header>
-      <main>
-        <div class="chic-intro">
-          <small>LESS MACHINERY. MORE EXPRESSION.</small>
-          <h1>Let the browser do its thing.</h1>
-          <p>
-            Semantic HTML. Expressive CSS. A little JavaScript where it matters. Four CSS
-            references, one small starting point.
-          </p>
+    <a href="#content">Skip to content</a>
+    <header>
+      <a href="./index.html">Chic CSS</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./index.html" aria-current="page">Overview</a></li>
+          <li><a href="./elements.html">Elements</a></li>
+          <li><a href="./components.html">Components</a></li>
+          <li><a href="./portfolio.html">Portfolio</a></li>
+          <li><a href="./blog.html">Blog</a></li>
+          <li><a href="./markdown.html">Markdown</a></li>
+          <li><a href="./variants.html">Variants</a></li>
+        </ul>
+      </nav>
+      <select data-theme-picker aria-label="Color theme">
+        <option value="auto">Auto theme</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </header>
+    <main id="content">
+      <hgroup class="slide-up">
+        <h1 class="f1 lh-title">Write the HTML. The style follows.</h1>
+        <p class="measure">
+          Chic CSS styles semantic HTML directly, with Chota's quiet look, Pico's classless
+          defaults, and a few Tachyons-style utilities for the occasional adjustment. It is made for
+          portfolios, blogs, and other mostly static sites.
+        </p>
+      </hgroup>
+      <p class="cluster">
+        <a class="button primary" href="#start">Get started</a>
+        <a class="button outline" href="./portfolio.html">See a portfolio</a>
+        <a class="button clear" href="./post.html">Read a blog post</a>
+      </p>
+
+      <section aria-labelledby="start" class="mt5">
+        <h2 id="start">Start with one stylesheet</h2>
+        <p>
+          Link the core. Headers, navigation, articles, forms, tables, and media are styled by their
+          elements and structure, not by classes. Add the optional modules when you want them.
+        </p>
+        <pre
+          tabindex="0"
+          aria-label="Stylesheet links"
+        ><code>&lt;link rel="stylesheet" href="@chic-css/css/styles.css"&gt;  &lt;!-- required --&gt;
+&lt;link rel="stylesheet" href="@chic-css/css/motion.css"&gt;  &lt;!-- transitions and animation --&gt;
+&lt;link rel="stylesheet" href="@chic-css/css/print.css"&gt;   &lt;!-- book-like printing --&gt;</code></pre>
+        <div class="grid mt4">
+          <article class="card">
+            <h3>Core</h3>
+            <p>
+              Settings, a classless page shell, typography, forms, tables, media, a handful of
+              opt-in components, and small utilities. No motion and no JavaScript.
+            </p>
+            <footer><code>styles.css</code></footer>
+          </article>
+          <article class="card">
+            <h3>Motion</h3>
+            <p>
+              Hover and focus transitions, dialogs and disclosures that ease open, view transitions,
+              and entrance or scroll-reveal utilities. Off for reduced motion.
+            </p>
+            <footer><code>motion.css</code></footer>
+          </article>
+          <article class="card">
+            <h3>Print</h3>
+            <p>
+              A book on paper: serif type, justified text, side notes in the margin, link URLs
+              written out, and screen-only controls removed.
+            </p>
+            <footer><code>print.css</code></footer>
+          </article>
+          <article class="card">
+            <h3>Open Props</h3>
+            <p>
+              An optional adapter that maps Chic settings onto Open Props sizes, radii, fonts, and
+              easing, with Chic's values as fallbacks. Open Props is never required.
+            </p>
+            <footer><code>open-props.css</code></footer>
+          </article>
+          <article class="card">
+            <h3>Chota bridge</h3>
+            <p>
+              A temporary file for sites moving from Chota: its rows, columns, header navigation,
+              text utilities, variables, and <code>body.dark</code> keep working until templates are
+              converted.
+            </p>
+            <footer><code>chota-bridge.css</code></footer>
+          </article>
         </div>
-        <section class="chic-grid" aria-label="The playground">
-          <article class="chic-card">
-            <small>01 / INTERACTION</small>
-            <h2>A little state</h2>
-            <p>A few lines of JavaScript handle the interaction. CSS handles the rest.</p>
-            <p id="count" role="status">Button presses: 0</p>
-            <div class="chic-cluster">
-              <!-- main.js enables these buttons; without JavaScript they stay disabled. -->
-              <button type="button" id="increment" disabled>Add one</button>
-              <button type="button" id="reset" class="chic-outline" disabled>Reset</button>
-              <button type="button" disabled>Disabled</button>
-            </div>
-            <noscript>
-              <p><small>JavaScript is disabled, so the counter is unavailable.</small></p>
-            </noscript>
-          </article>
-          <article class="chic-card">
-            <small>02 / NATIVE BY DEFAULT</small>
-            <h2>Already built in</h2>
-            <p>Some interactions need no application code at all.</p>
-            <details>
-              <summary>Start with the platform</summary>
-              <p>
-                This disclosure is native HTML. Its keyboard behavior and open state need no
-                JavaScript.
-              </p>
-            </details>
-            <p>Everything on this page except the counter also works with JavaScript disabled.</p>
-            <pre tabindex="0" aria-label="HTML example"><code>&lt;details&gt;
-  &lt;summary&gt;Native HTML&lt;/summary&gt;
-  &lt;p&gt;No script required.&lt;/p&gt;
-&lt;/details&gt;</code></pre>
-          </article>
-          <article class="chic-card">
-            <small>03 / NATIVE CONTROLS</small>
-            <h2>A form, not a widget</h2>
-            <form>
-              <fieldset>
-                <legend>Try the controls</legend>
-                <label for="email">Email (required)</label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  aria-describedby="email-hint"
-                />
-                <small id="email-hint"
-                  >Demo only. Nothing is sent. Try an invalid address, then leave the field.</small
-                >
-                <label for="density">Preferred density</label>
-                <select id="density" name="density">
-                  <option value="comfortable">Comfortable</option>
-                  <option value="compact">Compact</option>
-                </select>
-                <label for="notes">Notes</label>
-                <textarea id="notes" name="notes" rows="3"></textarea>
-                <label><input type="checkbox" name="native" /> Keep browser-native controls</label>
-                <label for="spacing">Spacing sample</label>
-                <input id="spacing" type="range" name="spacing" min="0" max="10" />
-              </fieldset>
-              <div class="chic-cluster">
-                <button type="reset">Reset form</button>
-                <button type="submit" disabled>Submit unavailable</button>
-              </div>
-            </form>
-          </article>
-          <article class="chic-card">
-            <small>04 / SHARED VALUES</small>
-            <h2>Four points of reference</h2>
-            <table>
-              <caption>
-                Ingredients in this first CSS pass
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Source</th>
-                  <th scope="col">Contribution</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Chota</th>
-                  <td>Restrained controls and typography</td>
-                </tr>
-                <tr>
-                  <th scope="row">Pico</th>
-                  <td>Semantic elements and forms</td>
-                </tr>
-                <tr>
-                  <th scope="row">Cirrus</th>
-                  <td>Cards, tables, and progress</td>
-                </tr>
-                <tr>
-                  <th scope="row">Tachyons</th>
-                  <td>A small, consistent spacing scale</td>
-                </tr>
-              </tbody>
-            </table>
-            <label for="sample-progress">Progress sample: 2 of 4</label>
-            <progress id="sample-progress" value="2" max="4">50%</progress>
-          </article>
-        </section>
-      </main>
-      <footer>
-        <small>Chic CSS / A playground, not a finished framework.</small>
-      </footer>
-    </div>
+      </section>
+
+      <section aria-labelledby="configure" class="mt5">
+        <h2 id="configure">Configure everything from one root</h2>
+        <p class="measure">
+          Every color, space, and font derives from the settings below. Override them in a
+          <code>:root</code> rule after the stylesheet, or edit the one configuration file of the
+          SCSS, Less, or Stylus build. Dark mode, hover states, borders, muted text, and readable
+          button text are computed for you.
+        </p>
+        <pre tabindex="0" aria-label="Configuration example"><code>:root {
+  --chic-primary: #6b3fa0;      /* links, buttons, focus, accents */
+  --chic-background: #fffdf8;   /* light page */
+  --chic-text: #2b2b2b;
+  --chic-font-body: var(--chic-font-serif);
+  --chic-width: 64rem;          /* page column */
+}</code></pre>
+        <figure class="overflow-auto">
+          <table>
+            <caption>
+              Settings on
+              <code>:root</code>
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Setting</th>
+                <th scope="col">Default</th>
+                <th scope="col">Drives</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>--chic-color-scheme</code></th>
+                <td><code>light dark</code></td>
+                <td>Automatic dark mode; set <code>light</code> or <code>dark</code> to fix one</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-primary</code>, <code>-dark</code></th>
+                <td><code>#127c4a</code>, lightened</td>
+                <td>Links, primary buttons, focus rings, callouts, current page</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-background</code>, <code>-dark</code></th>
+                <td><code>#fff</code>, <code>#18191c</code></td>
+                <td>Page, cards, and every tint and border mixed from it</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-text</code>, <code>-dark</code></th>
+                <td><code>#333</code>, <code>#e8e8ea</code></td>
+                <td>Body text, muted text, control borders</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-error</code>, <code>--chic-success</code></th>
+                <td><code>#c53030</code>, <code>#2b7a3b</code></td>
+                <td>Validation states and inline code</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>--chic-font-sans</code>, <code>-serif</code>, <code>-mono</code>
+                </th>
+                <td>System stacks</td>
+                <td>Font families, used by the next three settings</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>--chic-font-body</code>, <code>-heading</code>, <code>-print</code>
+                </th>
+                <td>Sans, body, serif</td>
+                <td>Which family the page, headings, and printed pages use</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-font-size</code>, <code>--chic-line-height</code></th>
+                <td><code>100%</code>, <code>1.6</code></td>
+                <td>Root type size and rhythm</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-space</code></th>
+                <td><code>1rem</code></td>
+                <td>The spacing scale (0.25, 0.5, 1, 2, and 4 times) and density</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-radius</code></th>
+                <td><code>0.25rem</code></td>
+                <td>Corners of controls, cards, and code</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-width</code>, <code>--chic-measure</code></th>
+                <td><code>72rem</code>, <code>42rem</code></td>
+                <td>
+                  Page column; reading column for pages whose <code>main</code> holds an article
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-gutter</code></th>
+                <td><code>clamp(1rem, 4vw, 2rem)</code></td>
+                <td>Space between the page column and the window edge</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-duration</code>, <code>--chic-ease</code></th>
+                <td><code>0.2s</code>, ease out</td>
+                <td>All timing in the motion module</td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
+      </section>
+
+      <section aria-labelledby="structure" class="mt5">
+        <h2 id="structure">Structure is the API</h2>
+        <div class="grid">
+          <div>
+            <h3 class="f4">Page shell</h3>
+            <p>
+              <code>body &gt; header</code>, <code>main</code>, and <code>footer</code> share a
+              centered column. The first link in the header is the brand, and its
+              <code>nav</code> becomes a menu with <code>aria-current="page"</code> marked.
+            </p>
+          </div>
+          <div>
+            <h3 class="f4">Reading pages</h3>
+            <p>
+              When <code>main</code> contains an <code>article</code>, the page narrows to a
+              comfortable line length. An <code>aside</code> in an article is a callout on screen
+              and a side note in print.
+            </p>
+          </div>
+          <div>
+            <h3 class="f4">Forms</h3>
+            <p>
+              Labels, inputs, hints in a following <code>small</code>, validation through
+              <code>:user-invalid</code> and <code>aria-invalid</code>, and submit buttons that are
+              primary because they submit.
+            </p>
+          </div>
+          <div>
+            <h3 class="f4">State without JavaScript</h3>
+            <p>
+              A theme picker, dialogs, popover menus, a collapsing site menu, scroll-spy tables of
+              contents, and carousels all run on HTML and CSS. Script only remembers the theme. See
+              <a href="./components.html#state">the examples</a>.
+            </p>
+          </div>
+          <div>
+            <h3 class="f4">Small adjustments</h3>
+            <p>
+              Tachyons-style utilities share the same tokens: <code>mt4</code>, <code>tc</code>,
+              <code>f3</code>, <code>muted</code>, <code>measure</code>, <code>br-100</code>,
+              <code>flex items-center gap2</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Chic CSS / Apache-2.0. Native HTML, one root of settings, optional motion and print.</p>
+    </footer>
   </body>
 </html>
