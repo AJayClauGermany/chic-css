@@ -5,7 +5,7 @@
 - Vanilla Browser CSS: Focus on modern (latest 3 release) of CSS
 - Node 24 LTS and Yarn 4: Exact versions are pinned in `mise.toml`; keep Yarn aligned with `package.json`. Yarn 4 is the baseline; Yarn 6 (Rust rewrite) is a later upgrade target, so avoid Yarn-4-only features that would block it (plugins, constraints, PnP-specific settings). Stick to the `workspace:` protocol and plain `yarn workspaces foreach`. Do not use Corepack.
 - Yarn workspaces: `packages/css` (`@chic-css/css`, the native core), `packages/{scss,less,stylus}` (configurable variants, each compiled by its own `build.mjs` into `dist/`), and `site/` (`@chic-css/site`, the Parcel demo pages).
-- Parcel 2, zero configuration: no `.parcelrc` and no Parcel plugins. Parcel only bundles HTML, CSS, JavaScript, and assets so the site also builds unchanged on Parcel 3. Do anything Parcel 3 cannot do by default (preprocessors, the Markdown page shell) before Parcel runs, inside the owning workspace. Reference stylesheets by package with `npm:@chic-css/...` URLs.
+- Parcel 2, zero configuration: no `.parcelrc` and no Parcel plugins. Parcel only bundles HTML, CSS, JavaScript, and assets so the site also builds unchanged on Parcel 3. Do anything Parcel 3 cannot do by default (preprocessors, the Markdown page shell) before Parcel runs, inside the owning workspace. Reference stylesheets by package with `npm:@chic-css/...` URLs. Check upgrades with `yarn build:parcel3` / `yarn dev:parcel3` and `yarn try:yarn6`; Parcel 3 dropping the CSS `/*!` license comment is a known, accepted alpha gap.
 
 ## Design Guidance
 

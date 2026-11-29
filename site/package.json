@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "node scripts/markdown.mjs && parcel build \"src/*.html\" --dist-dir dist"
+    "build": "node scripts/markdown.mjs && node scripts/parcel.mjs"
   },
   "browserslist": [
     "last 3 Chrome versions",
@@ -23,6 +23,7 @@
     "@chic-css/stylus": "workspace:*"
   },
   "devDependencies": {
+    "@parcel/parcel3": "3.0.0-alpha.4",
     "marked": "18.0.14",
     "parcel": "2.16.4"
   }

@@ -50,20 +50,22 @@ Pages reference stylesheets by package, for example `<link rel="stylesheet" href
 
 ## Commands
 
-| Command                                       | Purpose                                                                      |
-| --------------------------------------------- | ---------------------------------------------------------------------------- |
-| `mise exec -- yarn dev`                       | Start the development server with live updates.                              |
-| `mise exec -- yarn check`                     | Check formatting, lint styles, and run the stylesheet tests.                 |
-| `mise exec -- yarn format`                    | Format project files with Oxfmt.                                             |
-| `mise exec -- yarn format:check`              | Check formatting without changing files.                                     |
-| `mise exec -- yarn lint`                      | Lint CSS, SCSS, Less, and Stylus sources with Stylelint.                     |
-| `mise exec -- yarn build`                     | Build every package, then the production site into `site/dist/`.             |
-| `mise exec -- yarn build:styles`              | Build only the SCSS, Less, and Stylus packages into `packages/*/dist/`.      |
-| `mise exec -- yarn compare:styles`            | Check shared-rule parity and report configured token differences.            |
-| `mise exec -- yarn test:styles`               | Test configuration propagation and guard shared CSS against regressions.     |
-| `mise exec -- yarn workspace <name> <script>` | Run one package's script, for example `yarn workspace @chic-css/less build`. |
+| Command                                           | Purpose                                                                      |
+| ------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `mise exec -- yarn dev`                           | Start the development server with live updates.                              |
+| `mise exec -- yarn check`                         | Check formatting, lint styles, and run the stylesheet tests.                 |
+| `mise exec -- yarn format`                        | Format project files with Oxfmt.                                             |
+| `mise exec -- yarn format:check`                  | Check formatting without changing files.                                     |
+| `mise exec -- yarn lint`                          | Lint CSS, SCSS, Less, and Stylus sources with Stylelint.                     |
+| `mise exec -- yarn build`                         | Build every package, then the production site into `site/dist/`.             |
+| `mise exec -- yarn dev:parcel3` / `build:parcel3` | Run the site on the Parcel 3 preview instead of Parcel 2.                    |
+| `mise exec -- yarn try:yarn6`                     | Install, check, and build a temporary copy with Yarn 6.                      |
+| `mise exec -- yarn build:styles`                  | Build only the SCSS, Less, and Stylus packages into `packages/*/dist/`.      |
+| `mise exec -- yarn compare:styles`                | Check shared-rule parity and report configured token differences.            |
+| `mise exec -- yarn test:styles`                   | Test configuration propagation and guard shared CSS against regressions.     |
+| `mise exec -- yarn workspace <name> <script>`     | Run one package's script, for example `yarn workspace @chic-css/less build`. |
 
-The production site is static and can be deployed from `site/dist/` to any static host. `dist/` and `dist-dev/` folders, dependency directories, build caches, and the rendered `site/src/markdown.html` are not committed. Keep `yarn.lock` in version control for reproducible installs.
+The production site is static and can be deployed from `site/dist/` to any static host. `dist*/` output folders, dependency directories, build caches, and the rendered `site/src/markdown.html` are not committed. Keep `yarn.lock` in version control for reproducible installs.
 
 ## Configurable Stylesheet Experiments
 
@@ -113,9 +115,16 @@ The tooling is arranged so Parcel and Yarn need as little project-specific confi
 - **Yarn workspaces** use only the `workspace:` protocol and `yarn workspaces foreach` with `--all`, `--include`, `--exclude`, `--topological`, `--parallel`, `--interlaced`, and `--jobs`. `.yarnrc.yml` sets only `nodeLinker: node-modules`, for straightforward integration with the compilers and bundler. Dependency install scripts are disabled by default in this Yarn release, and none are required.
 - **Watching** uses Node's built-in `node --watch-path` in each preprocessor package and `fs.watch` for Markdown; there is no extra watcher or process runner.
 
-To try Parcel 3, change `parcel` in `site/package.json` to the 3.x version and reinstall: the site builds and serves unchanged (verified with `3.0.0-alpha.4`). One known difference: Parcel 3 removes `/*! */` comments from bundled CSS, so the upstream MIT notice in `packages/css/styles.css` no longer reaches the site's CSS bundle. The package builds in `packages/*/dist/` keep it either way. Resolve that before deploying a Parcel 3 build, for example by linking a notices file from the pages.
+### Trying Parcel 3 and Yarn 6
 
-To try Yarn 6, change the version in `mise.toml` and `packageManager`, then regenerate `yarn.lock` (Yarn 6 uses a JSON lockfile).
+Parcel 2 and Yarn 4 stay the defaults. Two opt-in switches make it easy to check the project against the next major versions:
+
+- **Parcel 3:** `mise exec -- yarn dev:parcel3` or `mise exec -- yarn build:parcel3`. These set `CHIC_PARCEL=3`, and `site/scripts/parcel.mjs` then runs the `parcel3` command from [`@parcel/parcel3`](https://www.npmjs.com/package/@parcel/parcel3), Parcel's package for installing Parcel 3 beside Parcel 2. Output goes to `site/dist-parcel3/` (dev: `site/dist-dev-parcel3/`), never the Parcel 2 folders. Verified with `3.0.0-alpha.4`.
+- **Yarn 6:** `mise exec -- yarn try:yarn6`. This copies the working tree (tracked and unignored files, without `yarn.lock`) to a temporary folder, sets `packageManager` to Yarn 6 there, and runs `yarn install`, `yarn check`, and `yarn build`. Your checkout and its lockfile are never changed. On failure, the copy is kept and its path printed. It needs a Yarn 6 executable: install [Yarn Switch](https://yarnpkg.com/getting-started/install) (looked up at `~/.yarn/switch/bin/yarn`), or set `YARN6` to a Yarn 6 binary. `YARN6_VERSION` overrides the pinned version. Arguments replace the default steps, for example `yarn try:yarn6 build:parcel3` to try both at once.
+
+The known Parcel 3 difference: it removes `/*! */` comments from bundled CSS, so the upstream MIT notice in `packages/css/styles.css` does not reach the site's CSS bundle. The package builds in `packages/*/dist/` keep it either way. This is accepted while Parcel 3 is in alpha; resolve it before deploying a Parcel 3 build.
+
+To switch permanently later: for Parcel, replace `parcel` with the 3.x version in `site/package.json` and drop `@parcel/parcel3` and the switch. For Yarn, change the version in `mise.toml` and `packageManager`, then regenerate `yarn.lock` (Yarn 6 uses a JSON lockfile).
 
 Browser targets, set in `site/package.json`, cover the latest three releases of Chrome, Edge, Firefox, Safari, and iOS Safari.
 

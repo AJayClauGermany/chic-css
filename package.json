@@ -13,14 +13,17 @@
   ],
   "scripts": {
     "dev": "yarn build:styles && yarn workspaces foreach --all --include '@chic-css/*' --parallel --interlaced --jobs unlimited run dev",
+    "dev:parcel3": "CHIC_PARCEL=3 yarn dev",
     "build": "yarn workspaces foreach --all --include '@chic-css/*' --topological run build",
+    "build:parcel3": "CHIC_PARCEL=3 yarn build",
     "build:styles": "yarn workspaces foreach --all --include '@chic-css/*' --exclude @chic-css/site run build",
     "check": "yarn format:check && yarn lint && yarn test:styles",
     "compare:styles": "node scripts/styles.mjs",
     "test:styles": "node --test scripts/styles.test.mjs",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
-    "lint": "stylelint \"packages/*/{*.css,src/**/*.{scss,less,styl,stylus}}\" --max-warnings 0"
+    "lint": "stylelint \"packages/*/{*.css,src/**/*.{scss,less,styl,stylus}}\" --max-warnings 0",
+    "try:yarn6": "node scripts/try-yarn6.mjs"
   },
   "devDependencies": {
     "oxfmt": "0.70.0",
