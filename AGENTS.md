@@ -12,6 +12,7 @@
 - Read the [CSS framework research](./inspired-css-frameworks/RESEARCH_INDEX.md) before designing styles or components. Chota is the visual baseline; Pico informs semantic defaults; Cirrus informs component coverage; Tachyons informs sparing utilities.
 - Be classless-first, not classless at the expense of semantics. Prefer native elements and behavior; style ARIA roles/states only when they describe real semantics and implemented behavior. Accessibility takes priority over avoiding JavaScript.
 - Borrow small, understandable pieces from permissively licensed code. Favor less-popular additional references; verify the exact source license and retain required notices when copying or adapting code. Code and documentation/assets can have different licenses.
+- Reading upstream sources: cloud sessions may block github.com pages and the GitHub API. Pinned files still load from `https://raw.githubusercontent.com/<owner>/<repo>/<commit>/<path>`, `git clone --depth 1` works, and the docs/demo sites (and npm, unpkg, jsDelivr) are reachable and can be rendered with Playwright.
 - Keep Open Props compatibility at the token boundary, not as a visual dependency. Do not add Open Props, a PostCSS pipeline, or upstream framework tooling as part of this research direction.
 
 ## Development

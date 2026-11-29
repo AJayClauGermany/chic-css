@@ -75,7 +75,7 @@ With `yarn dev` running, `mise exec -- yarn screenshots` captures every page (ea
 
 `--reference` renders the same HTML with the research stylesheets in `inspired-css-frameworks/` instead of Chic CSS, to compare the baseline against its references: for example `yarn screenshots --reference chic,chota,pico --pages markdown,elements`. Use `all` for every reference and `browser` for no stylesheet at all. Class-based components in those frameworks do not apply to Chic's markup, so compare element defaults rather than layout. Other options: `--pages`, `--viewports desktop,mobile`, `--scheme dark`, `--scale 2`, and `--url`.
 
-The script uses [Playwright](https://playwright.dev/) but does not install it, because it needs a browser download. If it reports that Playwright is missing, install it globally (`npm install --global playwright`, then `npx playwright install chromium`).
+The script uses [Playwright](https://playwright.dev/), pinned as a development dependency. Its browser is a separate download: run `mise exec -- yarn playwright install chromium` once (it needs internet access). When upgrading Playwright, run that again, because each version expects its own browser build.
 
 ## Deployment
 

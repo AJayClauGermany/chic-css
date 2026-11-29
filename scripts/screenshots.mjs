@@ -8,11 +8,11 @@
 // go to screenshots/ (ignored by Git). A reference run strips the page's stylesheets and
 // injects inspired-css-frameworks/<name>/*.css, so the same HTML can be compared with the
 // frameworks Chic CSS borrows from; their class-based components will not apply.
-// Playwright is not a project dependency: it is loaded from wherever Node can find it.
+// Playwright's browser is downloaded separately: `yarn playwright install chromium`.
 import { mkdir, readdir, readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
 import { basename, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { chromium } from "playwright";
 
 const root = resolve(import.meta.dirname, "..");
 const referenceDir = resolve(root, "inspired-css-frameworks");
@@ -32,18 +32,6 @@ const { values } = parseArgs({
     scale: { type: "string", default: "1" },
   },
 });
-
-let chromium;
-try {
-  ({ chromium } = createRequire(import.meta.url)("playwright"));
-} catch {
-  console.error(
-    "Playwright was not found. Install it where Node can resolve it, for example\n" +
-      "  npm install --global playwright && npx playwright install chromium\n" +
-      "or add it as a development dependency of this repository.",
-  );
-  process.exit(1);
-}
 
 // Every site/src/*.html page, plus the page rendered from markdown.md.
 async function listPages() {
@@ -101,7 +89,13 @@ try {
 
 const out = resolve(root, values.out);
 await mkdir(out, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium
+  .launch()
+  .catch((error) =>
+    fail(
+      `${error.message.split("\n")[0]}\nInstall the browser with: mise exec -- yarn playwright install chromium`,
+    ),
+  );
 let problems = 0;
 
 for (const theme of themes) {
