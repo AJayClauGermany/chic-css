@@ -52,6 +52,25 @@
         scheme with CSS alone, and <code>nav[aria-label="Breadcrumb"]</code> gets separators.
       </p>
 
+      <details>
+        <summary>On this page</summary>
+        <nav aria-label="On this page">
+          <ol>
+            <li><a href="#text-level">Text-level semantics</a></li>
+            <li><a href="#headings">Headings</a></li>
+            <li><a href="#lists">Lists</a></li>
+            <li><a href="#articles">Articles</a></li>
+            <li><a href="#blocks">Blocks and media</a></li>
+            <li><a href="#tables">Tables</a></li>
+            <li><a href="#forms">Forms</a></li>
+            <li><a href="#indicators">Indicators</a></li>
+            <li><a href="#disclosure">Disclosure</a></li>
+            <li><a href="#dialogs">Dialog and popover</a></li>
+            <li><a href="#direction">Right to left</a></li>
+          </ol>
+        </nav>
+      </details>
+
       <section aria-labelledby="text-level">
         <h2 id="text-level">Text-level semantics</h2>
         <p>
@@ -376,14 +395,18 @@
       </section>
 
       <section aria-labelledby="dialogs">
-        <h2 id="dialogs">Dialog</h2>
-        <p>Opened with invoker commands, so no script is needed in supporting browsers.</p>
+        <h2 id="dialogs">Dialog and popover</h2>
+        <p>Both open from buttons with HTML attributes alone, so no script is needed.</p>
         <button type="button" commandfor="el-dialog" command="show-modal">Open the dialog</button>
         <dialog id="el-dialog" aria-labelledby="el-dialog-title">
           <h3 id="el-dialog-title">A modal dialog</h3>
           <p>Focus moves inside; Escape or the button closes it.</p>
           <button type="button" commandfor="el-dialog" command="close">Close</button>
         </dialog>
+        <button type="button" popovertarget="el-popover">Show a popover</button>
+        <div id="el-popover" popover>
+          <p>A popover sits by its button and closes on Escape or an outside click.</p>
+        </div>
       </section>
 
       <section aria-labelledby="direction" lang="ar" dir="rtl">

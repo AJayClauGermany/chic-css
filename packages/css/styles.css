@@ -126,14 +126,32 @@
     --chic-space-5: calc(var(--chic-space) * 4);
   }
 
+  /*
+   * Theme without JavaScript: data-theme-picker on a select, on a group of
+   * radios, or on one checkbox. The checked value (auto, light, dark) sets the
+   * page scheme; value="toggle" on a checkbox flips the visitor's system scheme.
+   */
   [data-theme="light"],
-  :root:has([data-theme-picker] [value="light"]:checked) {
+  :root:has(
+    [data-theme-picker] [value="light"]:checked,
+    [data-theme-picker][value="light"]:checked
+  ) {
     color-scheme: light;
   }
 
   [data-theme="dark"],
-  :root:has([data-theme-picker] [value="dark"]:checked) {
+  :root:has(
+    [data-theme-picker] [value="dark"]:checked,
+    [data-theme-picker][value="dark"]:checked,
+    [data-theme-picker][value="toggle"]:checked
+  ) {
     color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:has([data-theme-picker][value="toggle"]:checked) {
+      color-scheme: light;
+    }
   }
 }
 
@@ -195,6 +213,7 @@
     clip-path: inset(50%);
     inline-size: 1px;
     block-size: 1px;
+    padding: 0;
     overflow: hidden;
     white-space: nowrap;
   }
@@ -469,6 +488,16 @@
     padding-block-start: var(--chic-space-3);
     border-block-start: 1px solid var(--chic-border);
     font-size: 0.875em;
+  }
+
+  /* The URL fragment's target: leave room above it, and mark a followed footnote. */
+  :where(:target) {
+    scroll-margin-block-start: var(--chic-space-4);
+  }
+
+  :where([role="doc-endnotes"], section[data-footnotes], section.footnotes) :where(li:target) {
+    border-radius: var(--chic-radius);
+    background: var(--chic-tint);
   }
 
   /* Code */
@@ -825,6 +854,36 @@
     margin-block-end: var(--chic-space-1);
   }
 
+  /*
+   * Popovers open from a button with popovertarget or commandfor, no script,
+   * and sit next to that button where anchor positioning is supported.
+   */
+  :where([popover]) {
+    padding: var(--chic-space-3);
+    border: 1px solid var(--chic-border);
+    border-radius: var(--chic-radius);
+    background: var(--chic-surface);
+    color: var(--chic-fg);
+    box-shadow: 0 0.5rem 1.5rem color-mix(in oklab, #000 20%, transparent);
+  }
+
+  /* Without anchor positioning, popovers keep the browser's centered placement. */
+  @supports (position-area: block-end) {
+    :where([popover]) {
+      margin: var(--chic-space-1) 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-inline, flip-block;
+    }
+
+    :where(body > header nav[popover]) {
+      position-area: block-end span-inline-start;
+    }
+  }
+
+  :where([popover] > :last-child) {
+    margin-block-end: 0;
+  }
+
   /* Dialog */
   :where(dialog) {
     inline-size: min(100% - 2 * var(--chic-gutter), 40rem);
@@ -972,6 +1031,70 @@
     text-underline-offset: 0.4em;
   }
 
+  /*
+   * Scroll-spy without script: links mark the section in view (:target-current)
+   * in tables of contents (a nav in main, aside, or details) and in header or
+   * footer menus whose links all point into the page (one-page sites). Menus
+   * that mix pages and sections keep aria-current="page" instead.
+   */
+  :where(
+    :is(main, aside, details) nav:not([aria-label~="breadcrumb" i]),
+    :is(header, footer) nav:not(:has(a:not([href^="#"])))
+  ) {
+    scroll-target-group: auto;
+  }
+
+  :where(nav a:target-current) {
+    color: var(--chic-accent);
+    text-decoration-color: currentcolor;
+  }
+
+  :where(header nav, footer nav) :where(a:target-current) {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.4em;
+  }
+
+  /*
+   * A site menu that collapses on small screens without script: put popover on
+   * the header nav and a popovertarget button right before it. Wide screens
+   * show the nav inline and hide the button. The menu rules above display navs
+   * as flex, so a closed popover is hidden again here.
+   */
+  :where(header nav[popover]:not(:popover-open), footer nav[popover]:not(:popover-open)) {
+    display: none;
+  }
+
+  :where(body > header nav[popover]) :where(ul, ol) {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  @media (width >= 48rem) {
+    :where(body > header button[popovertarget]:has(+ nav[popover])) {
+      display: none;
+    }
+
+    :where(body > header nav[popover]) {
+      display: flex;
+      position: static;
+      inset: auto;
+      overflow: visible;
+      inline-size: auto;
+      block-size: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      box-shadow: none;
+    }
+
+    :where(body > header nav[popover]) :where(ul, ol) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
   /* Breadcrumbs: nav[aria-label="Breadcrumb"] > ol, as in the WAI pattern. */
   :where(nav[aria-label~="breadcrumb" i]) {
     margin-block-end: var(--chic-space-3);
@@ -1111,6 +1234,92 @@
 
   table.striped tbody tr:nth-child(even) {
     background: var(--chic-subtle);
+  }
+
+  /*
+   * A carousel: one item per view with scroll snapping everywhere, plus
+   * browser-made dots and previous/next buttons where ::scroll-marker exists.
+   * Give it an accessible name (aria-label) and put it on a list.
+   */
+  .carousel {
+    display: grid;
+    grid-auto-columns: 100%;
+    grid-auto-flow: column;
+    gap: var(--chic-space-3);
+    margin-block-end: var(--chic-space-3);
+    padding: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    list-style: none;
+    anchor-name: --chic-carousel;
+    anchor-scope: --chic-carousel;
+    scroll-marker-group: after;
+    scroll-snap-type: inline mandatory;
+    counter-reset: chic-slide;
+  }
+
+  .carousel > * {
+    margin: 0;
+    counter-increment: chic-slide;
+    scroll-snap-align: center;
+  }
+
+  .carousel::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    gap: var(--chic-space-2);
+    margin-block-end: var(--chic-space-3);
+  }
+
+  .carousel > ::scroll-marker {
+    content: "" / "Slide " counter(chic-slide);
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border: 1px solid var(--chic-control);
+    border-radius: 50%;
+  }
+
+  .carousel > ::scroll-marker:target-current {
+    border-color: var(--chic-accent);
+    background: var(--chic-accent);
+  }
+
+  .carousel::scroll-button(*) {
+    position: absolute;
+    position-anchor: --chic-carousel;
+    inset-block-start: anchor(center);
+    margin-inline: var(--chic-space-2);
+    translate: 0 -50%;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--chic-surface) 85%, transparent);
+    color: var(--chic-fg);
+    box-shadow: var(--chic-shadow);
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+
+  .carousel::scroll-button(*):disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .carousel::scroll-button(inline-start) {
+    content: "‹" / "Previous";
+    inset-inline-start: anchor(start);
+  }
+
+  .carousel::scroll-button(inline-end) {
+    content: "›" / "Next";
+    inset-inline-end: anchor(end);
+  }
+
+  @supports selector(::scroll-marker) {
+    .carousel {
+      scrollbar-width: none;
+    }
   }
 }
 

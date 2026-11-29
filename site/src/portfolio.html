@@ -17,7 +17,8 @@
     <a href="#content">Skip to content</a>
     <header>
       <a href="./portfolio.html">Alex Morgan</a>
-      <nav aria-label="Main">
+      <button type="button" popovertarget="site-menu">Menu</button>
+      <nav id="site-menu" popover aria-label="Main">
         <ul>
           <li><a href="./portfolio.html" aria-current="page">Home</a></li>
           <li><a href="#projects">Projects</a></li>
@@ -26,11 +27,7 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-      <select data-theme-picker aria-label="Color theme">
-        <option value="auto">Auto theme</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
+      <label><input type="checkbox" data-theme-picker value="toggle" /> Switch theme</label>
     </header>
     <main id="content">
       <hgroup class="tc mv5 slide-up">

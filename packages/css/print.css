@@ -95,6 +95,26 @@
       display: none !important;
     }
 
+    /* A disclosure that only holds navigation (a table of contents). */
+    :where(details:has(> nav):not(:has(> :not(summary, nav)))) {
+      display: none;
+    }
+
+    /* Carousels print every slide, one after another, without their controls. */
+    :where(.carousel) {
+      display: block;
+      overflow: visible;
+      scroll-marker-group: none;
+    }
+
+    :where(.carousel > * + *) {
+      margin-block-start: 1em;
+    }
+
+    :where(.carousel)::scroll-button(*) {
+      display: none;
+    }
+
     :where(body > header, body > main, body > footer, .container) {
       inline-size: auto;
       margin-inline: 0;

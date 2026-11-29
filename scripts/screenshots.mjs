@@ -5,6 +5,7 @@
 //   node scripts/screenshots.mjs --reference all --pages markdown,elements
 //   node scripts/screenshots.mjs --scheme dark        dark color scheme (files end in -dark)
 //   node scripts/screenshots.mjs --media print        print styles (files end in -print)
+//   node scripts/screenshots.mjs --no-js              JavaScript disabled (files end in -nojs)
 //
 // Pages come from the running dev server (`yarn dev`, or --url for another server). Images
 // go to screenshots/ (ignored by Git). A reference run strips the page's stylesheets and
@@ -32,6 +33,7 @@ const { values } = parseArgs({
     reference: { type: "string" },
     scheme: { type: "string", default: "light" },
     media: { type: "string", default: "screen" },
+    "no-js": { type: "boolean", default: false },
     scale: { type: "string", default: "1" },
   },
 });
@@ -73,7 +75,11 @@ const sizes = split(values.viewports);
 for (const size of sizes) if (!viewports[size]) fail(`Unknown viewport: ${size}`);
 if (!["light", "dark"].includes(values.scheme)) fail(`Unknown scheme: ${values.scheme}`);
 if (!["screen", "print"].includes(values.media)) fail(`Unknown media: ${values.media}`);
-const variant = [values.scheme === "dark" && "-dark", values.media === "print" && "-print"]
+const variant = [
+  values.scheme === "dark" && "-dark",
+  values.media === "print" && "-print",
+  values["no-js"] && "-nojs",
+]
   .filter(Boolean)
   .join("");
 
@@ -113,6 +119,7 @@ for (const theme of themes) {
       viewport: viewports[size],
       deviceScaleFactor: Number(values.scale),
       colorScheme: values.scheme,
+      javaScriptEnabled: !values["no-js"],
     });
     for (const name of pages) {
       const page = await context.newPage();

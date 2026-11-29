@@ -63,9 +63,26 @@ From these, the core derives role tokens such as `--chic-bg`, `--chic-fg`, `--ch
 ### Dark mode and themes
 
 - With the default `--chic-color-scheme: light dark`, pages follow the visitor's system setting.
-- `data-theme="dark"` or `data-theme="light"` on any element switches that element and its contents; on `<html>` it switches the page, which is all a theme toggle script needs to set.
-- `<select data-theme-picker>` with `auto`, `light`, and `dark` options switches the page with CSS alone (`:has()`); a script is only needed to remember the choice (see `site/src/theme.js`).
+- `data-theme="dark"` or `data-theme="light"` on any element switches that element and its contents; on `<html>` it switches the page.
 - Any element with a `data-theme` attribute re-derives the palette from settings set on it: `<section data-theme style="--chic-primary: #6b3fa0">`.
+- Theme pickers need no JavaScript (next section).
+
+### State without JavaScript
+
+HTML carries the structure, CSS handles style and temporary state, and JavaScript is only for what CSS cannot do, such as remembering a choice. Everything below works with JavaScript disabled in current Chromium; other browsers fall back as noted. `yarn test:browser` checks each one in Chromium with JavaScript turned off.
+
+| What                  | Markup                                                                                                                                                     | Without support                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Theme picker          | `data-theme-picker` on a `select` or radio group (`auto`/`light`/`dark`), or on one checkbox with `value="dark"`; `value="toggle"` flips the system scheme | Works wherever `:has()` does (all current engines) |
+| Remembering the theme | Optional: `site/src/theme.js` stores the picker's value; it is the only script involved                                                                    | Choice lasts for the page                          |
+| Dialog                | `<button commandfor="id" command="show-modal">` and a `dialog`                                                                                             | Needs a one-line `showModal()`                     |
+| Popover and menus     | `<button popovertarget="id">` and an element with `popover`; it is anchored below its button                                                               | Opens centered                                     |
+| Collapsing site menu  | `popover` on the header `nav` and a `popovertarget` button right before it: inline on wide screens, a menu below 48rem                                     | Opens centered                                     |
+| Scroll-spy            | A `nav` of in-page links in `main`, `aside`, or `details`, or a header/footer menu whose links are all in-page: the section in view is marked              | No marking                                         |
+| Carousel              | `ul.carousel` with `aria-label`: CSS-generated dots and previous/next buttons                                                                              | A swipeable, snapping strip                        |
+| Disclosure, accordion | `details`/`summary`; `details name="group"` for exclusive panels                                                                                           | Already everywhere                                 |
+| Followed footnote     | Links to `role="doc-endnotes"` or Markdown footnote items highlight the target                                                                             | Already everywhere                                 |
+| Form feedback         | `:user-invalid` and `aria-invalid` border the field and color its hint                                                                                     | Already everywhere                                 |
 
 ### Structure conventions
 
@@ -80,7 +97,7 @@ Styling follows the HTML you already write:
 
 ### Opt-in components and utilities
 
-Components: `.grid` (responsive columns; set `--chic-grid-min` to change the breakpoint), `.cluster` (wrapping row without bullets), `.card` (raised panel; leading media runs to its edges), `.tag`, button modifiers `.primary`, `.outline`, `.clear`, `.button` for links, `.container`, and `table.striped`.
+Components: `.grid` (responsive columns; set `--chic-grid-min` to change the breakpoint), `.cluster` (wrapping row without bullets), `.card` (raised panel; leading media runs to its edges), `.tag`, button modifiers `.primary`, `.outline`, `.clear`, `.button` for links, `.container`, `table.striped`, and `.carousel`.
 
 Utilities use the Tachyons grammar on Chic tokens with logical properties (`v`/`h` mean block/inline, `t`/`b` block start/end, `l`/`r` inline start/end): spacing `ma pa mv pv mh ph mt mb ml mr pt pb pl pr gap` with steps `0`–`5`, plus `center`, `ml-auto`, `mr-auto`; layout `dn di db dib flex inline-flex flex-wrap flex-column flex-auto flex-none items-* justify-*`; type `f1`–`f7 tl tc tr b fw5 fw6 normal i ttu tracked lh-solid lh-title lh-copy sans-serif serif code measure nowrap truncate`; color `accent muted danger positive color-inherit bg-subtle bg-surface bg-tint bg-accent`; shape `ba bt bb bn br0 br1 br2 br-100 br-pill shadow-1`; size `w1`–`w5 h1`–`h5 w-100 w-auto mw-100 mw-none aspect-16x9 aspect-4x3 aspect-1x1`; and `list overflow-auto overflow-hidden clip`. `motion.css` adds `fade-in slide-up scale-in reveal dim grow lift` (stagger with `--chic-delay`).
 
@@ -153,7 +170,7 @@ Pages reference stylesheets by package, for example `<link rel="stylesheet" href
 | Command                                           | Purpose                                                                      |
 | ------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `mise exec -- yarn dev`                           | Start the development server with live updates.                              |
-| `mise exec -- yarn check`                         | Check formatting, lint styles, and run the stylesheet tests.                 |
+| `mise exec -- yarn check`                         | Check formatting, lint styles, and run the stylesheet and browser tests.     |
 | `mise exec -- yarn format`                        | Format project files with Oxfmt.                                             |
 | `mise exec -- yarn format:check`                  | Check formatting without changing files.                                     |
 | `mise exec -- yarn lint`                          | Lint CSS, SCSS, Less, and Stylus sources with Stylelint.                     |
@@ -165,13 +182,14 @@ Pages reference stylesheets by package, for example `<link rel="stylesheet" href
 | `mise exec -- yarn build:styles`                  | Build only the SCSS, Less, and Stylus packages into `packages/*/dist/`.      |
 | `mise exec -- yarn compare:styles`                | Check shared-rule parity and report configured token differences.            |
 | `mise exec -- yarn test:styles`                   | Test configuration propagation and guard shared CSS against regressions.     |
+| `mise exec -- yarn test:browser`                  | Check stateful features in Chromium with JavaScript disabled.                |
 | `mise exec -- yarn workspace <name> <script>`     | Run one package's script, for example `yarn workspace @chic-css/less build`. |
 
 ## Visual Review
 
 With `yarn dev` running, `mise exec -- yarn screenshots` captures every page (each `site/src/*.html` plus the Markdown page) at desktop and mobile widths into `screenshots/`, which is not committed. It reports console errors, failed requests, and horizontal overflow, and exits with an error if it finds any.
 
-`--reference` renders the same HTML with the research stylesheets in `inspired-css-frameworks/` instead of Chic CSS, to compare the baseline against its references: for example `yarn screenshots --reference chic,chota,pico --pages markdown,elements`. Use `all` for every reference and `browser` for no stylesheet at all. Class-based components in those frameworks do not apply to Chic's markup, so compare element defaults rather than layout. Other options: `--pages`, `--viewports desktop,mobile`, `--scheme dark` (files end in `-dark`), `--media print` (print styles, files end in `-print`), `--scale 2`, and `--url`.
+`--reference` renders the same HTML with the research stylesheets in `inspired-css-frameworks/` instead of Chic CSS, to compare the baseline against its references: for example `yarn screenshots --reference chic,chota,pico --pages markdown,elements`. Use `all` for every reference and `browser` for no stylesheet at all. Class-based components in those frameworks do not apply to Chic's markup, so compare element defaults rather than layout. Other options: `--pages`, `--viewports desktop,mobile`, `--scheme dark` (files end in `-dark`), `--media print` (print styles, files end in `-print`), `--no-js` (JavaScript disabled, files end in `-nojs`), `--scale 2`, and `--url`.
 
 `node scripts/restyle.mjs <url>...` loads existing pages, saves them as they are, then removes their stylesheets (except those matched by `--keep`), injects the local Chic modules named by `--modules`, and saves them again into `restyle/`, reporting horizontal overflow. Use it to judge how far a site is from a drop-in switch.
 

@@ -309,12 +309,57 @@
         </ul>
       </section>
 
-      <section aria-labelledby="dialog">
-        <h2 id="dialog">Dialog without JavaScript</h2>
+      <section aria-labelledby="state">
+        <h2 id="state">State without JavaScript</h2>
+        <p class="measure">
+          Everything in this section works with JavaScript turned off. Chromium supports all of it
+          today; other browsers fall back to something usable, noted for each.
+        </p>
+
+        <h3>Theme pickers</h3>
+        <p>
+          Put <code>data-theme-picker</code> on a <code>select</code> (as in the header), on a group
+          of radios, or on one checkbox. The checked value sets the page scheme through
+          <code>:has()</code>; a script is only needed to remember the choice.
+        </p>
+        <div class="grid">
+          <fieldset data-theme-picker>
+            <legend>Radio group</legend>
+            <label
+              ><input type="radio" name="demo-theme" value="auto" checked /> Match the system</label
+            >
+            <label><input type="radio" name="demo-theme" value="light" /> Light</label>
+            <label><input type="radio" name="demo-theme" value="dark" /> Dark</label>
+          </fieldset>
+          <div>
+            <p>A single toggle, like a sun and moon button, flips the system scheme:</p>
+            <pre tabindex="0" aria-label="Theme toggle markup"><code>&lt;label&gt;
+  &lt;input type="checkbox" data-theme-picker value="toggle"&gt;
+  Switch theme
+&lt;/label&gt;</code></pre>
+          </div>
+        </div>
+
+        <h3>Menus and popovers</h3>
+        <p>
+          A <code>popover</code> opened by <code>popovertarget</code> appears next to its button and
+          closes on Escape or an outside click. On the portfolio page the header <code>nav</code> is
+          a popover, so it collapses into a menu button on small screens.
+        </p>
+        <button type="button" popovertarget="share-menu">Share this page</button>
+        <div id="share-menu" popover>
+          <ul class="list">
+            <li><a href="mailto:?subject=Chic%20CSS">Email a link</a></li>
+            <li><a href="https://bsky.app/intent/compose?text=Chic%20CSS">Post to Bluesky</a></li>
+            <li><a href="#state">Copy the address bar</a></li>
+          </ul>
+        </div>
+
+        <h3>Dialog</h3>
         <p>
           A native <code>dialog</code> opened with invoker commands (<code>commandfor</code> and
-          <code>command</code>). Browsers without invoker commands need a one-line
-          <code>showModal()</code> call instead.
+          <code>command</code>). Without invoker commands, browsers need a one-line
+          <code>showModal()</code> call.
         </p>
         <button type="button" commandfor="demo-dialog" command="show-modal">Open dialog</button>
         <dialog id="demo-dialog" aria-labelledby="demo-dialog-title">
@@ -330,6 +375,35 @@
             </p>
           </form>
         </dialog>
+
+        <h3>Carousel</h3>
+        <p>
+          <code>ul.carousel</code> snaps one item per view. Where <code>::scroll-marker</code>
+          exists, the browser adds dots and previous and next buttons; elsewhere it is a swipeable
+          strip.
+        </p>
+        <ul class="carousel" aria-label="Example slides">
+          <li class="card tc">
+            <h4>Plan</h4>
+            <p>Scope a weekend project to one mechanic.</p>
+          </li>
+          <li class="card tc">
+            <h4>Build</h4>
+            <p>Ship the smallest version that is fun.</p>
+          </li>
+          <li class="card tc">
+            <h4>Polish</h4>
+            <p>Spend the last hours on sound and feel.</p>
+          </li>
+        </ul>
+
+        <h3>Scroll-spy and targets</h3>
+        <p>
+          Links in any <code>nav</code> that point into the page mark the section in view
+          (<code>:target-current</code>), so a table of contents or a one-page menu follows the
+          reader. A footnote reached through its link is highlighted. Try both on the
+          <a href="./post.html">blog post</a>.
+        </p>
       </section>
     </main>
     <footer>
