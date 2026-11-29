@@ -1,0 +1,17 @@
+{
+  "name": "@chic-css/stylus",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Chic CSS configured through Stylus variables (src/config.styl).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "style": "dist/styles.css",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node --watch-path=src --watch-path=../css --watch-preserve-output build.mjs"
+  },
+  "devDependencies": {
+    "@chic-css/css": "workspace:*",
+    "stylus": "0.63.0"
+  }
+}

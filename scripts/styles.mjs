@@ -1,32 +1,25 @@
+// Compare each preprocessor package's output with the native CSS core. This parses CSS
+// for comparison only; it is not a PostCSS transformation or build pipeline.
 import assert from "node:assert/strict";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import less from "less";
 import postcss from "postcss";
 import selectorParser from "postcss-selector-parser";
 import valueParser from "postcss-value-parser";
-import * as sass from "sass";
-import stylus from "stylus";
+import { compile as less } from "../packages/less/build.mjs";
+import { compile as scss } from "../packages/scss/build.mjs";
+import { compile as stylus } from "../packages/stylus/build.mjs";
 
-export const projectRoot = fileURLToPath(new URL("../", import.meta.url));
+export const packagesRoot = resolve(import.meta.dirname, "../packages");
 export const variants = {
-  scss: { entry: "scss/styles.scss", config: "scss/_config.scss" },
-  less: { entry: "less/styles.less", config: "less/config.less" },
-  stylus: { entry: "stylus/styles.styl", config: "stylus/config.styl" },
+  scss: { compile: scss, config: "src/_config.scss" },
+  less: { compile: less, config: "src/config.less" },
+  stylus: { compile: stylus, config: "src/config.styl" },
 };
 
-export async function compileVariant(name, sourceRoot = resolve(projectRoot, "src")) {
-  const filename = resolve(sourceRoot, "variants", variants[name].entry);
-  const source = await readFile(filename, "utf8");
-  switch (name) {
-    case "scss":
-      return sass.compileAsync(filename, { style: "expanded", charset: false }).then((r) => r.css);
-    case "less":
-      return less.render(source, { filename, math: "parens-division" }).then((r) => r.css);
-    case "stylus":
-      return stylus(source).set("filename", filename).set("include css", true).render();
-  }
+// `root` holds the css/ and <variant>/ package directories (a copy of packages/ in tests).
+export function compileVariant(name, root = packagesRoot) {
+  return variants[name].compile(resolve(root, name));
 }
 
 function normalizeValue(value) {
@@ -67,7 +60,6 @@ function normalizeSelector(selector) {
   }).processSync(selector, { lossless: false });
 }
 
-// Parse for comparison only, not as a PostCSS transformation/build pipeline.
 function structure(nodes) {
   return nodes
     .filter((node) => node.type !== "comment")
@@ -129,39 +121,24 @@ export function compareVariant(baseline, compiled) {
 }
 
 async function main() {
-  const [command, ...flags] = process.argv.slice(2);
-  if (
-    !["build", "compare"].includes(command) ||
-    flags.some((flag) => flag !== "--strict") ||
-    (command === "build" && flags.length)
-  ) {
-    throw new Error("Usage: node scripts/styles.mjs build|compare [--strict]");
+  const flags = process.argv.slice(2);
+  if (flags.some((flag) => flag !== "--strict")) {
+    throw new Error("Usage: node scripts/styles.mjs [--strict]");
   }
-  const baseline = await readFile(resolve(projectRoot, "src/styles.css"), "utf8");
-  const output = resolve(projectRoot, "dist/styles");
-  if (command === "build") {
-    await mkdir(output, { recursive: true });
-    await writeFile(resolve(output, "chic.css"), baseline);
-  }
+  const baseline = await readFile(resolve(packagesRoot, "css/styles.css"), "utf8");
   let changed = false;
   for (const name of Object.keys(variants)) {
-    const css = await compileVariant(name);
-    const differences = compareVariant(baseline, css);
-    if (command === "build") {
-      await writeFile(resolve(output, `chic.${name}.css`), css);
-      console.log(`dist/styles/chic.${name}.css (${Buffer.byteLength(css)} bytes)`);
-    } else {
-      console.log(
-        `${name}: shared rules and license intact; ${differences.length} configuration differences`,
-      );
-      if (differences.length) console.table(differences);
-    }
+    const differences = compareVariant(baseline, await compileVariant(name));
+    console.log(
+      `${name}: shared rules and license intact; ${differences.length} configuration differences`,
+    );
+    if (differences.length) console.table(differences);
     changed ||= differences.length > 0;
   }
   if (flags.includes("--strict") && changed) process.exitCode = 1;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (import.meta.main) {
   try {
     await main();
   } catch (error) {

@@ -8,7 +8,7 @@
       content="Compare native CSS with configurable SCSS, Less, and Stylus on the same HTML."
     />
     <title>Chic CSS | Stylesheet Variants</title>
-    <link id="active-stylesheet" rel="stylesheet" href="./styles.css" />
+    <link id="active-stylesheet" rel="stylesheet" href="npm:@chic-css/css/styles.css" />
     <script type="module" src="./variants.js"></script>
   </head>
   <body>
@@ -16,7 +16,7 @@
       <a href="./index.html">Chic CSS</a>
       <nav class="chic-cluster" aria-label="Main navigation">
         <a href="./index.html">Playground</a>
-        <a href="./markdown.md">Markdown</a>
+        <a href="./markdown.html">Markdown</a>
         <a href="./variants.html" aria-current="page">Variants</a>
       </nav>
       <small>One page / Four stylesheets</small>
@@ -36,16 +36,18 @@
           aria-describedby="stylesheet-help stylesheet-status"
           disabled
         >
-          <option value="css" data-config="src/styles.css" selected>Native CSS (baseline)</option>
-          <option value="scss" data-config="src/variants/scss/_config.scss">SCSS</option>
-          <option value="less" data-config="src/variants/less/config.less">Less</option>
-          <option value="stylus" data-config="src/variants/stylus/config.styl">Stylus</option>
+          <option value="css" data-config="packages/css/styles.css" selected>
+            Native CSS (baseline)
+          </option>
+          <option value="scss" data-config="packages/scss/src/_config.scss">SCSS</option>
+          <option value="less" data-config="packages/less/src/config.less">Less</option>
+          <option value="stylus" data-config="packages/stylus/src/config.styl">Stylus</option>
         </select>
         <small id="stylesheet-help">
           Edit the source configuration, rebuild, and compare. Switching requires JavaScript; all
           samples below work without it.
         </small>
-        <p>Editable configuration: <code id="config-path">src/styles.css</code></p>
+        <p>Editable configuration: <code id="config-path">packages/css/styles.css</code></p>
         <p id="stylesheet-status" role="status" aria-live="polite" aria-atomic="true">
           Native CSS (baseline) is active.
         </p>

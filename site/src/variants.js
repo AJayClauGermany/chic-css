@@ -1,8 +1,8 @@
 const stylesheets = {
   css: new URL(document.getElementById("active-stylesheet").href),
-  scss: new URL("./variants/scss/styles.scss", import.meta.url),
-  less: new URL("./variants/less/styles.less", import.meta.url),
-  stylus: new URL("./variants/stylus/styles.styl", import.meta.url),
+  scss: new URL("npm:@chic-css/scss/dist/styles.css", import.meta.url),
+  less: new URL("npm:@chic-css/less/dist/styles.css", import.meta.url),
+  stylus: new URL("npm:@chic-css/stylus/dist/styles.css", import.meta.url),
 };
 
 const selector = document.getElementById("stylesheet-choice");

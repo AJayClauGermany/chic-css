@@ -1,0 +1,30 @@
+{
+  "name": "@chic-css/site",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The Chic CSS playground, Markdown baseline, and variant comparison pages.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/markdown.mjs && node scripts/parcel.mjs"
+  },
+  "browserslist": [
+    "last 3 Chrome versions",
+    "last 3 Edge versions",
+    "last 3 Firefox versions",
+    "last 3 Safari versions",
+    "last 3 iOS versions"
+  ],
+  "dependencies": {
+    "@chic-css/css": "workspace:*",
+    "@chic-css/less": "workspace:*",
+    "@chic-css/scss": "workspace:*",
+    "@chic-css/stylus": "workspace:*"
+  },
+  "devDependencies": {
+    "@parcel/parcel3": "3.0.0-alpha.4",
+    "marked": "18.0.14",
+    "parcel": "2.16.4"
+  }
+}

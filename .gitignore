@@ -1,6 +1,9 @@
 node_modules/
 dist/
-elm-stuff/
-src/generated/
+dist-parcel3/
+dist-dev/
+dist-dev-parcel3/
+.parcel-cache/
+site/src/markdown.html
 .yarn/
 .DS_Store

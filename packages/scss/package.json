@@ -1,0 +1,17 @@
+{
+  "name": "@chic-css/scss",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Chic CSS configured through a Sass module (src/_config.scss).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "style": "dist/styles.css",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node --watch-path=src --watch-path=../css --watch-preserve-output build.mjs"
+  },
+  "devDependencies": {
+    "@chic-css/css": "workspace:*",
+    "sass": "1.105.1"
+  }
+}

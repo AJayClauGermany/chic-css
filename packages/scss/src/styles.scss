@@ -2,7 +2,7 @@
 @use "config";
 
 // Reuse the native CSS core instead of maintaining a second set of selectors.
-@include meta.load-css("../../styles.css");
+@include meta.load-css("../../css/styles.css");
 
 :root {
   color-scheme: config.$color-scheme;

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Chic CSS: a playground for semantic HTML, modern CSS, and a little JavaScript."
+    />
+    <title>Chic CSS | The Playground</title>
+    <link rel="stylesheet" href="npm:@chic-css/css/styles.css" />
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <div class="chic-page">
+      <header>
+        <a href="./index.html">Chic CSS</a>
+        <nav aria-label="Main navigation">
+          <a href="./index.html" aria-current="page">Playground</a> /
+          <a href="./markdown.html">Markdown</a> /
+          <a href="./variants.html">Variants</a>
+        </nav>
+        <small>A work in progress / 001</small>
+      </header>
+      <main>
+        <div class="chic-intro">
+          <small>LESS MACHINERY. MORE EXPRESSION.</small>
+          <h1>Let the browser do its thing.</h1>
+          <p>
+            Semantic HTML. Expressive CSS. A little JavaScript where it matters. Four CSS
+            references, one small starting point.
+          </p>
+        </div>
+        <section class="chic-grid" aria-label="The playground">
+          <article class="chic-card">
+            <small>01 / INTERACTION</small>
+            <h2>A little state</h2>
+            <p>A few lines of JavaScript handle the interaction. CSS handles the rest.</p>
+            <p id="count" role="status">Button presses: 0</p>
+            <div class="chic-cluster">
+              <!-- main.js enables these buttons; without JavaScript they stay disabled. -->
+              <button type="button" id="increment" disabled>Add one</button>
+              <button type="button" id="reset" class="chic-outline" disabled>Reset</button>
+              <button type="button" disabled>Disabled</button>
+            </div>
+            <noscript>
+              <p><small>JavaScript is disabled, so the counter is unavailable.</small></p>
+            </noscript>
+          </article>
+          <article class="chic-card">
+            <small>02 / NATIVE BY DEFAULT</small>
+            <h2>Already built in</h2>
+            <p>Some interactions need no application code at all.</p>
+            <details>
+              <summary>Start with the platform</summary>
+              <p>
+                This disclosure is native HTML. Its keyboard behavior and open state need no
+                JavaScript.
+              </p>
+            </details>
+            <p>Everything on this page except the counter also works with JavaScript disabled.</p>
+            <pre tabindex="0" aria-label="HTML example"><code>&lt;details&gt;
+  &lt;summary&gt;Native HTML&lt;/summary&gt;
+  &lt;p&gt;No script required.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+          </article>
+          <article class="chic-card">
+            <small>03 / NATIVE CONTROLS</small>
+            <h2>A form, not a widget</h2>
+            <form>
+              <fieldset>
+                <legend>Try the controls</legend>
+                <label for="email">Email (required)</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  aria-describedby="email-hint"
+                />
+                <small id="email-hint"
+                  >Demo only. Nothing is sent. Try an invalid address, then leave the field.</small
+                >
+                <label for="density">Preferred density</label>
+                <select id="density" name="density">
+                  <option value="comfortable">Comfortable</option>
+                  <option value="compact">Compact</option>
+                </select>
+                <label for="notes">Notes</label>
+                <textarea id="notes" name="notes" rows="3"></textarea>
+                <label><input type="checkbox" name="native" /> Keep browser-native controls</label>
+                <label for="spacing">Spacing sample</label>
+                <input id="spacing" type="range" name="spacing" min="0" max="10" />
+              </fieldset>
+              <div class="chic-cluster">
+                <button type="reset">Reset form</button>
+                <button type="submit" disabled>Submit unavailable</button>
+              </div>
+            </form>
+          </article>
+          <article class="chic-card">
+            <small>04 / SHARED VALUES</small>
+            <h2>Four points of reference</h2>
+            <table>
+              <caption>
+                Ingredients in this first CSS pass
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Source</th>
+                  <th scope="col">Contribution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Chota</th>
+                  <td>Restrained controls and typography</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pico</th>
+                  <td>Semantic elements and forms</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cirrus</th>
+                  <td>Cards, tables, and progress</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tachyons</th>
+                  <td>A small, consistent spacing scale</td>
+                </tr>
+              </tbody>
+            </table>
+            <label for="sample-progress">Progress sample: 2 of 4</label>
+            <progress id="sample-progress" value="2" max="4">50%</progress>
+          </article>
+        </section>
+      </main>
+      <footer>
+        <small>Chic CSS / A playground, not a finished framework.</small>
+      </footer>
+    </div>
+  </body>
+</html>
