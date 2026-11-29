@@ -50,11 +50,11 @@
    */
   :root {
     --chic-color-scheme: light dark;
-    --chic-primary: #0f2fb5;
+    --chic-primary: #127c4a;
     --chic-background: #fff;
-    --chic-background-dark: #13151b;
-    --chic-text: #1b1d24;
-    --chic-text-dark: #e6e7ec;
+    --chic-background-dark: #18191c;
+    --chic-text: #333;
+    --chic-text-dark: #e8e8ea;
     --chic-error: #c53030;
     --chic-success: #2b7a3b;
     --chic-font-sans:

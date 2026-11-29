@@ -10,7 +10,7 @@
 ## Design Guidance
 
 - Read the [CSS framework research](./inspired-css-frameworks/RESEARCH_INDEX.md) before designing styles or components. Chota is the starting point for controls and structure; Pico informs semantic defaults; Cirrus informs component coverage; Tachyons informs sparing utilities.
-- Chic's own look: content (prose, headings) in the serif `--chic-font-body`, interface text (navigation, controls, tables, captions) in the sans `--chic-font-ui`, ink-and-paper neutrals, and one accent (`--chic-primary`, a deep blue). Avoid uppercase tracked labels, soft drop shadows on cards, and decoration that does not carry meaning.
+- Chic's own look: content (prose, headings) in the serif `--chic-font-body`, interface text (navigation, controls, tables, captions) in the sans `--chic-font-ui`, ink-and-paper neutrals, and one accent (`--chic-primary`, Chic green). Avoid uppercase tracked labels, soft drop shadows on cards, and decoration that does not carry meaning.
 - Keep the core small and quiet. Anything expressive (motion, scroll effects, print layout) belongs in the optional `motion.css` and `print.css` modules, must be opt-in or degrade to the plain result, and motion must sit inside `prefers-reduced-motion: no-preference`.
 - Be classless-first, not classless at the expense of semantics. Prefer native elements and behavior; style ARIA roles/states only when they describe real semantics and implemented behavior. Accessibility takes priority over avoiding JavaScript.
 - Borrow small, understandable pieces from permissively licensed code. Favor less-popular additional references; verify the exact source license and retain required notices when copying or adapting code. Code and documentation/assets can have different licenses.

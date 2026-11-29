@@ -47,7 +47,7 @@ const scheme = (page) =>
     const style = getComputedStyle(html);
     return { scheme: style.colorScheme, background: style.backgroundColor };
   });
-const dark = "rgb(19, 21, 27)";
+const dark = "rgb(24, 25, 28)";
 const light = "rgb(255, 255, 255)";
 
 const pickers = `

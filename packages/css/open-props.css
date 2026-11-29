@@ -9,7 +9,7 @@
  * only, no code copied). Every mapping falls back to Chic's own default, so the
  * page still works if Open Props is missing. Chic never redefines Open Props
  * names. Uncomment or add lines to adopt more of an Open Props theme, e.g.
- *   --chic-primary: var(--indigo-9, #0f2fb5);
+ *   --chic-primary: var(--green-9, #127c4a);
  */
 
 :root {

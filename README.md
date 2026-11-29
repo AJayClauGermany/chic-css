@@ -44,10 +44,10 @@ All styling derives from one block of settings on `:root` at the top of `styles.
 | Setting                                                        | Default                  | Drives                                                                  |
 | -------------------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------- |
 | `--chic-color-scheme`                                          | `light dark`             | Automatic dark mode; `light` or `dark` fixes one scheme                 |
-| `--chic-primary`                                               | `#0f2fb5`                | Links, primary buttons, focus rings, callouts, current-page markers     |
+| `--chic-primary`                                               | `#127c4a`                | Links, primary buttons, focus rings, callouts, current-page markers     |
 | `--chic-primary-dark` (optional)                               | primary, lightened       | The primary color on dark backgrounds                                   |
-| `--chic-background`, `--chic-background-dark`                  | `#fff`, `#13151b`        | Page and card surfaces; every tint and border is mixed from these       |
-| `--chic-text`, `--chic-text-dark`                              | `#1b1d24`, `#e6e7ec`     | Body text, muted text, control borders                                  |
+| `--chic-background`, `--chic-background-dark`                  | `#fff`, `#18191c`        | Page and card surfaces; every tint and border is mixed from these       |
+| `--chic-text`, `--chic-text-dark`                              | `#333`, `#e8e8ea`        | Body text, muted text, control borders                                  |
 | `--chic-error`, `--chic-success`                               | `#c53030`, `#2b7a3b`     | Validation states                                                       |
 | `--chic-font-sans`, `--chic-font-serif`, `--chic-font-mono`    | system stacks            | Font families                                                           |
 | `--chic-font-body`, `--chic-font-heading`, `--chic-font-print` | serif, body, serif       | The family for content, headings, and printed pages                     |
@@ -172,7 +172,7 @@ Carousels print as a contact sheet, closed `details` print their contents, and t
 
 ### Open Props
 
-Chic never requires Open Props and never redefines its names. To share an Open Props theme, load Open Props, then `styles.css`, then `open-props.css`, which maps `--chic-space` to `--size-3`, `--chic-radius` to `--radius-2`, the font stacks to `--font-sans`/`--font-serif`/`--font-mono`, and `--chic-ease` to `--ease-3`, each with Chic's own value as the fallback. Add lines such as `--chic-primary: var(--indigo-9, #0f2fb5)` to adopt more.
+Chic never requires Open Props and never redefines its names. To share an Open Props theme, load Open Props, then `styles.css`, then `open-props.css`, which maps `--chic-space` to `--size-3`, `--chic-radius` to `--radius-2`, the font stacks to `--font-sans`/`--font-serif`/`--font-mono`, and `--chic-ease` to `--ease-3`, each with Chic's own value as the fallback. Add lines such as `--chic-primary: var(--green-9, #127c4a)` to adopt more.
 
 ## Run Locally
 
