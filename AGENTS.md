@@ -3,9 +3,9 @@
 ## Tech
 
 - Vanilla Browser CSS: Focus on modern (latest 3 release) of CSS
-- Node 24 LTS and Yarn 4: Exact versions are pinned in `mise.toml`; keep Yarn aligned with `package.json`. Yarn 4 is the baseline; Yarn 6 (Rust rewrite) is a later upgrade target, so avoid Yarn-4-only features that would block it. Do not use Corepack.
-- Parcel 3 (alpha): Extend the default configuration. Local plugins in `.parcelrc` cover gaps in the alpha (Markdown shell, Stylus, CSS license notice); keep them small. Parcel 3 has no Elm transformer: `scripts/elm.mjs` compiles Elm to the ignored `src/generated/elm.js`. Elm is being phased out; do not build new features on this bridge. Plugins run in QuickJS: no child processes, network, or `setTimeout`.
-- Elm 0.19.1: Installed locally through Yarn, with application dependencies in `elm.json`.
+- Node 24 LTS and Yarn 4: Exact versions are pinned in `mise.toml`; keep Yarn aligned with `package.json`. Yarn 4 is the baseline; Yarn 6 (Rust rewrite) is a later upgrade target, so avoid Yarn-4-only features that would block it (plugins, constraints, PnP-specific settings). Stick to the `workspace:` protocol and plain `yarn workspaces foreach`. Do not use Corepack.
+- Yarn workspaces: `packages/css` (`@chic-css/css`, the native core), `packages/{scss,less,stylus}` (configurable variants, each compiled by its own `build.mjs` into `dist/`), and `site/` (`@chic-css/site`, the Parcel demo pages).
+- Parcel 2, zero configuration: no `.parcelrc` and no Parcel plugins. Parcel only bundles HTML, CSS, JavaScript, and assets so the site also builds unchanged on Parcel 3. Do anything Parcel 3 cannot do by default (preprocessors, the Markdown page shell) before Parcel runs, inside the owning workspace. Reference stylesheets by package with `npm:@chic-css/...` URLs.
 
 ## Design Guidance
 
@@ -19,14 +19,14 @@
 - Setup: `mise trust`, `mise install`, then `mise exec -- yarn install --immutable`.
 - Run: `mise exec -- yarn dev`.
 - Validate changes: `mise exec -- yarn check` and `mise exec -- yarn build`.
-- Format project files: `mise exec -- yarn format` (Oxfmt plus elm-format for `src/` and `review/src/`). Check without writing with `mise exec -- yarn format:check`.
-- Lint: `mise exec -- yarn lint`, or use `lint:elm` / `lint:styles` individually. Elm review rules and dependencies belong in `review/`, not the application `elm.json`.
-- Keep styles in `src/styles.css`, UI and state in `src/Main.elm`, and JavaScript limited to bootstrapping where possible.
+- Format project files: `mise exec -- yarn format` (Oxfmt). Check without writing with `mise exec -- yarn format:check`.
+- Lint: `mise exec -- yarn lint` (Stylelint for package sources, never `dist/`).
+- Keep framework styles in `packages/css/styles.css`, demo pages in `site/src/`, and JavaScript limited to small progressive enhancements.
 - Prefer semantic HTML and browser-native interactions before adding application state or utility classes.
 - Commit `yarn.lock`; do not commit generated output or dependency caches.
 - Yarn disables dependency install scripts by default (`enableScripts: false`). Allow required scripts individually through `dependenciesMeta` in `package.json` rather than enabling all scripts.
 
 ### Extra
 
-- SCSS/Less/Stylus experiments live in `src/variants/`, with one native configuration file per language and `src/styles.css` as their shared core. Keep parser-specific rule exceptions scoped to those file extensions. Parcel's Sass and Less transformers and the local Stylus transformer compile the comparison page; `yarn build:styles` emits standalone CSS and `yarn compare:styles --strict` checks default parity.
+- SCSS/Less/Stylus experiments live in `packages/{scss,less,stylus}/src/`, with one native configuration file per language and `packages/css/styles.css` as their shared core. Keep parser-specific rule exceptions scoped to those file extensions. `yarn build:styles` compiles each package to `dist/styles.css`, which the comparison page loads; `yarn compare:styles --strict` checks default parity.
 - Oxfmt formats SCSS and Less, but not Stylus. Use `postcss-styl` for Stylus lint parsing; `stylelint-stylus` currently does not support Stylelint 17.

@@ -3,10 +3,9 @@ import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { test } from "node:test";
-import { compareVariant, compileVariant, projectRoot, variants } from "./styles.mjs";
+import { compareVariant, compileVariant, packagesRoot, variants } from "./styles.mjs";
 
-const sourceRoot = resolve(projectRoot, "src");
-const baseline = await readFile(resolve(sourceRoot, "styles.css"), "utf8");
+const baseline = await readFile(resolve(packagesRoot, "css/styles.css"), "utf8");
 
 for (const [name, variant] of Object.entries(variants)) {
   test(`${name}: shared rules, token coverage, native functions, and license survive compilation`, async () => {
@@ -17,9 +16,12 @@ for (const [name, variant] of Object.entries(variants)) {
   test(`${name}: one configuration file controls colors, dimensions, and native CSS values`, async (t) => {
     const fixture = await mkdtemp(resolve(tmpdir(), "chic-styles-"));
     t.after(() => rm(fixture, { recursive: true, force: true }));
-    await cp(resolve(sourceRoot, "styles.css"), resolve(fixture, "styles.css"));
-    await cp(resolve(sourceRoot, "variants"), resolve(fixture, "variants"), { recursive: true });
-    const file = resolve(fixture, "variants", variant.config);
+    // Copy only sources, keeping the packages/<name>/src -> packages/css layout.
+    await cp(resolve(packagesRoot, "css/styles.css"), resolve(fixture, "css/styles.css"));
+    await cp(resolve(packagesRoot, name, "src"), resolve(fixture, name, "src"), {
+      recursive: true,
+    });
+    const file = resolve(fixture, name, variant.config);
     let config = await readFile(file, "utf8");
     const replacements = {
       accent: "#123456",

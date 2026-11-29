@@ -23,31 +23,47 @@ mise exec -- yarn install --immutable
 mise exec -- yarn dev
 ```
 
-Open <http://localhost:1234/index.html> (Parcel 3 lists the pages at `/`). Parcel watches the source files and updates the page as you edit; `scripts/elm.mjs` recompiles Elm when a `.elm` file changes, and reports Elm compiler errors in the terminal rather than the browser. Stop the server with `Ctrl+C`.
+Open <http://localhost:1234/>. `yarn dev` builds the three preprocessor packages once, then runs every workspace's `dev` script in parallel: each preprocessor package rebuilds its `dist/styles.css` when its sources or the core CSS change, and the site re-renders the Markdown page and runs Parcel's dev server, which reloads the page. Compiler errors appear in the terminal. Stop everything with `Ctrl+C`.
 
-`mise.toml` pins Node 24 LTS and [Yarn 4](https://yarnpkg.com/) at `4.19.0`; `package.json` pins the same version in `packageManager`. mise installs Yarn directly, so Corepack is not used. Elm 0.19.1 and Parcel 3 (alpha) are local development dependencies installed by Yarn; no global Elm or Parcel installation is needed. The first tool install and Elm compilation need internet access to download packages.
-
-Yarn 4 is the stable baseline; the project has also been run on the Yarn 6 preview (the Rust rewrite), and the upgrade from 4 to 6 needs no project changes beyond the version pins and regenerating `yarn.lock` in Yarn 6's JSON format. Dependency install scripts are disabled by default in this Yarn release, with explicit exceptions for the Elm compiler and formatter in `package.json`.
+`mise.toml` pins Node 24 LTS and [Yarn 4](https://yarnpkg.com/) at `4.19.0`; `package.json` pins the same version in `packageManager`. mise installs Yarn directly, so Corepack is not used. Parcel and the preprocessors are local development dependencies installed by Yarn; nothing needs a global install. The first install needs internet access.
 
 If mise is [activated in your shell](https://mise.jdx.dev/getting-started.html#activate-mise), you can omit `mise exec --` and use `yarn dev` directly.
 
+## Project Layout
+
+The repository is a Yarn workspace. Each stylesheet flavor is its own package, and the demo site consumes them like any other dependency:
+
+| Workspace                 | Package            | Contents                                                                  |
+| ------------------------- | ------------------ | ------------------------------------------------------------------------- |
+| `packages/css/`           | `@chic-css/css`    | `styles.css`: the native CSS framework and the shared core of every build |
+| `packages/scss/`          | `@chic-css/scss`   | `src/` Sass entry and config, compiled by `build.mjs` to `dist/`          |
+| `packages/less/`          | `@chic-css/less`   | `src/` Less entry and config, compiled by `build.mjs` to `dist/`          |
+| `packages/stylus/`        | `@chic-css/stylus` | `src/` Stylus entry and config, compiled by `build.mjs` to `dist/`        |
+| `site/`                   | `@chic-css/site`   | The playground, Markdown baseline, and variant comparison pages (Parcel)  |
+| `scripts/` (project root) | none               | Parity checks and tests across the variant packages                       |
+
+- `site/src/index.html`: The playground, plain semantic HTML. `site/src/main.js` adds the one piece of state (a counter); everything else works without JavaScript.
+- `site/src/markdown.md`: The classless Markdown baseline, served as `/markdown.html`. Edit this file to compare headings, prose, lists, quotations, code, tables, and images with no component classes or page-specific CSS.
+- `site/src/variants.html`: Native HTML comparison samples, with a small stylesheet switcher in `site/src/variants.js`.
+
+Pages reference stylesheets by package, for example `<link rel="stylesheet" href="npm:@chic-css/css/styles.css">` or `new URL("npm:@chic-css/less/dist/styles.css", import.meta.url)`. Yarn links the workspaces into `node_modules`, so this resolves to the local packages.
+
 ## Commands
 
-| Command                            | Purpose                                                                    |
-| ---------------------------------- | -------------------------------------------------------------------------- |
-| `mise exec -- yarn dev`            | Start the development server with live updates.                            |
-| `mise exec -- yarn check`          | Check formatting, lint Elm/styles, and type-check the application.         |
-| `mise exec -- yarn format`         | Format project files with Oxfmt and Elm files with elm-format.             |
-| `mise exec -- yarn format:check`   | Check formatting without changing files.                                   |
-| `mise exec -- yarn lint`           | Run elm-review and Stylelint.                                              |
-| `mise exec -- yarn lint:elm`       | Review Elm for unused code/dependencies, debug calls, and simplifications. |
-| `mise exec -- yarn lint:styles`    | Lint CSS, SCSS, Less, and Stylus files under `src/`.                       |
-| `mise exec -- yarn build`          | Build the production site into `dist/`.                                    |
-| `mise exec -- yarn build:styles`   | Emit standalone CSS, SCSS, Less, and Stylus builds into `dist/styles/`.    |
-| `mise exec -- yarn compare:styles` | Check shared-rule parity and report configured token differences.          |
-| `mise exec -- yarn test:styles`    | Test configuration propagation and guard shared CSS against regressions.   |
+| Command                                       | Purpose                                                                      |
+| --------------------------------------------- | ---------------------------------------------------------------------------- |
+| `mise exec -- yarn dev`                       | Start the development server with live updates.                              |
+| `mise exec -- yarn check`                     | Check formatting, lint styles, and run the stylesheet tests.                 |
+| `mise exec -- yarn format`                    | Format project files with Oxfmt.                                             |
+| `mise exec -- yarn format:check`              | Check formatting without changing files.                                     |
+| `mise exec -- yarn lint`                      | Lint CSS, SCSS, Less, and Stylus sources with Stylelint.                     |
+| `mise exec -- yarn build`                     | Build every package, then the production site into `site/dist/`.             |
+| `mise exec -- yarn build:styles`              | Build only the SCSS, Less, and Stylus packages into `packages/*/dist/`.      |
+| `mise exec -- yarn compare:styles`            | Check shared-rule parity and report configured token differences.            |
+| `mise exec -- yarn test:styles`               | Test configuration propagation and guard shared CSS against regressions.     |
+| `mise exec -- yarn workspace <name> <script>` | Run one package's script, for example `yarn workspace @chic-css/less build`. |
 
-The production output is a static site and can be deployed to a static host. `dist/`, dependency directories, and build caches are not committed. Keep `yarn.lock` in version control for reproducible installs.
+The production site is static and can be deployed from `site/dist/` to any static host. `dist/` and `dist-dev/` folders, dependency directories, build caches, and the rendered `site/src/markdown.html` are not committed. Keep `yarn.lock` in version control for reproducible installs.
 
 ## Configurable Stylesheet Experiments
 
@@ -55,14 +71,14 @@ Run `mise exec -- yarn dev`, open `/variants.html`, and choose Native CSS, SCSS,
 
 Edit **one configuration file for the language you want to try**:
 
-| Version      | Configuration                       | Native mechanism                          |
-| ------------ | ----------------------------------- | ----------------------------------------- |
-| CSS baseline | `src/styles.css`, the `:root` block | Browser custom properties                 |
-| SCSS         | `src/variants/scss/_config.scss`    | Sass module, map, and `@each`             |
-| Less         | `src/variants/less/config.less`     | Variables, detached ruleset, and `each()` |
-| Stylus       | `src/variants/stylus/config.styl`   | Variables, hash, and iteration            |
+| Version      | Configuration                                | Native mechanism                          |
+| ------------ | -------------------------------------------- | ----------------------------------------- |
+| CSS baseline | `packages/css/styles.css`, the `:root` block | Browser custom properties                 |
+| SCSS         | `packages/scss/src/_config.scss`             | Sass module, map, and `@each`             |
+| Less         | `packages/less/src/config.less`              | Variables, detached ruleset, and `each()` |
+| Stylus       | `packages/stylus/src/config.styl`            | Variables, hash, and iteration            |
 
-These are **native configuration adapters over a shared CSS core**, not three separate rewrites of every selector. Each entry includes `src/styles.css`, then emits a final `:root` block with the configured `--chic-*` properties and `color-scheme`. Default values match the baseline. This adds a small duplicate token block, but keeps component behavior, selector specificity, focus handling, forced colors, and upstream license notices in one place. No PostCSS transformation pipeline or framework dependency is introduced; the comparison script only uses the existing PostCSS parser to inspect output.
+These are **native configuration adapters over a shared CSS core**, not three separate rewrites of every selector. Each entry includes `packages/css/styles.css`, then emits a final `:root` block with the configured `--chic-*` properties and `color-scheme`. Default values match the baseline. This adds a small duplicate token block, but keeps component behavior, selector specificity, focus handling, forced colors, and upstream license notices in one place. No PostCSS transformation pipeline or framework dependency is introduced; the comparison script only uses the existing PostCSS parser to inspect output.
 
 For example, change the `accent` entry to `#6b3fa0`, `space-3` to `1.25rem`, or `content-width` to `64rem` in your chosen config. Every existing `var(--chic-...)` consumer follows that change. The files cover the current palette, five spacing values, radius, content width, gutter, font stacks, and native control color scheme. They deliberately do not turn every fixed component dimension into a new setting. Check contrast when changing colors; setting `color-scheme` alone does not create a matching dark palette.
 
@@ -82,41 +98,35 @@ gutter: ~"var(--site-gutter, clamp(1rem, 4vw, 3rem))";
 
 Less escaping and Stylus `unquote()` prevent compile-time functions from interpreting browser expressions. SCSS uses `meta.inspect()` to retain quotes in font stacks. Runtime custom-property overrides still work; add your own stylesheet after the compiled build, or scope overrides to a subtree. No preprocessor or JavaScript is needed by consumers of the compiled CSS.
 
-Parcel's official Sass and Less transformers compile the previews and watch imported configs. Stylus uses the local `parcel-transformer-stylus.mjs` with the same options as `scripts/styles.mjs`: the official Parcel 3 alpha plugin makes Stylus parse the imported CSS instead of including it literally, which collapses native `min()` values. The original playground and Markdown page continue using plain CSS.
-
-`mise exec -- yarn build:styles` writes `chic.css`, `chic.scss.css`, `chic.less.css`, and `chic.stylus.css` to `dist/styles/`. Use one of these self-contained stylesheets in another site. This command does not build the demo site; `yarn build` builds the site with Parcel's hashed assets.
+Each preprocessor package compiles itself with its own compiler's JavaScript API in a short `build.mjs` (Dart Sass, Less with `math: "parens-division"`, Stylus with `include css` so the core is copied literally). `yarn build:styles` writes `packages/scss/dist/styles.css`, `packages/less/dist/styles.css`, and `packages/stylus/dist/styles.css`; `packages/css/styles.css` is already final. Use any of these self-contained stylesheets in another site.
 
 `mise exec -- yarn compare:styles` checks that shared selectors, declarations, their order, token coverage, and the license survive compilation, then lists intentional configuration differences. Add `--strict` to require zero token differences, useful when verifying unchanged defaults. The comparison ignores formatting, attribute quote style, and Sass's equivalent removal of redundant `calc()` wrappers inside CSS math functions. It is structural validation, not a browser screenshot or accessibility audit. `yarn check` includes regression tests and configuration-edit smoke tests while allowing intentional theme differences.
 
-## Starting Points
+## Build Tooling
 
-- `src/index.html`: Parcel's HTML entry point and document metadata.
-- `src/main.js`: The small bridge that mounts Elm into the page.
-- `src/Main.elm`: A starter playground with a working counter and native HTML disclosure.
-- `src/styles.css`: Plain browser CSS, mostly using semantic selectors, and the shared core for all experimental variants.
-- `src/variants.html`: Native HTML comparison samples with a small stylesheet switcher in `src/variants.js`.
-- `src/variants/`: Native preprocessor entry points and their single-file configurations.
-- `src/markdown.md`: The classless Markdown baseline, available at `/markdown.html` through the playground's navigation. Edit this file to compare headings, prose, lists, quotations, code, tables, and images with no component classes or page-specific CSS.
-- `elm.json`: Elm application dependencies.
+The tooling is arranged so Parcel and Yarn need as little project-specific configuration as possible, and so upgrading to Parcel 3 and Yarn 6 is mostly a version change.
 
-Parcel extends its default configuration with one local Markdown transformer in `parcel-transformer-markdown.mjs`. Marked converts the repository-authored Markdown to HTML at build time, with GitHub-flavored tables and strikethrough enabled. The transformer supplies a classless document shell; Parcel's normal HTML pipeline bundles its shared stylesheet, local image, and page links. The development and build commands include `src/index.html`, `src/markdown.md`, and `src/variants.html` as entries. No Markdown parser or application JavaScript is needed to read the production Markdown page. Marked does not sanitize raw HTML: this pipeline is for trusted repository content, not user-submitted Markdown.
+- **Parcel 2, zero configuration.** There is no `.parcelrc`. Parcel only sees HTML, CSS, JavaScript, and SVG, which both Parcel 2's default configuration and Parcel 3's built-in pipeline handle without plugins. Anything Parcel 3 cannot do by default happens before Parcel runs:
+  - Preprocessors compile inside their own packages (Parcel 3's defaults copy `.scss`, `.less`, and `.styl` files without compiling them).
+  - `site/scripts/markdown.mjs` renders `markdown.md` with [Marked](https://marked.js.org/) (GitHub-flavored tables and strikethrough) into a full HTML page with the shared stylesheet. Parcel 2 has no default Markdown support, and Parcel 3 emits only an HTML fragment. Marked does not sanitize raw HTML: this is for trusted repository content, not user-submitted Markdown.
+- **No Elm.** The playground is plain HTML with a small module script, so the Elm compiler, formatter, review rules, and the Parcel 3 build bridge are gone.
+- **Yarn workspaces** use only the `workspace:` protocol and `yarn workspaces foreach` with `--all`, `--include`, `--exclude`, `--topological`, `--parallel`, `--interlaced`, and `--jobs`. `.yarnrc.yml` sets only `nodeLinker: node-modules`, for straightforward integration with the compilers and bundler. Dependency install scripts are disabled by default in this Yarn release, and none are required.
+- **Watching** uses Node's built-in `node --watch-path` in each preprocessor package and `fs.watch` for Markdown; there is no extra watcher or process runner.
 
-Parcel 3 has no Elm support, and its plugins cannot start the Elm compiler. `scripts/elm.mjs` runs `elm make`, wraps the output as an ES module in the ignored `src/generated/elm.js`, and `src/main.js` imports it. Production builds use `--optimize` and Elm's recommended Terser settings. `yarn dev` and `yarn build` run this step first.
+To try Parcel 3, change `parcel` in `site/package.json` to the 3.x version and reinstall: the site builds and serves unchanged (verified with `3.0.0-alpha.4`). One known difference: Parcel 3 removes `/*! */` comments from bundled CSS, so the upstream MIT notice in `packages/css/styles.css` no longer reaches the site's CSS bundle. The package builds in `packages/*/dist/` keep it either way. Resolve that before deploying a Parcel 3 build, for example by linking a notices file from the pages.
 
-This Elm bridge is temporary: the playground is planned to move off Elm. When it does, remove `scripts/elm.mjs`, the `src/generated/` ignore entry, and the `terser` dependency, and change `dev`/`build` back to plain `parcel serve`/`parcel build` with the same entries. Also remove the Elm tooling: `elm`, `elm-format`, `elm-review`, their `dependenciesMeta`, `elm.json`, `review/`, `elm-stuff/`, and the Elm steps in `check`, `format`, and `lint`.
+To try Yarn 6, change the version in `mise.toml` and `packageManager`, then regenerate `yarn.lock` (Yarn 6 uses a JSON lockfile).
 
-Parcel 3 drops `/*! */` comments from CSS, so `parcel-optimizer-license.mjs` restores the upstream MIT notice from `src/styles.css` at the top of each CSS bundle. Parcel 3 runs these local plugins in an embedded QuickJS runtime, not Node. A Yarn `packageExtensions` entry in `.yarnrc.yml` keeps `debug` (used by Stylus) on CommonJS `supports-color` 7, because the ESM release fails to load there. Yarn uses `node_modules` for straightforward integration with the compiler and bundler. Browser targets cover the latest three releases of Chrome, Edge, Firefox, Safari, and iOS Safari.
+Browser targets, set in `site/package.json`, cover the latest three releases of Chrome, Edge, Firefox, Safari, and iOS Safari.
 
 ## Formatting and Linting
 
-- `.oxfmtrc.json` configures Oxfmt for supported project files, including JavaScript, HTML, CSS, SCSS, Less, JSON, YAML, TOML, and Markdown. Generated files are excluded through `.gitignore`; agent workspace data, reference frameworks, and the lockfile are also excluded.
-- `elm-format` formats both `src/` and `review/src/`. Oxfmt does not format Elm or Stylus.
-- `review/src/ReviewConfig.elm` defines the elm-review rules. Its dependencies live in a separate `review/elm.json`, without adding review packages to the application. The first review needs internet access to download those Elm packages and compile the rules.
-- `stylelint.config.mjs` uses `stylelint-config-standard` for CSS and `stylelint-config-standard-scss` only for `.scss` files. `postcss-less` and `postcss-styl` parse `.less` and `.styl`/`.stylus` files, with syntax-specific adjustments to CSS-only rules.
+- `.oxfmtrc.json` configures Oxfmt for supported project files, including JavaScript, HTML, CSS, SCSS, Less, JSON, YAML, TOML, and Markdown. Generated files are excluded through `.gitignore`; agent workspace data, reference frameworks, and the lockfile are also excluded. Oxfmt does not format Stylus.
+- `stylelint.config.mjs` uses `stylelint-config-standard` for CSS and `stylelint-config-standard-scss` only for `.scss` files. `postcss-less` and `postcss-styl` parse `.less` and `.styl`/`.stylus` files, with syntax-specific adjustments to CSS-only rules. `yarn lint` checks `packages/css/*.css` and each package's `src/`, never compiled `dist/` output.
 
-Lint parsers are separate from the installed preprocessor compilers and Parcel transformers. Stylus uses `postcss-styl`, not `stylelint-stylus`, whose current peer range does not support Stylelint 17. This provides compatible CSS-rule linting, not a complete Stylus-specific ruleset or formatter; unusual preprocessor constructs may need further scoped rule adjustments.
+Lint parsers are separate from the installed preprocessor compilers. Stylus uses `postcss-styl`, not `stylelint-stylus`, whose current peer range does not support Stylelint 17. This provides compatible CSS-rule linting, not a complete Stylus-specific ruleset or formatter; unusual preprocessor constructs may need further scoped rule adjustments.
 
-To apply available stylesheet fixes, run `mise exec -- yarn lint:styles --fix`, then `mise exec -- yarn format`. For interactive Elm fixes, run `mise exec -- yarn lint:elm --fix`.
+To apply available stylesheet fixes, run `mise exec -- yarn lint --fix`, then `mise exec -- yarn format`.
 
 ## License
 
