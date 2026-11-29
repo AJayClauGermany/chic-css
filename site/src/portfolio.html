@@ -15,13 +15,13 @@
   </head>
   <body>
     <a href="#content">Skip to content</a>
-    <header>
+    <header class="sticky">
       <a href="./portfolio.html">Alex Morgan</a>
       <button type="button" popovertarget="site-menu">Menu</button>
       <nav id="site-menu" popover aria-label="Main">
         <ul>
           <li><a href="./portfolio.html" aria-current="page">Home</a></li>
-          <li><a href="#projects">Projects</a></li>
+          <li><a href="#work">Work</a></li>
           <li><a href="./blog.html">Writing</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -30,46 +30,35 @@
       <label><input type="checkbox" data-theme-picker value="toggle" /> Switch theme</label>
     </header>
     <main id="content">
-      <hgroup class="tc mv5 slide-up">
-        <h1 class="f1">Alex Morgan</h1>
-        <p class="measure center">
-          A software developer making games and interactive tools that help people learn. I care
-          about clear explanations, accessible interfaces, and the small details that make software
-          feel friendly.
+      <hgroup class="stagger">
+        <h1 class="measure">I make games and tools that help people learn.</h1>
+        <p class="measure">
+          Alex Morgan, software developer. Ten years of teaching and building, mostly in Rust and
+          TypeScript, always with the newcomer in mind.
         </p>
+        <address class="print-only">alex@example.com, alexmorgan.example</address>
       </hgroup>
-      <p class="cluster justify-center">
-        <a class="button primary" href="#projects">See projects</a>
-        <a class="button outline" href="#contact">Contact me</a>
+      <p class="cluster">
+        <a class="button primary" href="#work">See the work</a>
+        <a class="button outline" href="#contact">Send a message</a>
       </p>
 
-      <section aria-labelledby="skills" class="mt5">
-        <h2 id="skills" class="tc">Skills</h2>
-        <ul class="cluster justify-center">
-          <li><span class="tag">Rust</span></li>
-          <li><span class="tag">TypeScript</span></li>
-          <li><span class="tag">Svelte</span></li>
-          <li><span class="tag">Python</span></li>
-          <li><span class="tag">C#</span></li>
-          <li><span class="tag">Unity</span></li>
-          <li><span class="tag">CSS</span></li>
-          <li><span class="tag">Git</span></li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="projects" class="mt5">
-        <h2 id="projects">Featured projects</h2>
-        <div class="grid">
+      <section aria-labelledby="work">
+        <h2 id="work">Selected work</h2>
+        <div class="grid" style="--chic-grid-min: 20rem">
           <article class="card lift reveal">
             <img
-              src="./markdown-landscape.svg"
-              alt="Screenshot of a hillside level in Eco Defender."
+              src="./work-watershed.svg"
+              alt="Blue hills with a river running between three yellow towers."
               width="1200"
-              height="400"
+              height="750"
               class="aspect-16x9"
             />
             <h3><a href="./post.html">Eco Defender</a></h3>
-            <p>A tower defense game about protecting a watershed. Winner of a spring game jam.</p>
+            <p>
+              A tower defense game about protecting a watershed. Players learn how runoff moves by
+              losing to it first. Winner of the 2025 spring jam.
+            </p>
             <footer class="cluster">
               <span class="tag">Unity</span>
               <span class="tag">C#</span>
@@ -77,39 +66,59 @@
           </article>
           <article class="card lift reveal">
             <img
-              src="./markdown-landscape.svg"
-              alt="The Tech Tree Blog home page."
+              src="./work-speech.svg"
+              alt="A sound wave on the left becoming lines of text on the right."
               width="1200"
-              height="400"
-              class="aspect-16x9"
-            />
-            <h3><a href="./post.html">Tech Tree Blog</a></h3>
-            <p>An interactive map of how programming concepts build on one another.</p>
-            <footer class="cluster">
-              <span class="tag">Svelte</span>
-              <span class="tag">TypeScript</span>
-            </footer>
-          </article>
-          <article class="card lift reveal">
-            <img
-              src="./markdown-landscape.svg"
-              alt="A terminal showing a speech transcription."
-              width="1200"
-              height="400"
+              height="750"
               class="aspect-16x9"
             />
             <h3><a href="./post.html">Speech Notes</a></h3>
-            <p>A desktop app that turns spoken notes into tidy, searchable text.</p>
+            <p>
+              A desktop app that turns spoken notes into tidy, searchable text. Everything runs on
+              your own machine; nothing is uploaded.
+            </p>
             <footer class="cluster">
               <span class="tag">Rust</span>
               <span class="tag">Tauri</span>
             </footer>
           </article>
         </div>
-        <p class="tr"><a href="./blog.html">All projects and write-ups</a></p>
+        <table>
+          <caption>
+            More projects
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">What it is</th>
+              <th scope="col">Built with</th>
+              <th scope="col">Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="./post.html">Tech Tree</a></th>
+              <td>A map of how programming concepts build on one another</td>
+              <td>Svelte, TypeScript</td>
+              <td>2026</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="./post.html">Three Lisps</a></th>
+              <td>One interpreter written in Rust, TypeScript, and Python</td>
+              <td>Rust, TypeScript, Python</td>
+              <td>2026</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="./post.html">Turtle Class</a></th>
+              <td>Drawing exercises that teach recursion to twelve-year-olds</td>
+              <td>Python</td>
+              <td>2023</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
-      <section aria-labelledby="about" class="mt5">
+      <section aria-labelledby="about">
         <h2 id="about">About</h2>
         <div class="flex flex-wrap items-start gap4">
           <img
@@ -117,7 +126,7 @@
             alt="Portrait of Alex Morgan."
             width="160"
             height="160"
-            class="w4 h4 br-100 flex-none"
+            class="w4 h4 br-100 flex-none no-print"
           />
           <div class="flex-auto measure">
             <p>
@@ -130,13 +139,15 @@
               <dd>Building speech tools and writing about programming languages.</dd>
               <dt>Previously</dt>
               <dd>Game developer, programming instructor, and research assistant.</dd>
+              <dt>Works in</dt>
+              <dd>Rust, TypeScript, Svelte, Python, C#, and Unity.</dd>
             </dl>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="contact" class="mt5 measure center">
-        <h2 id="contact">Send me a message</h2>
+      <section aria-labelledby="contact" class="measure">
+        <h2 id="contact">Send a message</h2>
         <!-- Outside a dialog, method="dialog" validates without sending data or navigating. -->
         <form method="dialog">
           <label for="name">Name</label>
@@ -166,12 +177,12 @@
           </select>
           <label for="message">Message</label>
           <textarea id="message" name="message" required></textarea>
-          <button class="w-100">Send message</button>
+          <button>Send message</button>
         </form>
       </section>
     </main>
-    <footer class="tc">
-      <nav aria-label="Elsewhere" class="justify-center">
+    <footer>
+      <nav aria-label="Elsewhere">
         <a href="#content">Back to top</a>
         <a href="https://github.com/">GitHub</a>
         <a href="https://itch.io/">Itch.io</a>
@@ -179,7 +190,7 @@
       </nav>
       <p>
         © 2026 Alex Morgan. A Chic CSS example page;
-        <a href="./index.html">return to the overview</a>.
+        <a href="./index.html">return to the overview</a>. Print it to get a CV.
       </p>
     </footer>
   </body>

@@ -14,7 +14,7 @@
   </head>
   <body>
     <a href="#content">Skip to content</a>
-    <header>
+    <header class="sticky">
       <a href="./index.html">Chic CSS</a>
       <nav aria-label="Main">
         <ul>
@@ -295,8 +295,9 @@
       <section aria-labelledby="motion">
         <h2 id="motion">Motion utilities</h2>
         <p>
-          From <code>motion.css</code>, all disabled when reduced motion is requested. Stagger
-          entrances with <code>style="--chic-delay: 0.1s"</code>.
+          From <code>motion.css</code>, all disabled when reduced motion is requested. Delay an
+          entrance with <code>style="--chic-delay: 0.1s"</code>, or put <code>.stagger</code> on the
+          parent and let the children follow one another.
         </p>
         <ul class="grid list" style="--chic-grid-min: 10rem">
           <li class="card fade-in">.fade-in</li>
@@ -306,6 +307,45 @@
           <li class="card grow">.grow (hover)</li>
           <li class="card lift">.lift (hover)</li>
           <li class="card"><a class="dim" href="#motion">.dim link</a></li>
+        </ul>
+        <ul class="grid list stagger" style="--chic-grid-min: 10rem">
+          <li class="card">.stagger, first</li>
+          <li class="card">second</li>
+          <li class="card">third</li>
+          <li class="card">fourth</li>
+        </ul>
+        <figure>
+          <img
+            src="./work-watershed.svg"
+            alt="Blue hills with a river running between three yellow towers."
+            width="1200"
+            height="750"
+            class="parallax aspect-16x9"
+          />
+          <figcaption>
+            <code>.parallax</code>: the image drifts inside its figure as it crosses the screen.
+          </figcaption>
+        </figure>
+        <p>
+          This page's header is <code>&lt;header class="sticky"&gt;</code>; with the motion module a
+          rule appears under it once you scroll.
+          <code>&lt;body class="reading-progress"&gt;</code> adds the bar at the top of the
+          <a href="./post.html">example post</a>.
+        </p>
+      </section>
+
+      <section aria-labelledby="print">
+        <h2 id="print">Print utilities</h2>
+        <p>From <code>print.css</code>. Print this page, or open the print preview, to see them.</p>
+        <p class="print-only"><code>.print-only</code>: this sentence exists only on paper.</p>
+        <p class="no-print"><code>.no-print</code>: this sentence stays on the screen.</p>
+        <ul class="print-columns">
+          <li><code>.print-columns</code> sets a long list in two columns on paper</li>
+          <li><code>.keep</code> holds a block together on one page</li>
+          <li><code>.page-break</code> starts a new page before an element</li>
+          <li><code>.print-landscape</code> gives a wide table landscape pages of its own</li>
+          <li><code>.print-wide</code> lets a block span the text column and the note margin</li>
+          <li>Navigation, forms, buttons, and embeds are left out without a class</li>
         </ul>
       </section>
 

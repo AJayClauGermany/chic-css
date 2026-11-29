@@ -2,15 +2,25 @@
  * Chic CSS print module (optional). Load after styles.css:
  *   <link rel="stylesheet" href="print.css">
  *
- * Printed pages read like a book: serif text (--chic-font-print), justified and
- * hyphenated paragraphs with first-line indents, small caps to open an article,
- * asides set as side notes in the margin, link URLs written out, and screen-only
- * chrome (navigation, forms, buttons, embeds) removed. The approach follows
- * Tufte CSS (https://github.com/edwardtufte/tufte-css, MIT) and Gutenberg
- * (https://github.com/BafS/Gutenberg, MIT); no code is copied from either.
+ * Paper gets its own design rather than a stripped screen. Screen-only chrome
+ * (navigation, forms, buttons, embeds) is removed, text is set in a serif
+ * (--chic-font-print) with justified, hyphenated paragraphs, and pages are
+ * numbered. Two layouts follow from the markup:
  *
- * Utilities: .no-print hides an element on paper, .print-only shows it only on
- * paper, and .page-break starts a new page before an element.
+ * - A reading page (main > article) is set as in Tufte's books: a text column
+ *   of comfortable measure and an outer margin that holds asides, figure
+ *   captions, and the address of every link as a numbered side note.
+ * - Any other page (main > section) hangs each section's heading in the left
+ *   margin, the way a CV or a spec sheet is set, so a portfolio prints as one.
+ *
+ * The approach follows Tufte CSS (https://github.com/edwardtufte/tufte-css,
+ * MIT) and Gutenberg (https://github.com/BafS/Gutenberg, MIT); no code is
+ * copied from either.
+ *
+ * Utilities: .no-print, .print-only, .page-break (start a new page), .keep
+ * (do not split across pages), .print-wide (span the text column and margin of
+ * a reading page), .print-columns (two columns), and .print-landscape (put the
+ * element on landscape pages of its own).
  */
 
 @media not print {
@@ -27,16 +37,38 @@
   .page-break {
     break-before: page;
   }
+
+  .keep {
+    break-inside: avoid;
+  }
+
+  .print-columns {
+    columns: 2;
+    column-gap: 2em;
+  }
+
+  .print-landscape {
+    page: chic-landscape;
+  }
+
+  body > main > article .print-wide {
+    margin-inline-end: -34cqi;
+  }
 }
 
 @layer chic.print {
   @page {
-    margin: 2cm 2.25cm;
+    margin: 2cm 2cm 2.2cm;
 
-    @bottom-center {
-      content: counter(page);
-      font-size: 9pt;
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: charter, "Bitstream Charter", "Sitka Text", cambria, georgia, serif;
+      font-size: 8.5pt;
     }
+  }
+
+  @page chic-landscape {
+    size: landscape;
   }
 
   @media print {
@@ -46,19 +78,23 @@
       --chic-fg: #000;
       --chic-accent: #000;
       --chic-code: #000;
+      --chic-muted: #444;
+      --chic-border: #999;
 
       color-scheme: light;
     }
 
     :where(:root) {
       font-family: var(--chic-font-print);
-      font-size: 11pt;
-      line-height: 1.45;
+      font-size: 10.5pt;
+      line-height: 1.5;
     }
 
-    :where(*) {
+    :where(*, ::before, ::after) {
       box-shadow: none !important;
       text-shadow: none !important;
+      animation: none !important;
+      transition: none !important;
     }
 
     :where(
@@ -78,6 +114,11 @@
       background: none;
     }
 
+    /* Print has one text face; only code keeps its own. */
+    :where(body *:not(code, kbd, samp, pre)) {
+      font-family: inherit;
+    }
+
     /* Screen-only chrome. */
     :where(
       nav,
@@ -88,33 +129,26 @@
       audio,
       iframe,
       dialog,
+      [popover],
       [role="search"],
       [data-theme-picker],
-      body > a[href^="#"]:first-child
+      label:has([data-theme-picker]),
+      body > a[href^="#"]:first-child,
+      [aria-busy="true"]
     ) {
       display: none !important;
     }
 
-    /* A disclosure that only holds navigation (a table of contents). */
-    :where(details:has(> nav):not(:has(> :not(summary, nav)))) {
+    /* A disclosure that only holds navigation, a row of buttons, a section that only holds a form. */
+    :where(
+      details:has(> nav):not(:has(> :not(summary, nav))),
+      .cluster:has(> :is(button, .button)):not(:has(> :not(button, .button))),
+      section:has(> form):not(:has(> :not(h1, h2, h3, h4, h5, h6, form)))
+    ) {
       display: none;
     }
 
-    /* Carousels print every slide, one after another, without their controls. */
-    :where(.carousel) {
-      display: block;
-      overflow: visible;
-      scroll-marker-group: none;
-    }
-
-    :where(.carousel > * + *) {
-      margin-block-start: 1em;
-    }
-
-    :where(.carousel)::scroll-button(*) {
-      display: none;
-    }
-
+    /* Page furniture */
     :where(body > header, body > main, body > footer, .container) {
       inline-size: auto;
       margin-inline: 0;
@@ -124,30 +158,42 @@
 
     :where(body > header) {
       display: block;
+      position: static;
       margin-block-end: 2em;
-      font-size: 9pt;
+      font-size: 8.5pt;
+    }
+
+    :where(body > header > a:first-child) {
+      font-size: inherit;
+      font-variant-caps: all-small-caps;
+      font-weight: 400;
+      letter-spacing: 0.12em;
     }
 
     :where(body > footer) {
       margin-block-start: 2em;
+      padding-block-start: 0.75em;
+      border-block-start: 0.5pt solid #000;
       font-size: 8pt;
+      text-align: start;
     }
 
     /* Book typography */
     :where(h1, h2, h3, h4, h5, h6) {
-      font-family: inherit;
+      color: #000;
       font-weight: 400;
+      letter-spacing: 0;
       break-after: avoid;
       break-inside: avoid;
     }
 
     :where(h1) {
-      font-size: 2.2em;
-      line-height: 1.1;
+      font-size: 2.6em;
+      line-height: 1.05;
     }
 
     :where(h2) {
-      font-size: 1.45em;
+      font-size: 1.5em;
       font-style: italic;
     }
 
@@ -156,8 +202,15 @@
       font-style: italic;
     }
 
+    :where(h4, h5, h6) {
+      font-size: 1em;
+      font-variant-caps: all-small-caps;
+      letter-spacing: 0.08em;
+    }
+
     :where(p, li, dd, blockquote) {
       hyphens: auto;
+      hyphenate-limit-chars: 6 3 3;
       orphans: 3;
       widows: 3;
     }
@@ -175,68 +228,39 @@
       margin-block-start: 1em;
     }
 
-    /* An article opens with its title page block and a small-caps first line. */
-    :where(body > main > article > header, body > main > hgroup) {
-      margin-block-end: 2.5em;
-    }
-
-    :where(body > main > article > header, body > main > hgroup) :where(*) {
-      text-align: center;
-    }
-
-    :where(body > main > article > header + p, body > main > h1 + p)::first-line {
-      font-variant-caps: small-caps;
-      letter-spacing: 0.03em;
-    }
-
-    /* Asides inside articles become side notes in the outer margin. */
-    :where(main article:has(aside)) {
-      padding-inline-end: 33.333%;
-    }
-
-    :where(main article aside) {
-      float: inline-end;
-      clear: inline-end;
-      inline-size: 45%;
-      margin-block: 0 1em;
-      margin-inline-end: -50%;
-      padding: 0;
-      border: 0;
-      font-size: 0.8em;
-      line-height: 1.3;
-    }
-
-    :where(main article aside p) {
-      text-align: start;
-      text-indent: 0;
-    }
-
-    /* Links and abbreviations carry their targets onto paper. */
     :where(a) {
       color: inherit;
+      text-decoration: none;
     }
 
-    :where(main a[href^="http"]:not(:has(img)))::after {
-      content: " (" attr(href) ")";
-      font-size: 0.8em;
-      overflow-wrap: anywhere;
+    :where(abbr[title]) {
+      text-decoration: none;
     }
 
     :where(abbr[title])::after {
       content: " (" attr(title) ")";
     }
 
-    /* Keep blocks together and repeat table headers on each page. */
-    :where(pre, blockquote, figure, img, svg, tr, .card) {
-      break-inside: avoid;
+    :where(mark) {
+      padding: 0;
+      border-block-end: 1.5pt solid #999;
     }
 
-    :where(thead) {
-      display: table-header-group;
+    :where(blockquote) {
+      font-size: 1em;
+      border-inline-start: 0;
+      padding-inline: 1.5em;
+    }
+
+    :where(hr) {
+      print-color-adjust: exact;
     }
 
     :where(pre) {
-      border: 1px solid #999;
+      padding: 0 0 0 1em;
+      border-inline-start: 0.5pt solid #000;
+      border-radius: 0;
+      font-size: 0.78em;
       white-space: pre-wrap;
     }
 
@@ -249,23 +273,249 @@
       hyphens: none;
     }
 
-    :where([aria-busy="true"])::before {
-      display: none;
-    }
-
-    :where(figcaption) {
+    :where(figcaption, caption) {
+      font-size: 0.8em;
       font-style: italic;
     }
 
-    :where(blockquote) {
-      padding-block: 0;
+    :where(table) {
+      border-block-width: 1pt;
+      font-size: 0.85em;
     }
 
-    /* Print the contents of closed disclosures. */
+    :where(th, td) {
+      padding: 0.3em 0.5em;
+    }
+
+    :where(thead) {
+      display: table-header-group;
+    }
+
+    :where(pre, blockquote, figure:not(:has(table)), img, svg, tr, li, dt, dd, .card) {
+      break-inside: avoid;
+    }
+
+    :where(dt) {
+      break-after: avoid;
+    }
+
+    /* Closed disclosures print their contents under the summary as a heading. */
+    :where(details) {
+      border: 0;
+    }
+
+    :where(summary) {
+      padding: 0;
+      font-style: italic;
+      font-weight: 400;
+      list-style: none;
+    }
+
     :where(details)::details-content {
       display: block;
       block-size: auto;
       content-visibility: visible;
+    }
+
+    /* Carousels print as a contact sheet. */
+    :where(.carousel) {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1em;
+      overflow: visible;
+      scroll-marker-group: none;
+    }
+
+    :where(.carousel)::scroll-button(*) {
+      display: none;
+    }
+
+    :where(.grid) {
+      gap: 1.25em;
+    }
+
+    /* Cards print as plain entries: no frame, no cover image. */
+    :where(.card) {
+      padding: 0;
+      border: 0;
+    }
+
+    :where(.card > :is(img, video, picture, iframe):first-child) {
+      display: none;
+    }
+
+    :where(.card > footer) {
+      margin-block-start: 0.25em;
+      padding: 0;
+      border: 0;
+    }
+
+    :where(.card :is(h2, h3, h4)) {
+      margin-block-end: 0.25em;
+    }
+
+    :where(.tag) {
+      padding: 0;
+      border: 0;
+      font-size: 0.85em;
+      font-style: italic;
+    }
+
+    :where(.cluster) {
+      gap: 0 0.75em;
+    }
+
+    /*
+     * Reading pages: main > article.
+     * The text column is 66% of the page; the outer 30% is the note margin.
+     * Notes are sized in container units of main, so they line up from any depth.
+     */
+    :where(body > main:has(> article)) {
+      container-type: inline-size;
+    }
+
+    :where(body > main > article) {
+      padding-inline-end: 34cqi;
+      counter-reset: chic-link;
+    }
+
+    :where(body > main > article + article) {
+      border: 0;
+      break-before: page;
+    }
+
+    :where(body > main > article > header) {
+      margin-block-end: 2.5em;
+    }
+
+    :where(body > main > article > header p) {
+      font-size: 1em;
+      font-style: italic;
+      text-align: start;
+    }
+
+    /* The opening paragraph: a drop cap and a first line in small caps. */
+    :where(body > main > article:only-of-type > p:first-of-type) {
+      font-size: 1em;
+      line-height: inherit;
+    }
+
+    :where(body > main > article:only-of-type > p:first-of-type)::first-letter {
+      margin-inline-end: 0.08em;
+      initial-letter: 3;
+    }
+
+    :where(body > main > article:only-of-type > p:first-of-type)::first-line {
+      font-variant-caps: small-caps;
+      letter-spacing: 0.04em;
+    }
+
+    /* Asides become side notes. */
+    :where(body > main > article aside) {
+      float: inline-end;
+      clear: inline-end;
+      inline-size: 30cqi;
+      margin-block: 0.25em 1em;
+      margin-inline-end: -34cqi;
+      padding: 0;
+      border: 0;
+      font-size: 0.8em;
+      line-height: 1.4;
+    }
+
+    :where(body > main > article aside p) {
+      text-align: start;
+      text-indent: 0;
+    }
+
+    /*
+     * Links are numbered where they appear, and each address is written beside
+     * its line in the margin. Links around images and inside notes are left.
+     */
+    :where(body > main > article) :where(p, li, dd) > :where(a[href^="http"]:not(:has(img))) {
+      counter-increment: chic-link;
+    }
+
+    :where(body > main > article) :where(p, li, dd) > a[href^="http"]:not(:has(img))::after {
+      content: counter(chic-link);
+      font-size: 0.7em;
+      font-style: normal;
+      line-height: 0;
+      vertical-align: super;
+    }
+
+    :where(body > main > article) :where(p, li, dd) > a[href^="http"]:not(:has(img))::before {
+      content: counter(chic-link) "\2002" attr(href);
+      float: inline-end;
+      clear: inline-end;
+      inline-size: 30cqi;
+      margin-block-end: 0.5em;
+      margin-inline-end: -34cqi;
+      font-size: 0.72em;
+      font-style: normal;
+      font-variant-caps: normal;
+      font-weight: 400;
+      hyphens: none;
+      letter-spacing: 0;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+      text-align: start;
+      text-indent: 0;
+    }
+
+    /* Figure captions sit in the margin, level with the foot of the figure. */
+    :where(body > main > article > figure) {
+      position: relative;
+    }
+
+    :where(body > main > article > figure > figcaption) {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-start: calc(100% + 4cqi);
+      inline-size: 30cqi;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    :where(body > main > article > footer) {
+      border-block-start-width: 0.5pt;
+    }
+
+    /*
+     * Every other page: main > section.
+     * Each section's heading hangs in a 22% column to the left of its content.
+     */
+    :where(body > main > hgroup) {
+      margin-block-end: 1.75em;
+    }
+
+    :where(hgroup > p) {
+      margin-block-start: 0.75em;
+      text-align: start;
+    }
+
+    :where(body > main > section:has(> :is(h2, h3):first-child)) {
+      margin-block-start: 1.4em;
+      padding-block-start: 0.6em;
+      padding-inline-start: 26%;
+      border-block-start: 0.5pt solid #000;
+    }
+
+    :where(body > main > section > :is(h2, h3):first-child) {
+      float: inline-start;
+      inline-size: 29.7%;
+      margin-block: 0;
+      margin-inline-start: -35.1%;
+      font-size: 1.15em;
+      line-height: 1.3;
+      text-align: start;
+    }
+
+    /* Outside reading pages, addresses follow their links in parentheses. */
+    :where(body > main:not(:has(> article)) a[href^="http"]:not(:has(img)))::after {
+      content: " (" attr(href) ")";
+      font-size: 0.8em;
+      overflow-wrap: anywhere;
     }
   }
 }

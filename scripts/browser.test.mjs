@@ -47,7 +47,7 @@ const scheme = (page) =>
     const style = getComputedStyle(html);
     return { scheme: style.colorScheme, background: style.backgroundColor };
   });
-const dark = "rgb(24, 25, 28)";
+const dark = "rgb(19, 21, 27)";
 const light = "rgb(255, 255, 255)";
 
 const pickers = `
@@ -213,4 +213,79 @@ test("an invalid field colors its hint after the visitor leaves it", async (t) =
   await page.fill("#e", "not an email");
   await page.locator("#e").blur();
   assert.notEqual(await hint(), before);
+});
+
+test("motion: carousel slides dim away from the center, unless motion is reduced", async (t) => {
+  const body = `<ul class="carousel" aria-label="Slides"><li>One</li><li>Two</li><li>Three</li></ul>`;
+  const sheets = [css("styles.css"), css("motion.css")];
+  const opacities = (page) =>
+    page
+      .locator(".carousel > li")
+      .evaluateAll((items) => items.map((e) => getComputedStyle(e).opacity));
+  const page = await open(t, body, { sheets });
+  if (!page) return;
+  assert.deepEqual(await opacities(page), ["1", "0.35", "0.35"]);
+  const reduced = await open(t, body, { sheets, reducedMotion: "reduce" });
+  assert.deepEqual(await opacities(reduced), ["1", "1", "1"]);
+});
+
+test("motion: the reading progress bar follows the page scroll", async (t) => {
+  const page = await open(t, `<main><p style="block-size: 300vh">Long</p></main>`, {
+    sheets: [css("styles.css"), css("motion.css")],
+  });
+  if (!page) return;
+  await page.locator("body").evaluate((body) => body.classList.add("reading-progress"));
+  // Scroll timelines update with the next frame, so poll instead of reading once.
+  const progress = async (expected) => {
+    let value;
+    for (let attempt = 0; attempt < 20 && value !== expected; attempt++) {
+      await page.waitForTimeout(50);
+      value = await page.evaluate(
+        () => document.getAnimations()[0]?.effect.getComputedTiming().progress,
+      );
+    }
+    return value;
+  };
+  assert.equal(await progress(0), 0);
+  await page.evaluate(() =>
+    scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
+  );
+  assert.equal(await progress(1), 1);
+});
+
+test("print: a reading page puts asides and link addresses in the margin", async (t) => {
+  const page = await open(
+    t,
+    `<main><article><h1>Title</h1>
+      <p id="text">Some text with <a id="link" href="https://example.com/">a link</a> in it.</p>
+      <aside id="note"><p>A side note.</p></aside><p>More text.</p></article></main>`,
+    { sheets: [css("styles.css"), css("print.css")] },
+  );
+  if (!page) return;
+  await page.emulateMedia({ media: "print" });
+  const text = await page.locator("#text").boundingBox();
+  const note = await page.locator("#note").boundingBox();
+  assert.ok(note.x >= text.x + text.width, "the aside sits beside the text column");
+  const address = await page
+    .locator("#link")
+    .evaluate((link) => [
+      getComputedStyle(link, "::before").content,
+      getComputedStyle(link, "::before").float,
+    ]);
+  assert.match(address[0], /attr\(href\)|example\.com/);
+  assert.equal(address[1], "inline-end");
+});
+
+test("print: other pages hang each section heading in a left column", async (t) => {
+  const page = await open(
+    t,
+    `<main><section><h2 id="heading">About</h2><p id="text">Text.</p></section></main>`,
+    { sheets: [css("styles.css"), css("print.css")] },
+  );
+  if (!page) return;
+  await page.emulateMedia({ media: "print" });
+  const heading = await page.locator("#heading").boundingBox();
+  const text = await page.locator("#text").boundingBox();
+  assert.ok(heading.x + heading.width <= text.x, "the heading is left of the content");
+  assert.ok(Math.abs(heading.y - text.y) < 8, "and level with its first line");
 });

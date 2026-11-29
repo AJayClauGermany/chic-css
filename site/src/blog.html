@@ -15,12 +15,12 @@
   </head>
   <body>
     <a href="#content">Skip to content</a>
-    <header>
+    <header class="sticky">
       <a href="./portfolio.html">Alex Morgan</a>
       <nav aria-label="Main">
         <ul>
           <li><a href="./portfolio.html">Home</a></li>
-          <li><a href="./portfolio.html#projects">Projects</a></li>
+          <li><a href="./portfolio.html#work">Work</a></li>
           <li><a href="./blog.html" aria-current="page">Writing</a></li>
           <li><a href="./portfolio.html#about">About</a></li>
           <li><a href="./portfolio.html#contact">Contact</a></li>
@@ -33,7 +33,7 @@
       </select>
     </header>
     <main id="content">
-      <hgroup>
+      <hgroup class="stagger">
         <h1>Writing</h1>
         <p>Notes on programming languages, games, and teaching.</p>
       </hgroup>
@@ -44,8 +44,10 @@
 
       <article>
         <header>
-          <h2><a href="./post.html">Building a language in every language</a></h2>
-          <p><time datetime="2026-11-20">20 November 2026</time> · 9 minute read</p>
+          <h2 style="view-transition-name: post-languages">
+            <a href="./post.html">Building a language in every language</a>
+          </h2>
+          <p><time datetime="2026-11-20">20 November 2026</time>. A 9 minute read.</p>
         </header>
         <p>
           What I learned writing the same small Lisp interpreter in Rust, TypeScript, and Python:
@@ -61,7 +63,7 @@
       <article>
         <header>
           <h2><a href="./post.html">Designing a game jam entry in a weekend</a></h2>
-          <p><time datetime="2026-09-02">2 September 2026</time> · 6 minute read</p>
+          <p><time datetime="2026-09-02">2 September 2026</time>. A 6 minute read.</p>
         </header>
         <p>
           A scope plan that fits in 48 hours, the one mechanic worth protecting, and why sound was
@@ -76,7 +78,7 @@
       <article>
         <header>
           <h2><a href="./post.html">Teaching recursion with drawings</a></h2>
-          <p><time datetime="2026-06-14">14 June 2026</time> · 4 minute read</p>
+          <p><time datetime="2026-06-14">14 June 2026</time>. A 4 minute read.</p>
         </header>
         <p>
           Students stopped fearing recursion once they could see each call as a smaller copy of the

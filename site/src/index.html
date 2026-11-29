@@ -35,12 +35,12 @@
       </select>
     </header>
     <main id="content">
-      <hgroup class="slide-up">
+      <hgroup class="stagger">
         <h1 class="f1 lh-title">Write the HTML. The style follows.</h1>
         <p class="measure">
-          Chic CSS styles semantic HTML directly, with Chota's quiet look, Pico's classless
-          defaults, and a few Tachyons-style utilities for the occasional adjustment. It is made for
-          portfolios, blogs, and other mostly static sites.
+          Chic CSS styles semantic HTML directly: a serif for what you wrote, a quiet sans for
+          everything around it, and one accent color. It is made for portfolios, blogs, and other
+          sites where the content is the point.
         </p>
       </hgroup>
       <p class="cluster">
@@ -73,16 +73,16 @@
           <article class="card">
             <h3>Motion</h3>
             <p>
-              Hover and focus transitions, dialogs and disclosures that ease open, view transitions,
-              and entrance or scroll-reveal utilities. Off for reduced motion.
+              Dialogs and disclosures that ease open, pages that change under a steady header, a
+              reading progress bar, and scroll-driven reveals. Off for reduced motion.
             </p>
             <footer><code>motion.css</code></footer>
           </article>
           <article class="card">
             <h3>Print</h3>
             <p>
-              A book on paper: serif type, justified text, side notes in the margin, link URLs
-              written out, and screen-only controls removed.
+              A book on paper: articles get a margin for side notes, captions, and numbered link
+              addresses; a portfolio prints as a CV.
             </p>
             <footer><code>print.css</code></footer>
           </article>
@@ -115,11 +115,10 @@
           button text are computed for you.
         </p>
         <pre tabindex="0" aria-label="Configuration example"><code>:root {
-  --chic-primary: #6b3fa0;      /* links, buttons, focus, accents */
-  --chic-background: #fffdf8;   /* light page */
-  --chic-text: #2b2b2b;
-  --chic-font-body: var(--chic-font-serif);
-  --chic-width: 64rem;          /* page column */
+  --chic-primary: #8a1c4a;      /* links, buttons, focus, accents */
+  --chic-background: #fbfaf7;   /* light page */
+  --chic-font-body: var(--chic-font-sans);   /* sans text instead of serif */
+  --chic-width: 60rem;          /* page column */
 }</code></pre>
         <figure class="overflow-auto">
           <table>
@@ -142,41 +141,45 @@
               </tr>
               <tr>
                 <th scope="row"><code>--chic-primary</code>, <code>-dark</code></th>
-                <td><code>#127c4a</code>, lightened</td>
+                <td><code>#0f2fb5</code>, lightened</td>
                 <td>Links, primary buttons, focus rings, callouts, current page</td>
               </tr>
               <tr>
                 <th scope="row"><code>--chic-background</code>, <code>-dark</code></th>
-                <td><code>#fff</code>, <code>#18191c</code></td>
+                <td><code>#fff</code>, <code>#13151b</code></td>
                 <td>Page, cards, and every tint and border mixed from it</td>
               </tr>
               <tr>
                 <th scope="row"><code>--chic-text</code>, <code>-dark</code></th>
-                <td><code>#333</code>, <code>#e8e8ea</code></td>
+                <td><code>#1b1d24</code>, <code>#e6e7ec</code></td>
                 <td>Body text, muted text, control borders</td>
               </tr>
               <tr>
                 <th scope="row"><code>--chic-error</code>, <code>--chic-success</code></th>
                 <td><code>#c53030</code>, <code>#2b7a3b</code></td>
-                <td>Validation states and inline code</td>
+                <td>Validation states</td>
               </tr>
               <tr>
                 <th scope="row">
                   <code>--chic-font-sans</code>, <code>-serif</code>, <code>-mono</code>
                 </th>
                 <td>System stacks</td>
-                <td>Font families, used by the next three settings</td>
+                <td>Font families, used by the next four settings</td>
               </tr>
               <tr>
                 <th scope="row">
-                  <code>--chic-font-body</code>, <code>-heading</code>, <code>-print</code>
+                  <code>--chic-font-body</code>, <code>-heading</code>, <code>-ui</code>,
+                  <code>-print</code>
                 </th>
-                <td>Sans, body, serif</td>
-                <td>Which family the page, headings, and printed pages use</td>
+                <td>Serif, body, sans, serif</td>
+                <td>
+                  The family for content, headings, interface (navigation, controls, tables,
+                  captions), and printed pages
+                </td>
               </tr>
               <tr>
                 <th scope="row"><code>--chic-font-size</code>, <code>--chic-line-height</code></th>
-                <td><code>100%</code>, <code>1.6</code></td>
+                <td>16px to 18px with the window, <code>1.65</code></td>
                 <td>Root type size and rhythm</td>
               </tr>
               <tr>
@@ -191,7 +194,7 @@
               </tr>
               <tr>
                 <th scope="row"><code>--chic-width</code>, <code>--chic-measure</code></th>
-                <td><code>72rem</code>, <code>42rem</code></td>
+                <td><code>68rem</code>, <code>34rem</code></td>
                 <td>
                   Page column; reading column for pages whose <code>main</code> holds an article
                 </td>
