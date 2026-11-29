@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An example portfolio homepage built with semantic HTML and Chic CSS."
+    />
+    <title>Alex Morgan | Portfolio (Chic CSS example)</title>
+    <link rel="stylesheet" href="npm:@chic-css/css/styles.css" />
+    <link rel="stylesheet" href="npm:@chic-css/css/motion.css" />
+    <link rel="stylesheet" href="npm:@chic-css/css/print.css" />
+    <script type="module" src="./theme.js"></script>
+  </head>
+  <body>
+    <a href="#content">Skip to content</a>
+    <header>
+      <a href="./portfolio.html">Alex Morgan</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./portfolio.html" aria-current="page">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="./blog.html">Writing</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <select data-theme-picker aria-label="Color theme">
+        <option value="auto">Auto theme</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </header>
+    <main id="content">
+      <hgroup class="tc mv5 slide-up">
+        <h1 class="f1">Alex Morgan</h1>
+        <p class="measure center">
+          A software developer making games and interactive tools that help people learn. I care
+          about clear explanations, accessible interfaces, and the small details that make software
+          feel friendly.
+        </p>
+      </hgroup>
+      <p class="cluster justify-center">
+        <a class="button primary" href="#projects">See projects</a>
+        <a class="button outline" href="#contact">Contact me</a>
+      </p>
+
+      <section aria-labelledby="skills" class="mt5">
+        <h2 id="skills" class="tc">Skills</h2>
+        <ul class="cluster justify-center">
+          <li><span class="tag">Rust</span></li>
+          <li><span class="tag">TypeScript</span></li>
+          <li><span class="tag">Svelte</span></li>
+          <li><span class="tag">Python</span></li>
+          <li><span class="tag">C#</span></li>
+          <li><span class="tag">Unity</span></li>
+          <li><span class="tag">CSS</span></li>
+          <li><span class="tag">Git</span></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="projects" class="mt5">
+        <h2 id="projects">Featured projects</h2>
+        <div class="grid">
+          <article class="card lift reveal">
+            <img
+              src="./markdown-landscape.svg"
+              alt="Screenshot of a hillside level in Eco Defender."
+              width="1200"
+              height="400"
+              class="aspect-16x9"
+            />
+            <h3><a href="./post.html">Eco Defender</a></h3>
+            <p>A tower defense game about protecting a watershed. Winner of a spring game jam.</p>
+            <footer class="cluster">
+              <span class="tag">Unity</span>
+              <span class="tag">C#</span>
+            </footer>
+          </article>
+          <article class="card lift reveal">
+            <img
+              src="./markdown-landscape.svg"
+              alt="The Tech Tree Blog home page."
+              width="1200"
+              height="400"
+              class="aspect-16x9"
+            />
+            <h3><a href="./post.html">Tech Tree Blog</a></h3>
+            <p>An interactive map of how programming concepts build on one another.</p>
+            <footer class="cluster">
+              <span class="tag">Svelte</span>
+              <span class="tag">TypeScript</span>
+            </footer>
+          </article>
+          <article class="card lift reveal">
+            <img
+              src="./markdown-landscape.svg"
+              alt="A terminal showing a speech transcription."
+              width="1200"
+              height="400"
+              class="aspect-16x9"
+            />
+            <h3><a href="./post.html">Speech Notes</a></h3>
+            <p>A desktop app that turns spoken notes into tidy, searchable text.</p>
+            <footer class="cluster">
+              <span class="tag">Rust</span>
+              <span class="tag">Tauri</span>
+            </footer>
+          </article>
+        </div>
+        <p class="tr"><a href="./blog.html">All projects and write-ups</a></p>
+      </section>
+
+      <section aria-labelledby="about" class="mt5">
+        <h2 id="about">About</h2>
+        <div class="flex flex-wrap items-start gap4">
+          <img
+            src="./avatar.svg"
+            alt="Portrait of Alex Morgan."
+            width="160"
+            height="160"
+            class="w4 h4 br-100 flex-none"
+          />
+          <div class="flex-auto measure">
+            <p>
+              I studied computer science and taught programming to middle and high school students
+              before working on developer tools and games. Teaching taught me to explain things
+              simply, and that shows in the software I build.
+            </p>
+            <dl>
+              <dt>Currently</dt>
+              <dd>Building speech tools and writing about programming languages.</dd>
+              <dt>Previously</dt>
+              <dd>Game developer, programming instructor, and research assistant.</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="contact" class="mt5 measure center">
+        <h2 id="contact">Send me a message</h2>
+        <!-- Outside a dialog, method="dialog" validates without sending data or navigating. -->
+        <form method="dialog">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" minlength="3" required />
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            aria-describedby="email-hint"
+          />
+          <small id="email-hint">I reply within a few days. Your address is never shared.</small>
+          <label for="topic">What would you like to talk about?</label>
+          <select id="topic" name="topic">
+            <option value="">Choose a topic</option>
+            <optgroup label="Work">
+              <option>Career opportunity</option>
+              <option>Freelance project</option>
+              <option>Research collaboration</option>
+            </optgroup>
+            <optgroup label="Everything else">
+              <option>Feedback on the site</option>
+              <option>Something else</option>
+            </optgroup>
+          </select>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+          <button class="w-100">Send message</button>
+        </form>
+      </section>
+    </main>
+    <footer class="tc">
+      <nav aria-label="Elsewhere" class="justify-center">
+        <a href="#content">Back to top</a>
+        <a href="https://github.com/">GitHub</a>
+        <a href="https://itch.io/">Itch.io</a>
+        <a href="./blog.html">Writing</a>
+      </nav>
+      <p>
+        © 2026 Alex Morgan. A Chic CSS example page;
+        <a href="./index.html">return to the overview</a>.
+      </p>
+    </footer>
+  </body>
+</html>

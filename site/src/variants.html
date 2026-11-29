@@ -14,23 +14,28 @@
   <body>
     <header>
       <a href="./index.html">Chic CSS</a>
-      <nav class="chic-cluster" aria-label="Main navigation">
-        <a href="./index.html">Playground</a>
-        <a href="./markdown.html">Markdown</a>
-        <a href="./elements.html">Elements</a>
-        <a href="./variants.html" aria-current="page">Variants</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./elements.html">Elements</a></li>
+          <li><a href="./components.html">Components</a></li>
+          <li><a href="./portfolio.html">Portfolio</a></li>
+          <li><a href="./blog.html">Blog</a></li>
+          <li><a href="./markdown.html">Markdown</a></li>
+          <li><a href="./variants.html" aria-current="page">Variants</a></li>
+        </ul>
       </nav>
-      <small>One page / Four stylesheets</small>
     </header>
     <main id="samples">
-      <div class="chic-intro">
-        <small>THE SAME HTML. YOUR CONFIGURATION.</small>
+      <hgroup>
         <h1>Change the recipe, not the page.</h1>
         <p>
-          Compare the current native CSS with configurable SCSS, Less, and Stylus. Only one
+          Compare the native CSS with configurable SCSS, Less, and Stylus builds. Only one
           stylesheet is applied at a time; the content and browser-native interactions stay the
           same.
         </p>
+      </hgroup>
+      <div class="measure mb5">
         <label for="stylesheet-choice">Stylesheet</label>
         <select
           id="stylesheet-choice"
@@ -56,9 +61,9 @@
           <p>JavaScript is disabled. The baseline stylesheet and native demos remain available.</p>
         </noscript>
       </div>
-      <section class="chic-grid" aria-label="Stylesheet comparison samples">
-        <article class="chic-card">
-          <small>01 / TYPOGRAPHY</small>
+      <section class="grid" aria-label="Stylesheet comparison samples">
+        <article class="card">
+          <p class="f7 ttu tracked muted">01 / Typography</p>
           <h2>A readable starting point</h2>
           <p>
             A paragraph with <strong>strong emphasis</strong>, <em>a quieter aside</em>, and an
@@ -84,8 +89,8 @@
             >
           </p>
         </article>
-        <article class="chic-card">
-          <small>02 / NATIVE CONTROLS</small>
+        <article class="card">
+          <p class="f7 ttu tracked muted">02 / Native controls</p>
           <h2>A form, not a widget</h2>
           <!-- Outside a dialog, method="dialog" validates without sending data or navigating. -->
           <form method="dialog">
@@ -124,15 +129,15 @@
               <label for="sample-spacing">Spacing sample (0 to 10)</label>
               <input id="sample-spacing" type="range" name="spacing" min="0" max="10" value="5" />
             </fieldset>
-            <div class="chic-cluster">
+            <div class="cluster">
               <button type="submit">Validate demo</button>
               <button type="reset">Reset form</button>
               <button type="button" disabled>Disabled</button>
             </div>
           </form>
         </article>
-        <article class="chic-card">
-          <small>03 / DISCLOSURE AND FOCUS</small>
+        <article class="card">
+          <p class="f7 ttu tracked muted">03 / Disclosure and focus</p>
           <h2>Already built in</h2>
           <details>
             <summary>Open a native disclosure</summary>
@@ -153,8 +158,8 @@
           </p>
           <p><a href="#stylesheet-choice">Return to the stylesheet selector</a></p>
         </article>
-        <article class="chic-card">
-          <small>04 / TABLE AND PROGRESS</small>
+        <article class="card">
+          <p class="f7 ttu tracked muted">04 / Table and progress</p>
           <h2>Shared foundations</h2>
           <table>
             <caption>

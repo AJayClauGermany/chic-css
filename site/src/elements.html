@@ -11,20 +11,45 @@
     <link rel="stylesheet" href="npm:@chic-css/css/styles.css" />
   </head>
   <body>
+    <a href="#content">Skip to content</a>
     <header>
       <a href="./index.html">Chic CSS</a>
-      <nav aria-label="Main navigation">
-        <a href="./index.html">Playground</a> / <a href="./markdown.html">Markdown</a> /
-        <a href="./elements.html" aria-current="page">Elements</a> /
-        <a href="./variants.html">Variants</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./elements.html" aria-current="page">Elements</a></li>
+          <li><a href="./components.html">Components</a></li>
+          <li><a href="./portfolio.html">Portfolio</a></li>
+          <li><a href="./blog.html">Blog</a></li>
+          <li><a href="./markdown.html">Markdown</a></li>
+          <li><a href="./variants.html">Variants</a></li>
+        </ul>
       </nav>
+      <select data-theme-picker aria-label="Color theme">
+        <option value="auto">Auto theme</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
     </header>
-    <main>
-      <h1>Element reference</h1>
+    <main id="content">
+      <nav aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./index.html">Chic CSS</a></li>
+          <li><span aria-current="page">Element reference</span></li>
+        </ol>
+      </nav>
+      <hgroup>
+        <h1>Element reference</h1>
+        <p>
+          Native elements and states in one place, with no classes and no JavaScript. When a
+          stylesheet rule is added or changed, its element should appear here.
+        </p>
+      </hgroup>
       <p>
-        Native elements and states in one place, with no classes and no JavaScript. When a
-        stylesheet rule is added or changed, its element should appear here. Elements without Chic
-        styles yet show the browser default, which is useful to see too.
+        The page shell above is classless too: a first in-page link is a skip link (press
+        <kbd>Tab</kbd>), the first link in <code>body &gt; header</code> is the brand, a header
+        <code>nav</code> is a menu, a <code>select[data-theme-picker]</code> switches the color
+        scheme with CSS alone, and <code>nav[aria-label="Breadcrumb"]</code> gets separators.
       </p>
 
       <section aria-labelledby="text-level">
@@ -80,6 +105,38 @@
         </dl>
       </section>
 
+      <section aria-labelledby="articles">
+        <h2 id="articles">Articles</h2>
+        <article>
+          <header>
+            <h3>An article with a header and footer</h3>
+            <p>
+              Header paragraphs are metadata: <time datetime="2026-11-29">29 November 2026</time>
+            </p>
+          </header>
+          <p>
+            Body text runs as usual. A footnote reference sits on the baseline grid without
+            stretching the line.<sup
+              ><a href="#el-fn-1" id="el-fnref-1" role="doc-noteref">1</a></sup
+            >
+          </p>
+          <aside>
+            <p>
+              An <code>aside</code> inside an article is a callout here and a side note in print.
+            </p>
+          </aside>
+          <section role="doc-endnotes" aria-label="Footnotes">
+            <ol>
+              <li id="el-fn-1">
+                Endnotes from Markdown renderers or <code>role="doc-endnotes"</code> are set small.
+                <a href="#el-fnref-1" role="doc-backlink" aria-label="Back to reference 1">↩</a>
+              </li>
+            </ol>
+          </section>
+          <footer>An article footer: tags, author, or license.</footer>
+        </article>
+      </section>
+
       <section aria-labelledby="blocks">
         <h2 id="blocks">Blocks and media</h2>
         <blockquote>
@@ -104,9 +161,13 @@
 }</code></pre>
           <figcaption>A figure caption below a code block.</figcaption>
         </figure>
+        <figure>
+          <video controls width="640" height="360" aria-label="Empty video player"></video>
+          <figcaption>A video element keeps its proportions as it shrinks.</figcaption>
+        </figure>
         <address>
           Chic CSS<br />
-          An address block, rendered in the browser default style.
+          An address block, set upright rather than in italics.
         </address>
       </section>
 
@@ -247,6 +308,17 @@
               <option>Unavailable</option>
             </select>
           </fieldset>
+          <fieldset>
+            <legend>Joined controls</legend>
+            <div role="group" aria-label="Subscribe">
+              <input type="email" aria-label="Email address" placeholder="you@example.com" />
+              <button type="submit">Subscribe</button>
+            </div>
+            <div role="search">
+              <input type="search" aria-label="Search" placeholder="Search" />
+              <button type="button">Search</button>
+            </div>
+          </fieldset>
           <p>
             <button type="submit">Submit</button>
             <button type="reset">Reset</button>
@@ -275,6 +347,7 @@
         <meter id="el-meter-low" min="0" max="100" low="30" high="70" optimum="80" value="20">
           20 of 100
         </meter>
+        <p aria-busy="true">A region marked aria-busy="true" while it loads</p>
         <p>
           <label for="el-output">Output</label>
           <output id="el-output" for="el-range">The range above is set to 7.</output>
@@ -302,6 +375,17 @@
         </details>
       </section>
 
+      <section aria-labelledby="dialogs">
+        <h2 id="dialogs">Dialog</h2>
+        <p>Opened with invoker commands, so no script is needed in supporting browsers.</p>
+        <button type="button" commandfor="el-dialog" command="show-modal">Open the dialog</button>
+        <dialog id="el-dialog" aria-labelledby="el-dialog-title">
+          <h3 id="el-dialog-title">A modal dialog</h3>
+          <p>Focus moves inside; Escape or the button closes it.</p>
+          <button type="button" commandfor="el-dialog" command="close">Close</button>
+        </dialog>
+      </section>
+
       <section aria-labelledby="direction" lang="ar" dir="rtl">
         <h2 id="direction">اتجاه النص</h2>
         <p>
@@ -321,7 +405,7 @@
       </section>
     </main>
     <footer>
-      <small>Chic CSS / Element reference. Native HTML. No classes.</small>
+      <p>Chic CSS / Element reference. Native HTML. No classes.</p>
     </footer>
   </body>
 </html>

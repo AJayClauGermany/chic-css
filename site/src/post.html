@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An example blog post built with semantic HTML and Chic CSS, with motion and print modules."
+    />
+    <title>Building a language in every language | Alex Morgan (Chic CSS example)</title>
+    <link rel="stylesheet" href="npm:@chic-css/css/styles.css" />
+    <link rel="stylesheet" href="npm:@chic-css/css/motion.css" />
+    <link rel="stylesheet" href="npm:@chic-css/css/print.css" />
+    <script type="module" src="./theme.js"></script>
+  </head>
+  <body>
+    <a href="#content">Skip to content</a>
+    <header>
+      <a href="./portfolio.html">Alex Morgan</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./portfolio.html">Home</a></li>
+          <li><a href="./portfolio.html#projects">Projects</a></li>
+          <li><a href="./blog.html">Writing</a></li>
+          <li><a href="./portfolio.html#about">About</a></li>
+          <li><a href="./portfolio.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <select data-theme-picker aria-label="Color theme">
+        <option value="auto">Auto theme</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </header>
+    <main id="content">
+      <nav aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./portfolio.html">Home</a></li>
+          <li><a href="./blog.html">Writing</a></li>
+          <li><span aria-current="page">Building a language in every language</span></li>
+        </ol>
+      </nav>
+      <article>
+        <header>
+          <h1>Building a language in every language</h1>
+          <p>
+            By Alex Morgan · <time datetime="2026-11-20">20 November 2026</time> · 9 minute read
+          </p>
+        </header>
+
+        <p>
+          Writing the same program twice is the fastest way to learn what a language is actually
+          for. Writing it three times, in Rust, TypeScript, and Python, taught me which of my habits
+          were good engineering and which were just habits. The program was a small Lisp: a reader,
+          an evaluator, and a handful of special forms.
+        </p>
+        <p>
+          The rules were simple. Each version had to pass the same test suite, use only the standard
+          library, and stay small enough to read in one sitting. The interesting part was everything
+          those rules did not say.
+        </p>
+
+        <aside>
+          <p>
+            <strong>Side note.</strong> On screen this is a callout. In print it moves into the
+            outer margin, as in Tufte's books.
+          </p>
+        </aside>
+
+        <h2>The reader</h2>
+        <p>
+          Every version starts by turning text into nested lists. In Rust the reader is an iterator
+          over characters with a peekable cursor; in Python it is a list of tokens and an index.<sup
+            ><a href="#fn-1" id="fnref-1" role="doc-noteref">1</a></sup
+          >
+          The TypeScript version ended up somewhere in between.
+        </p>
+        <pre
+          tabindex="0"
+          aria-label="Rust tokenizer"
+        ><code>fn tokenize(source: &amp;str) -&gt; Vec&lt;String&gt; {
+    source
+        .replace('(', " ( ")
+        .replace(')', " ) ")
+        .split_whitespace()
+        .map(String::from)
+        .collect()
+}</code></pre>
+        <p>
+          The one-line trick of padding parentheses with spaces works in all three, and it is the
+          first thing I would replace in a real interpreter. Strings with spaces in them break it
+          immediately.
+        </p>
+
+        <figure>
+          <img
+            src="./markdown-landscape.svg"
+            alt="A landscape illustration standing in for an architecture diagram."
+            width="1200"
+            height="400"
+          />
+          <figcaption>Figure 1. The three readers produce the same tree.</figcaption>
+        </figure>
+
+        <h2>The evaluator</h2>
+        <p>
+          Here the languages diverged. Rust wanted me to decide who owns the environment; TypeScript
+          let me ignore it until closures captured the wrong scope; Python was happy either way and
+          so was I, until the tests ran.
+        </p>
+        <blockquote>
+          <p>
+            A language that doesn't affect the way you think about programming is not worth knowing.
+          </p>
+          <footer><cite>Alan Perlis, Epigrams on Programming</cite></footer>
+        </blockquote>
+        <table>
+          <caption>
+            Lines of code per part
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Part</th>
+              <th scope="col">Rust</th>
+              <th scope="col">TypeScript</th>
+              <th scope="col">Python</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Reader</th>
+              <td>84</td>
+              <td>61</td>
+              <td>38</td>
+            </tr>
+            <tr>
+              <th scope="row">Evaluator</th>
+              <td>212</td>
+              <td>148</td>
+              <td>97</td>
+            </tr>
+            <tr>
+              <th scope="row">Standard library</th>
+              <td>130</td>
+              <td>102</td>
+              <td>71</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>A short demo</h2>
+        <p>
+          The recording below shows the TypeScript version running in the browser. Video embeds keep
+          their shape at any width without a wrapper.
+        </p>
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ"
+          title="Example video embed"
+          width="560"
+          height="315"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+
+        <h2>What followed me everywhere</h2>
+        <p>
+          The same three bugs appeared in every version: forgetting that the empty list is a value,
+          evaluating arguments to special forms, and letting <code>define</code> leak out of a
+          function body. Language features did not prevent any of them. Tests did.
+        </p>
+
+        <section role="doc-endnotes" aria-label="Footnotes">
+          <ol>
+            <li id="fn-1">
+              The Python reader was the shortest by far, and also the slowest.
+              <a href="#fnref-1" role="doc-backlink" aria-label="Back to reference 1">↩</a>
+            </li>
+          </ol>
+        </section>
+
+        <footer class="cluster">
+          <span>Tagged</span>
+          <a class="tag" href="./blog.html">Rust</a>
+          <a class="tag" href="./blog.html">Languages</a>
+        </footer>
+
+        <section aria-labelledby="comments" class="mt5">
+          <h2 id="comments">Comments</h2>
+          <article>
+            <header>
+              <p><strong>Sam</strong> · <time datetime="2026-11-21">21 November 2026</time></p>
+            </header>
+            <p>The bit about <code>define</code> leaking out of functions got me too.</p>
+          </article>
+          <p aria-busy="true">Loading older comments</p>
+          <!-- Outside a dialog, method="dialog" validates without sending data or navigating. -->
+          <form method="dialog">
+            <fieldset>
+              <legend>Leave a comment</legend>
+              <label for="comment-name">Name</label>
+              <input id="comment-name" name="name" autocomplete="name" required />
+              <label for="comment-text">Comment</label>
+              <textarea id="comment-text" name="comment" rows="4" required></textarea>
+              <label><input type="checkbox" name="notify" /> Email me when someone replies</label>
+            </fieldset>
+            <button>Post comment</button>
+          </form>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p>
+        © 2026 Alex Morgan. A Chic CSS example page;
+        <a href="./index.html">return to the overview</a>. Print this page to see the book layout.
+      </p>
+    </footer>
+  </body>
+</html>

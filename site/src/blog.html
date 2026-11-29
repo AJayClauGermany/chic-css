@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An example blog index built with semantic HTML and Chic CSS."
+    />
+    <title>Writing | Alex Morgan (Chic CSS example)</title>
+    <link rel="stylesheet" href="npm:@chic-css/css/styles.css" />
+    <link rel="stylesheet" href="npm:@chic-css/css/motion.css" />
+    <link rel="stylesheet" href="npm:@chic-css/css/print.css" />
+    <script type="module" src="./theme.js"></script>
+  </head>
+  <body>
+    <a href="#content">Skip to content</a>
+    <header>
+      <a href="./portfolio.html">Alex Morgan</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./portfolio.html">Home</a></li>
+          <li><a href="./portfolio.html#projects">Projects</a></li>
+          <li><a href="./blog.html" aria-current="page">Writing</a></li>
+          <li><a href="./portfolio.html#about">About</a></li>
+          <li><a href="./portfolio.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <select data-theme-picker aria-label="Color theme">
+        <option value="auto">Auto theme</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </header>
+    <main id="content">
+      <hgroup>
+        <h1>Writing</h1>
+        <p>Notes on programming languages, games, and teaching.</p>
+      </hgroup>
+      <form role="search" action="./blog.html">
+        <input type="search" name="q" aria-label="Search posts" placeholder="Search posts" />
+        <button type="submit">Search</button>
+      </form>
+
+      <article>
+        <header>
+          <h2><a href="./post.html">Building a language in every language</a></h2>
+          <p><time datetime="2026-11-20">20 November 2026</time> · 9 minute read</p>
+        </header>
+        <p>
+          What I learned writing the same small Lisp interpreter in Rust, TypeScript, and Python:
+          where each language helped, where it fought back, and which mistakes followed me
+          everywhere.
+        </p>
+        <footer class="cluster">
+          <a class="tag" href="#content">Rust</a>
+          <a class="tag" href="#content">Languages</a>
+        </footer>
+      </article>
+
+      <article>
+        <header>
+          <h2><a href="./post.html">Designing a game jam entry in a weekend</a></h2>
+          <p><time datetime="2026-09-02">2 September 2026</time> · 6 minute read</p>
+        </header>
+        <p>
+          A scope plan that fits in 48 hours, the one mechanic worth protecting, and why sound was
+          the best use of the last six hours.
+        </p>
+        <footer class="cluster">
+          <a class="tag" href="#content">Games</a>
+          <a class="tag" href="#content">Unity</a>
+        </footer>
+      </article>
+
+      <article>
+        <header>
+          <h2><a href="./post.html">Teaching recursion with drawings</a></h2>
+          <p><time datetime="2026-06-14">14 June 2026</time> · 4 minute read</p>
+        </header>
+        <p>
+          Students stopped fearing recursion once they could see each call as a smaller copy of the
+          same picture. Here is the lesson plan.
+        </p>
+        <footer class="cluster">
+          <a class="tag" href="#content">Teaching</a>
+        </footer>
+      </article>
+
+      <nav aria-label="Pagination" class="flex justify-between mt5">
+        <a href="./blog.html" class="button outline">Newer posts</a>
+        <a href="./blog.html" class="button outline">Older posts</a>
+      </nav>
+    </main>
+    <footer>
+      <p>
+        © 2026 Alex Morgan. A Chic CSS example page;
+        <a href="./index.html">return to the overview</a>.
+      </p>
+    </footer>
+  </body>
+</html>

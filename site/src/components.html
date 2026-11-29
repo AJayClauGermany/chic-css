@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Chic CSS opt-in components, themed sections, utilities, and motion helpers."
+    />
+    <title>Chic CSS | Components and Utilities</title>
+    <link rel="stylesheet" href="npm:@chic-css/css/styles.css" />
+    <link rel="stylesheet" href="npm:@chic-css/css/motion.css" />
+    <script type="module" src="./theme.js"></script>
+  </head>
+  <body>
+    <a href="#content">Skip to content</a>
+    <header>
+      <a href="./index.html">Chic CSS</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./elements.html">Elements</a></li>
+          <li><a href="./components.html" aria-current="page">Components</a></li>
+          <li><a href="./portfolio.html">Portfolio</a></li>
+          <li><a href="./blog.html">Blog</a></li>
+          <li><a href="./markdown.html">Markdown</a></li>
+          <li><a href="./variants.html">Variants</a></li>
+        </ul>
+      </nav>
+      <select data-theme-picker aria-label="Color theme">
+        <option value="auto">Auto theme</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </header>
+    <main id="content">
+      <hgroup>
+        <h1>Components and utilities</h1>
+        <p class="measure">
+          The few classes Chic CSS offers, for presentations HTML cannot express on its own. Each
+          one is optional; the elements page shows everything that needs no class at all.
+        </p>
+      </hgroup>
+
+      <section aria-labelledby="buttons">
+        <h2 id="buttons">Buttons</h2>
+        <p>
+          Buttons are neutral, as in Chota. A button that submits a form is primary. Use
+          <code>.primary</code>, <code>.outline</code>, and <code>.clear</code> for other emphasis,
+          and <code>.button</code> to make a link look like a button.
+        </p>
+        <p class="cluster">
+          <button type="button">Default</button>
+          <button type="button" class="primary">.primary</button>
+          <button type="button" class="outline">.outline</button>
+          <button type="button" class="outline primary">.outline.primary</button>
+          <button type="button" class="clear">.clear</button>
+          <button type="button" disabled>Disabled</button>
+          <button type="button" class="primary" aria-busy="true">Saving</button>
+        </p>
+        <p class="cluster">
+          <a class="button" href="#buttons">a.button</a>
+          <a class="button primary" href="#buttons">a.button.primary</a>
+          <a class="button outline" href="#buttons">a.button.outline</a>
+        </p>
+        <h3>Joined controls</h3>
+        <p>
+          <code>role="group"</code> joins controls into one row, and <code>role="search"</code>
+          does the same for a search form, as in Pico.
+        </p>
+        <form role="search" action="./blog.html">
+          <input type="search" name="q" aria-label="Search posts" placeholder="Search posts" />
+          <button type="submit">Search</button>
+        </form>
+        <div role="group" aria-label="Text alignment">
+          <button type="button">Start</button>
+          <button type="button" class="primary">Center</button>
+          <button type="button">End</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="cards">
+        <h2 id="cards">Cards in a grid</h2>
+        <p>
+          <code>.grid</code> makes responsive columns (change the breakpoint with
+          <code>style="--chic-grid-min: 20rem"</code>). <code>.card</code> adds Chota's raised
+          panel; media placed first runs to its edges, and a footer is separated by a rule.
+        </p>
+        <div class="grid">
+          <article class="card lift">
+            <img
+              src="./markdown-landscape.svg"
+              alt="Green hills under a rust-colored sun."
+              width="1200"
+              height="400"
+              class="aspect-16x9"
+            />
+            <h3><a href="./post.html">Leading media</a></h3>
+            <p>An image placed first fills the top of the card and keeps its corners.</p>
+            <footer class="cluster">
+              <a class="tag" href="#cards">CSS</a>
+              <a class="tag" href="#cards">Design</a>
+            </footer>
+          </article>
+          <article class="card lift">
+            <header>
+              <h3>With a header</h3>
+              <p class="muted mb0"><small>Updated 29 November 2026</small></p>
+            </header>
+            <p>
+              Card headers and footers are ordinary <code>header</code> and
+              <code>footer</code> elements.
+            </p>
+            <footer><a href="#cards">Read more</a></footer>
+          </article>
+          <article class="card lift">
+            <h3>Plain</h3>
+            <p>
+              Without a header, footer, or media, a card is just a padded surface with a soft
+              shadow, and a border in dark mode.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="tags">
+        <h2 id="tags">Tags and clusters</h2>
+        <p>
+          <code>.tag</code> is Chota's small uppercase label; <code>.cluster</code> lays out a
+          wrapping row and removes list bullets.
+        </p>
+        <ul class="cluster" aria-label="Topics">
+          <li><a class="tag" href="#tags">Rust</a></li>
+          <li><a class="tag" href="#tags">TypeScript</a></li>
+          <li><a class="tag" href="#tags">Game design</a></li>
+          <li><span class="tag">Accessibility</span></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="tables">
+        <h2 id="tables">Striped table</h2>
+        <table class="striped">
+          <caption>
+            Opt-in zebra rows with
+            <code>table.striped</code>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Project</th>
+              <th scope="col">Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026</td>
+              <td>Chic CSS</td>
+              <td>Author</td>
+            </tr>
+            <tr>
+              <td>2025</td>
+              <td>Speech tools</td>
+              <td>Developer</td>
+            </tr>
+            <tr>
+              <td>2024</td>
+              <td>Game jam entry</td>
+              <td>Designer</td>
+            </tr>
+            <tr>
+              <td>2023</td>
+              <td>Teaching materials</td>
+              <td>Mentor</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="themes">
+        <h2 id="themes">Themed sections</h2>
+        <p>
+          <code>data-theme="dark"</code> or <code>"light"</code> switches the palette of any element
+          and its contents. Any <code>data-theme</code> element also re-derives its colors from
+          settings you change on it.
+        </p>
+        <div class="grid">
+          <section data-theme="dark" class="pa4 br2" aria-label="Dark section">
+            <h3 class="mt0">A dark section</h3>
+            <p>Links stay readable: <a href="#themes">this one is lightened</a> automatically.</p>
+            <button type="button" class="primary">Primary</button>
+            <button type="button">Default</button>
+          </section>
+          <section
+            data-theme
+            style="--chic-primary: #6b3fa0"
+            class="pa4 br2 ba"
+            aria-label="Purple section"
+          >
+            <h3 class="mt0">A purple section</h3>
+            <p>One setting changed here: <a href="#themes">links</a>, buttons, and focus follow.</p>
+            <button type="button" class="primary">Primary</button>
+            <button type="button" class="outline primary">Outline</button>
+          </section>
+        </div>
+      </section>
+
+      <section aria-labelledby="utilities">
+        <h2 id="utilities">Utilities</h2>
+        <p>
+          Tachyons naming on Chic tokens, with logical properties: <code>v</code> and
+          <code>h</code> mean block and inline, <code>t</code> and <code>b</code> block start and
+          end, <code>l</code> and <code>r</code> inline start and end.
+        </p>
+        <figure class="overflow-auto">
+          <table>
+            <caption>
+              Utility families
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Family</th>
+                <th scope="col">Classes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Spacing (0 to 5)</th>
+                <td>
+                  <code>ma pa mv pv mh ph mt mb ml mr pt pb pl pr gap</code> + step,
+                  <code>center ml-auto mr-auto</code>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Layout</th>
+                <td>
+                  <code
+                    >dn di db dib flex inline-flex flex-wrap flex-column flex-auto flex-none items-*
+                    justify-*</code
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Type</th>
+                <td>
+                  <code>f1</code>–<code
+                    >f7 tl tc tr b fw5 fw6 normal i ttu tracked lh-solid lh-title lh-copy sans-serif
+                    serif code measure nowrap truncate</code
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Color</th>
+                <td>
+                  <code
+                    >accent muted danger positive color-inherit bg-subtle bg-surface bg-tint
+                    bg-accent</code
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Shape</th>
+                <td><code>ba bt bb bn br0 br1 br2 br-100 br-pill shadow-1</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Size</th>
+                <td>
+                  <code>w1</code>–<code>w5 h1</code>–<code
+                    >h5 w-100 w-auto mw-100 mw-none aspect-16x9 aspect-4x3 aspect-1x1</code
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Other</th>
+                <td><code>list overflow-auto overflow-hidden clip</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
+        <div class="flex flex-wrap items-center gap3 pa3 bg-subtle br2">
+          <img src="./markdown-landscape.svg" alt="" class="w3 h3 br-100" width="64" height="64" />
+          <div class="flex-auto">
+            <p class="b mb0">Alex Morgan</p>
+            <p class="muted f6 mb0">
+              An avatar from <code>w3 h3 br-100</code>, laid out with
+              <code>flex items-center gap3</code>.
+            </p>
+          </div>
+          <span class="tag">Available</span>
+        </div>
+        <p class="tc f3 serif i mt4 measure center">
+          “Centered, larger, serif, and italic, using five utilities.”
+        </p>
+      </section>
+
+      <section aria-labelledby="motion">
+        <h2 id="motion">Motion utilities</h2>
+        <p>
+          From <code>motion.css</code>, all disabled when reduced motion is requested. Stagger
+          entrances with <code>style="--chic-delay: 0.1s"</code>.
+        </p>
+        <ul class="grid list" style="--chic-grid-min: 10rem">
+          <li class="card fade-in">.fade-in</li>
+          <li class="card slide-up" style="--chic-delay: 0.1s">.slide-up</li>
+          <li class="card scale-in" style="--chic-delay: 0.2s">.scale-in</li>
+          <li class="card reveal">.reveal (on scroll)</li>
+          <li class="card grow">.grow (hover)</li>
+          <li class="card lift">.lift (hover)</li>
+          <li class="card"><a class="dim" href="#motion">.dim link</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="dialog">
+        <h2 id="dialog">Dialog without JavaScript</h2>
+        <p>
+          A native <code>dialog</code> opened with invoker commands (<code>commandfor</code> and
+          <code>command</code>). Browsers without invoker commands need a one-line
+          <code>showModal()</code> call instead.
+        </p>
+        <button type="button" commandfor="demo-dialog" command="show-modal">Open dialog</button>
+        <dialog id="demo-dialog" aria-labelledby="demo-dialog-title">
+          <h3 id="demo-dialog-title" class="mt0">Subscribe to new posts</h3>
+          <form method="dialog">
+            <label for="dialog-email">Email</label>
+            <input id="dialog-email" type="email" autocomplete="email" />
+            <p class="cluster justify-end mb0">
+              <button type="button" commandfor="demo-dialog" command="close" class="outline">
+                Cancel
+              </button>
+              <button>Subscribe</button>
+            </p>
+          </form>
+        </dialog>
+      </section>
+    </main>
+    <footer>
+      <p>Chic CSS / Components and utilities. Every class here is optional.</p>
+    </footer>
+  </body>
+</html>
