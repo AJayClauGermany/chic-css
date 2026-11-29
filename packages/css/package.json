@@ -2,7 +2,7 @@
   "name": "@chic-css/css",
   "private": true,
   "version": "0.1.0",
-  "description": "Chic CSS core: native browser CSS and the shared source for every variant.",
+  "description": "Chic CSS core (styles.css) and optional motion, print, Open Props, and Chota bridge modules; the shared source for every variant.",
   "license": "Apache-2.0",
   "style": "styles.css"
 }

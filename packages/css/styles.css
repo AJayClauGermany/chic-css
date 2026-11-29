@@ -1,15 +1,16 @@
 /*!
- * Chic CSS: initial native-HTML amalgam. Selected values/patterns adapted from:
- * Chota: typography, controls, code, and borders
+ * Chic CSS core: classless, semantic defaults with a small utility layer.
+ * Selected values/patterns adapted from:
+ * Chota: typography, controls, buttons, code, cards, tags, and borders
  * https://github.com/jenil/chota/blob/7d780731421fc987d8f7a1c8f66c730d8573684c/dist/chota.css
  * Copyright (c) 2017 Jenil Gogari
- * Pico: semantic defaults, form spacing, and validation states
+ * Pico: semantic defaults, hgroup, navigation, control groups, and busy/validation states
  * https://github.com/picocss/pico/blob/1039a4788d6abc368d5485ae6bac84a8f0e3096f/css/pico.classless.css
  * Copyright (c) 2019-2024 Pico
  * Cirrus: opt-in cards, table cells, and progress dimensions
  * https://github.com/Spiderpig86/Cirrus/blob/52f84b9266882593b66133e0f21c60d1c5626dbc/dist/cirrus.css
  * Copyright (c) 2022 Stanley Lim
- * Tachyons: quarter/half/one/two/four-rem spacing scale
+ * Tachyons: spacing scale and utility naming grammar
  * https://github.com/tachyons-css/tachyons/blob/2cb90e90f934e405cc51f9a49ba3e1a2c74bda0c/css/tachyons.css
  * Copyright (c) 2020 Adam Morse & John Otander
  *
@@ -33,483 +34,1819 @@
  * SOFTWARE.
  */
 
-:root {
-  color-scheme: light;
-
-  --chic-background: #f5f3e9;
-  --chic-surface: #fffdf6;
-  --chic-subtle: #eaece1;
-  --chic-text: #243b32;
-  --chic-muted: #566357;
-  --chic-accent: #315b47;
-  --chic-accent-hover: #243b32;
-  --chic-on-accent: #fff;
-  --chic-border: #c8ccbc;
-  --chic-control-border: #7a8476;
-  --chic-focus: #a74320;
-  --chic-error: #a52b2b;
-  --chic-space-1: 0.25rem;
-  --chic-space-2: 0.5rem;
-  --chic-space-3: 1rem;
-  --chic-space-4: 2rem;
-  --chic-space-5: 4rem;
-  --chic-radius: 0.25rem;
-  --chic-content-width: 72rem;
-  --chic-gutter: clamp(1rem, 4vw, 3rem);
-  --chic-font: system-ui, sans-serif;
-  --chic-font-mono: ui-monospace, "SFMono-Regular", consolas, monospace;
-
-  font-family: var(--chic-font);
-  color: var(--chic-text);
-  background: var(--chic-background);
-  line-height: 1.6;
-  accent-color: var(--chic-accent);
-}
-
-:where(*),
-::before,
-::after {
-  box-sizing: border-box;
-}
-
-:where(body) {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-/* Direct landmarks work in plain HTML; the optional shell supports app roots. */
-:where(
-  body > header,
-  body > main,
-  body > footer,
-  .chic-page > header,
-  .chic-page > main,
-  .chic-page > footer
-) {
-  inline-size: min(calc(100% - 2 * var(--chic-gutter)), var(--chic-content-width));
-  margin-inline: auto;
-}
-
-:where(body > header, .chic-page > header) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--chic-space-3);
-  padding-block: 1.5rem;
-  border-block-end: 1px solid var(--chic-border);
-}
-
-:where(body > main, .chic-page > main) {
-  padding-block: clamp(2rem, 6vw, 4rem);
-}
-
-:where(body > footer, .chic-page > footer) {
-  padding-block: 1.5rem;
-  border-block-start: 1px solid var(--chic-border);
-}
-
-:where(h1, h2, h3, h4, h5, h6) {
-  margin-block: 0 0.7em;
-  font-weight: 500;
-  line-height: 1.25;
-  text-wrap: balance;
-}
-
-:where(h1) {
-  font-size: 2rem;
-}
-
-:where(h2) {
-  font-size: 1.75rem;
-}
-
-:where(h3) {
-  font-size: 1.5rem;
-}
-
-:where(h4) {
-  font-size: 1.25rem;
-}
-
-:where(h5) {
-  font-size: 1.125rem;
-}
-
-:where(h6) {
-  font-size: 1rem;
-}
-
-:where(p, ul, ol, dl, blockquote, pre, figure, table, fieldset, details) {
-  margin-block: 0 var(--chic-space-3);
-}
-
-:where(ul, ol) {
-  padding-inline-start: 1.5rem;
-}
-
-:where(li > ul, li > ol) {
-  margin-block-end: 0;
-}
-
-:where(dt, strong, b) {
-  font-weight: 700;
-}
-
-:where(dd) {
-  margin-inline-start: var(--chic-space-4);
-}
-
-:where(small) {
-  font-size: 0.875em;
-}
-
-:where(a) {
-  color: var(--chic-accent);
-  text-underline-offset: 0.2em;
-}
-
-:where(a:hover) {
-  color: var(--chic-accent-hover);
-}
-
-:where(a[aria-current="page"]) {
-  font-weight: 700;
-}
-
-:where(hr) {
-  margin-block: var(--chic-space-4);
-  border: 0;
-  border-block-start: 1px solid var(--chic-border);
-}
-
-:where(blockquote) {
-  margin-inline: 0;
-  padding: var(--chic-space-3) var(--chic-space-4);
-  border-inline-start: 3px solid var(--chic-accent);
-  background: var(--chic-subtle);
-}
-
-:where(blockquote > :last-child) {
-  margin-block-end: 0;
-}
-
-:where(code, kbd, samp, pre) {
-  font-family: var(--chic-font-mono);
-}
-
-:where(code, kbd, samp) {
-  padding: 0.2em 0.4em;
-  border-radius: var(--chic-radius);
-  background: var(--chic-subtle);
-  font-size: 0.9em;
-}
-
-:where(kbd) {
-  border: 1px solid var(--chic-control-border);
-}
-
-:where(pre) {
-  max-inline-size: 100%;
-  overflow: auto;
-  padding: var(--chic-space-3);
-  border: 1px solid var(--chic-border);
-  border-radius: var(--chic-radius);
-  background: var(--chic-subtle);
-}
-
-:where(pre code) {
-  padding: 0;
-  background: transparent;
-  font-size: inherit;
-}
-
-:where(figure) {
-  margin-inline: 0;
-}
-
-:where(img, video, svg) {
-  max-inline-size: 100%;
-  height: auto;
-}
-
-:where(audio) {
-  max-inline-size: 100%;
-}
-
-:where(figcaption, caption) {
-  color: var(--chic-muted);
-}
-
-:where(button, input, select, textarea) {
-  max-inline-size: 100%;
-  font: inherit;
-  color: inherit;
-}
-
-/* Keep native arrows, calendar pickers, checks, and range behavior. */
-:where(
-  input:not(
-    [type="checkbox"],
-    [type="radio"],
-    [type="range"],
-    [type="color"],
-    [type="file"],
-    [type="button"],
-    [type="submit"],
-    [type="reset"],
-    [type="image"],
-    [type="hidden"]
-  ),
-  select,
-  textarea
-) {
-  display: block;
-  inline-size: 100%;
-  min-inline-size: 0;
-  min-block-size: 2.75rem;
-  margin-block-end: var(--chic-space-3);
-  padding: 0.75rem var(--chic-space-3);
-  border: 1px solid var(--chic-control-border);
-  border-radius: var(--chic-radius);
-  background-color: var(--chic-surface);
-}
-
-:where(textarea) {
-  min-block-size: 7rem;
-  resize: vertical;
-}
-
-:where(input[type="checkbox"], input[type="radio"]) {
-  inline-size: 1.125rem;
-  block-size: 1.125rem;
-  margin-inline: 0 var(--chic-space-2);
-  vertical-align: middle;
-}
-
-:where(input[type="range"]) {
-  inline-size: 100%;
-  margin-block: var(--chic-space-2) var(--chic-space-3);
-}
-
-:where(input[type="file"], input[type="color"]) {
-  margin-block-end: var(--chic-space-3);
-}
-
-:where(label, legend) {
-  display: block;
-  margin-block-end: var(--chic-space-2);
-  font-weight: 600;
-}
-
-:where(label:has(input[type="checkbox"], input[type="radio"])) {
-  min-block-size: 2.75rem;
-  padding-block: var(--chic-space-2);
-  font-weight: 400;
-}
-
-:where(fieldset) {
-  min-inline-size: 0;
-  margin-inline: 0;
-  padding: var(--chic-space-3);
-  border: 1px solid var(--chic-border);
-  border-radius: var(--chic-radius);
-}
-
-:where(legend) {
-  padding-inline: var(--chic-space-2);
-}
-
-:where(input, select, textarea)::placeholder {
-  color: var(--chic-muted);
-  opacity: 1;
-}
-
-:where(input, select, textarea):where([aria-invalid="true"], :user-invalid) {
-  border-color: var(--chic-error);
-  border-inline-start-width: 3px;
-}
-
-:where(input, select, textarea) + :where(small) {
-  display: block;
-  margin-block: -0.5rem var(--chic-space-3);
-  color: var(--chic-muted);
-}
-
-:where(input[readonly], textarea[readonly]) {
-  background-color: var(--chic-subtle);
-}
-
-:where(button, input[type="button"], input[type="submit"], input[type="reset"]) {
-  display: inline-block;
-  min-block-size: 2.75rem;
-  padding: 0.65rem 1.25rem;
-  border: 1px solid var(--chic-accent);
-  border-radius: var(--chic-radius);
-  background: var(--chic-accent);
-  color: var(--chic-on-accent);
-  font-weight: 600;
-  line-height: 1.5;
-  text-align: center;
-  cursor: pointer;
-}
-
-:where(button.chic-outline, input.chic-outline, button[type="reset"], input[type="reset"]) {
-  color: var(--chic-accent);
-  background: transparent;
-}
-
-:where(button, input[type="button"], input[type="submit"], input[type="reset"]):where(
-  :hover:not(:disabled)
-) {
-  color: var(--chic-on-accent);
-  background: var(--chic-accent-hover);
-  border-color: var(--chic-accent-hover);
-}
-
-:where(button, input, select, textarea):disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-:where(details) {
-  padding-block: var(--chic-space-3);
-  border-block: 1px solid var(--chic-border);
-}
-
-:where(summary) {
-  font-weight: 600;
-  cursor: pointer;
-}
-
-:where(details[open] > summary) {
-  margin-block-end: var(--chic-space-3);
-}
-
-:where(details > :last-child:not(summary)) {
-  margin-block-end: 0;
-}
-
-:where(table) {
-  inline-size: 100%;
-  border-collapse: collapse;
-  text-align: start;
-}
-
-:where(caption) {
-  padding-block-end: var(--chic-space-2);
-  text-align: start;
-}
-
-:where(th, td) {
-  padding: 0.75rem;
-  border-block-end: 1px solid var(--chic-border);
-  vertical-align: top;
-}
-
-:where(thead th) {
-  border-block-end-width: 2px;
-}
-
-:where(tbody tr:nth-child(even)) {
-  background: var(--chic-subtle);
-}
-
-:where(progress) {
-  inline-size: 100%;
-  block-size: 0.75rem;
-  vertical-align: middle;
-}
-
-/* Preserve the browser's indeterminate indicator; only skin known values. */
-:where(progress[value]) {
-  appearance: none;
-  border: 0;
-  border-radius: var(--chic-radius);
-  background: var(--chic-subtle);
-  color: var(--chic-accent);
-}
-
-:where(progress[value])::-webkit-progress-bar {
-  border-radius: var(--chic-radius);
-  background: var(--chic-subtle);
-}
-
-:where(progress[value])::-webkit-progress-value {
-  border-radius: var(--chic-radius);
-  background: var(--chic-accent);
-}
-
-:where(progress[value])::-moz-progress-bar {
-  border-radius: var(--chic-radius);
-  background: var(--chic-accent);
-}
-
-/* Layout and decorative treatments are opt-in, never inferred from article/section. */
-.chic-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: var(--chic-space-4);
-}
-
-.chic-grid > * {
-  min-inline-size: 0;
-}
-
-.chic-cluster {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--chic-space-2);
-}
-
-.chic-card {
-  padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid var(--chic-border);
-  border-block-start: 2px solid var(--chic-accent);
-  border-radius: var(--chic-radius);
-  background: var(--chic-surface);
-}
-
-.chic-card > :last-child {
-  margin-block-end: 0;
-}
-
-/* The playground's editorial heading is not a global h1 rule. */
-.chic-intro {
-  margin-block-end: var(--chic-space-5);
-}
-
-.chic-intro h1 {
-  max-inline-size: 13ch;
-  margin-block: 1.25rem;
-  font-family: Georgia, serif;
-  font-size: clamp(3rem, 7vw, 6rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.045em;
-}
-
-.chic-intro p {
-  max-inline-size: 58ch;
-  font-size: 1.125rem;
-}
-
-:focus-visible {
-  outline: 3px solid var(--chic-focus);
-  outline-offset: 4px;
-}
-
-[hidden]:not([hidden="until-found"]) {
-  display: none;
-}
-
-@media (forced-colors: active) {
+/*
+ * Layers keep every Chic rule below your own (unlayered) CSS. Utilities are
+ * deliberately unlayered so they behave like ordinary classes. The optional
+ * motion.css and print.css modules fill the layers reserved for them here.
+ */
+@layer chic.tokens, chic.base, chic.components, chic.motion, chic.print;
+
+/* 1. Settings ------------------------------------------------------------- */
+
+@layer chic.tokens {
+  /*
+   * The single configuration root. Every color, size, and font below derives
+   * from these values. The SCSS, Less, and Stylus packages emit this same list.
+   */
+  :root {
+    --chic-color-scheme: light dark;
+    --chic-primary: #127c4a;
+    --chic-background: #fff;
+    --chic-background-dark: #18191c;
+    --chic-text: #333;
+    --chic-text-dark: #e8e8ea;
+    --chic-error: #c53030;
+    --chic-success: #2b7a3b;
+    --chic-font-sans:
+      system-ui, -apple-system, "Segoe UI", roboto, ubuntu, cantarell, "Noto Sans",
+      "Helvetica Neue", sans-serif;
+    --chic-font-serif: charter, "Bitstream Charter", "Sitka Text", cambria, georgia, serif;
+    --chic-font-mono:
+      ui-monospace, "SFMono-Regular", "SF Mono", menlo, monaco, consolas, "Liberation Mono",
+      monospace;
+    --chic-font-body: var(--chic-font-sans);
+    --chic-font-heading: var(--chic-font-body);
+    --chic-font-print: var(--chic-font-serif);
+    --chic-font-size: 100%;
+    --chic-line-height: 1.6;
+    --chic-space: 1rem;
+    --chic-radius: 0.25rem;
+    --chic-width: 72rem;
+    --chic-measure: 42rem;
+    --chic-gutter: clamp(1rem, 4vw, 2rem);
+    --chic-duration: 0.2s;
+    --chic-ease: cubic-bezier(0.25, 0, 0.3, 1);
+
+    /*
+     * Optional: --chic-primary-dark sets the primary color used on dark
+     * backgrounds. Unset, it is --chic-primary lightened for contrast.
+     */
+    color-scheme: var(--chic-color-scheme);
+  }
+
+  /*
+   * Derived tokens. light-dark() resolves on the element that uses a token, so
+   * a subtree with data-theme="dark" (or "light") switches palettes, and an
+   * element with any data-theme attribute re-derives from settings set on it.
+   */
+  :where(:root, [data-theme]) {
+    --chic-bg: light-dark(var(--chic-background), var(--chic-background-dark));
+    --chic-fg: light-dark(var(--chic-text), var(--chic-text-dark));
+    --chic-accent-dark: var(--chic-primary-dark, oklch(from var(--chic-primary) max(l, 0.72) c h));
+    --chic-accent: light-dark(var(--chic-primary), var(--chic-accent-dark));
+    --chic-accent-hover: color-mix(in oklab, var(--chic-accent) 80%, var(--chic-fg));
+    --chic-on-accent: light-dark(
+      oklch(from var(--chic-primary) clamp(0, (0.58 - l) * 1000, 1) 0 0deg),
+      oklch(from var(--chic-accent-dark) clamp(0, (0.58 - l) * 1000, 1) 0 0deg)
+    );
+    --chic-surface: light-dark(
+      var(--chic-background),
+      color-mix(in oklab, var(--chic-text-dark) 6%, var(--chic-background-dark))
+    );
+    --chic-subtle: color-mix(in oklab, var(--chic-fg) 6%, var(--chic-bg));
+    --chic-neutral: color-mix(in oklab, var(--chic-fg) 15%, var(--chic-bg));
+    --chic-border: color-mix(in oklab, var(--chic-fg) 18%, var(--chic-bg));
+    --chic-control: color-mix(in oklab, var(--chic-fg) 50%, var(--chic-bg));
+    --chic-muted: color-mix(in oklab, var(--chic-fg) 70%, var(--chic-bg));
+    --chic-tint: color-mix(in oklab, var(--chic-accent) 8%, var(--chic-bg));
+    --chic-danger: light-dark(var(--chic-error), oklch(from var(--chic-error) max(l, 0.72) c h));
+    --chic-positive: light-dark(
+      var(--chic-success),
+      oklch(from var(--chic-success) max(l, 0.72) c h)
+    );
+    --chic-focus: var(--chic-accent);
+    --chic-mark: light-dark(#fdf1a8, #5c4f12);
+    --chic-code: var(--chic-danger);
+    --chic-shadow: 0 1px 3px
+      light-dark(color-mix(in oklab, var(--chic-text) 45%, transparent), #0009);
+    --chic-space-1: calc(var(--chic-space) * 0.25);
+    --chic-space-2: calc(var(--chic-space) * 0.5);
+    --chic-space-3: var(--chic-space);
+    --chic-space-4: calc(var(--chic-space) * 2);
+    --chic-space-5: calc(var(--chic-space) * 4);
+  }
+
+  [data-theme="light"],
+  :root:has([data-theme-picker] [value="light"]:checked) {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"],
+  :root:has([data-theme-picker] [value="dark"]:checked) {
+    color-scheme: dark;
+  }
+}
+
+/* 2. Classless defaults ---------------------------------------------------- */
+
+@layer chic.base {
+  :where(*),
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  :where(:root) {
+    font-family: var(--chic-font-body);
+    font-size: var(--chic-font-size);
+    line-height: var(--chic-line-height);
+    color: var(--chic-fg);
+    background-color: var(--chic-bg);
+    accent-color: var(--chic-accent);
+    tab-size: 4;
+  }
+
+  :where([data-theme]) {
+    color: var(--chic-fg);
+    background-color: var(--chic-bg);
+  }
+
+  :where(body) {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Links come first so navigation, buttons, and tags below can restyle them. */
+  :where(a) {
+    color: var(--chic-accent);
+    text-decoration-color: color-mix(in oklab, currentcolor 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  :where(a:hover) {
+    color: var(--chic-accent-hover);
+    text-decoration-color: currentcolor;
+  }
+
+  /* A first in-page link in body is a skip link: hidden until focused. */
+  :where(body > a[href^="#"]:first-child) {
+    position: absolute;
+    inset-block-start: var(--chic-space-2);
+    inset-inline-start: var(--chic-space-2);
+    z-index: 10;
+    padding: var(--chic-space-2) var(--chic-space-3);
+    border-radius: var(--chic-radius);
+    background: var(--chic-accent);
+    color: var(--chic-on-accent);
+  }
+
+  :where(body > a[href^="#"]:first-child:not(:focus)) {
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* Page shell: direct landmarks of body share one centered column. */
+  :where(body > header, body > main, body > footer, .container) {
+    inline-size: min(100% - 2 * var(--chic-gutter), var(--chic-width));
+    margin-inline: auto;
+  }
+
+  :where(body > header, body > main, body > footer, .container) :where(.container) {
+    inline-size: auto;
+  }
+
+  /* A main that holds an article is a reading page: narrow it to the measure. */
+  :where(body > main:has(> article)) {
+    --chic-width: var(--chic-measure);
+  }
+
+  :where(body > header) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--chic-space-2) var(--chic-space-4);
+    padding-block: var(--chic-space-3);
+    border-block-end: 1px solid var(--chic-border);
+  }
+
+  /* The first link in the site header is the brand. */
+  :where(body > header > a:first-child) {
+    color: inherit;
+    font-size: 1.25em;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  :where(body > main) {
+    padding-block: var(--chic-space-4) var(--chic-space-5);
+  }
+
+  :where(body > footer) {
+    padding-block: var(--chic-space-4);
+    border-block-start: 1px solid var(--chic-border);
+    color: var(--chic-muted);
+    font-size: 0.875em;
+  }
+
+  :where(body > footer > :last-child, article > :last-child, aside > :last-child) {
+    margin-block-end: 0;
+  }
+
+  /* Typography */
+  :where(h1, h2, h3, h4, h5, h6) {
+    margin-block: 0 0.5em;
+    font-family: var(--chic-font-heading);
+    font-weight: 500;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  :where(h1) {
+    font-size: 2em;
+  }
+
+  :where(h2) {
+    font-size: 1.75em;
+  }
+
+  :where(h3) {
+    font-size: 1.5em;
+  }
+
+  :where(h4) {
+    font-size: 1.25em;
+  }
+
+  :where(h5) {
+    font-size: 1.125em;
+  }
+
+  :where(h6) {
+    font-size: 1em;
+  }
+
+  /*
+   * Headings that follow body content start a new section. Headings, media, and
+   * labels that lead into a heading (a card's image, a kicker) keep it close.
+   */
+  :where(
+      :not(h1, h2, h3, h4, h5, h6, hgroup, header, img, picture, svg, label, legend, summary, small)
+    )
+    + :where(h2, h3, h4, h5, h6) {
+    margin-block-start: 1.5em;
+  }
+
+  :where(hgroup) {
+    margin-block-end: var(--chic-space-4);
+  }
+
+  :where(hgroup > *) {
+    margin-block: 0;
+  }
+
+  :where(hgroup > :not(h1, h2, h3, h4, h5, h6)) {
+    margin-block-start: var(--chic-space-2);
+    color: var(--chic-muted);
+    font-size: 1.125em;
+  }
+
+  :where(p) {
+    text-wrap: pretty;
+  }
+
+  :where(
+    p,
+    ul,
+    ol,
+    dl,
+    blockquote,
+    pre,
+    figure,
+    table,
+    fieldset,
+    details,
+    address,
+    aside,
+    iframe,
+    video
+  ) {
+    margin-block: 0 var(--chic-space-3);
+  }
+
+  :where(ul, ol) {
+    padding-inline-start: 1.5em;
+  }
+
+  :where(li + li) {
+    margin-block-start: 0.25em;
+  }
+
+  :where(li > ul, li > ol) {
+    margin-block: 0.25em 0;
+  }
+
+  :where(dt, strong, b) {
+    font-weight: 700;
+  }
+
+  :where(dd) {
+    margin-inline-start: var(--chic-space-4);
+  }
+
+  :where(section + section) {
+    margin-block-start: var(--chic-space-4);
+  }
+
+  :where(dd + dt) {
+    margin-block-start: var(--chic-space-2);
+  }
+
+  :where(small) {
+    font-size: 0.875em;
+  }
+
+  :where(sub, sup) {
+    position: relative;
+    font-size: 0.75em;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  :where(sub) {
+    inset-block-end: -0.25em;
+  }
+
+  :where(sup) {
+    inset-block-start: -0.5em;
+  }
+
+  :where(abbr[title]) {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: help;
+  }
+
+  :where(mark) {
+    padding: 0.1em 0.2em;
+    border-radius: var(--chic-radius);
+    background: var(--chic-mark);
+    color: inherit;
+  }
+
+  :where(ins) {
+    text-decoration-color: var(--chic-positive);
+  }
+
+  :where(del, s) {
+    text-decoration-color: var(--chic-danger);
+  }
+
+  :where(address) {
+    font-style: normal;
+  }
+
+  :where(hr) {
+    margin-block: var(--chic-space-4);
+    border: 0;
+    border-block-start: 1px solid var(--chic-border);
+  }
+
+  :where(blockquote) {
+    margin-inline: 0;
+    padding: var(--chic-space-3) var(--chic-space-4);
+    border-inline-start: 3px solid var(--chic-border);
+    background: var(--chic-subtle);
+  }
+
+  :where(blockquote > :last-child) {
+    margin-block-end: 0;
+  }
+
+  :where(blockquote footer) {
+    margin-block-start: var(--chic-space-2);
+    color: var(--chic-muted);
+    font-size: 0.875em;
+  }
+
+  :where(blockquote footer)::before {
+    content: "— ";
+  }
+
+  /* An aside inside an article is a callout, not a sidebar. */
+  :where(article aside) {
+    padding: var(--chic-space-3) var(--chic-space-4);
+    border-inline-start: 3px solid var(--chic-accent);
+    border-start-end-radius: var(--chic-radius);
+    border-end-end-radius: var(--chic-radius);
+    background: var(--chic-tint);
+  }
+
+  /* Articles: posts, entries, and cards. */
+  :where(article > header) {
+    margin-block-end: var(--chic-space-4);
+  }
+
+  :where(article > header) :where(p) {
+    color: var(--chic-muted);
+  }
+
+  :where(article > header > :last-child) {
+    margin-block-end: 0;
+  }
+
+  :where(article > footer) {
+    margin-block-start: var(--chic-space-4);
+    padding-block-start: var(--chic-space-3);
+    border-block-start: 1px solid var(--chic-border);
+    color: var(--chic-muted);
+    font-size: 0.875em;
+  }
+
+  :where(main > article + article) {
+    margin-block-start: var(--chic-space-4);
+    padding-block-start: var(--chic-space-4);
+    border-block-start: 1px solid var(--chic-border);
+  }
+
+  /* Footnotes from Markdown renderers and DPUB-ARIA endnotes. */
+  :where([role="doc-endnotes"], section[data-footnotes], section.footnotes) {
+    margin-block-start: var(--chic-space-5);
+    padding-block-start: var(--chic-space-3);
+    border-block-start: 1px solid var(--chic-border);
+    font-size: 0.875em;
+  }
+
+  /* Code */
+  :where(code, kbd, samp, pre) {
+    font-family: var(--chic-font-mono);
+    font-size: 0.9em;
+  }
+
+  :where(code, kbd, samp) {
+    padding: 0.15em 0.35em;
+    border-radius: var(--chic-radius);
+    background: var(--chic-subtle);
+  }
+
+  :where(code) {
+    color: var(--chic-code);
+  }
+
+  :where(kbd) {
+    border: 1px solid var(--chic-control);
+    border-block-end-width: 2px;
+  }
+
+  :where(pre) {
+    max-inline-size: 100%;
+    overflow: auto;
+    padding: var(--chic-space-3);
+    border-radius: var(--chic-radius);
+    background: var(--chic-subtle);
+    line-height: 1.5;
+  }
+
+  :where(pre) :where(code, kbd, samp) {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  /* Media */
+  :where(figure) {
+    margin-inline: 0;
+  }
+
+  :where(figure > img, figure > video, figure > picture, figure > svg) {
+    display: block;
+  }
+
+  :where(img, video) {
+    max-inline-size: 100%;
+    height: auto;
+    vertical-align: middle;
+  }
+
+  :where(svg, canvas, audio) {
+    max-inline-size: 100%;
+  }
+
+  /* Embeds show a quiet placeholder until their content loads. */
+  :where(iframe) {
+    max-inline-size: 100%;
+    border: 0;
+    background: var(--chic-subtle);
+  }
+
+  :where(iframe, video) {
+    display: block;
+  }
+
+  /* Common video embeds keep a 16:9 shape at any width. */
+  :where(
+    iframe[src*="youtube.com/embed/"],
+    iframe[src*="youtube-nocookie.com/embed/"],
+    iframe[src*="player.vimeo.com/video/"]
+  ) {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  :where(figcaption, caption) {
+    color: var(--chic-muted);
+    font-size: 0.875em;
+  }
+
+  :where(figcaption) {
+    margin-block-start: var(--chic-space-2);
+  }
+
+  /* Forms */
+  :where(button, input, select, textarea) {
+    max-inline-size: 100%;
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Text fields keep native arrows, calendar pickers, and range behavior. */
+  :where(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="color"],
+      [type="file"],
+      [type="button"],
+      [type="submit"],
+      [type="reset"],
+      [type="image"],
+      [type="hidden"]
+    ),
+    select,
+    textarea
+  ) {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    margin-block-end: var(--chic-space-3);
+    padding: var(--chic-space-2) 0.75em;
+    border: 1px solid var(--chic-control);
+    border-radius: var(--chic-radius);
+    background-color: var(--chic-surface);
+  }
+
+  :where(input, select, textarea):where(:hover:not(:disabled)) {
+    border-color: var(--chic-muted);
+  }
+
+  :where(input, select, textarea):where(:focus) {
+    border-color: var(--chic-accent);
+  }
+
+  :where(textarea) {
+    min-block-size: 7rem;
+    resize: vertical;
+  }
+
+  :where(input[type="checkbox"], input[type="radio"]) {
+    flex: none;
+    inline-size: 1.125em;
+    block-size: 1.125em;
+    margin: 0;
+    margin-inline-end: var(--chic-space-2);
+  }
+
+  :where(input[type="range"]) {
+    inline-size: 100%;
+    margin-block: var(--chic-space-2) var(--chic-space-3);
+  }
+
+  :where(input[type="file"], input[type="color"]) {
+    display: block;
+    margin-block-end: var(--chic-space-3);
+  }
+
+  :where(label) {
+    display: block;
+    margin-block-end: var(--chic-space-1);
+    font-weight: 500;
+  }
+
+  :where(label:has(> input[type="checkbox"], > input[type="radio"])) {
+    display: flex;
+    align-items: center;
+    min-block-size: 2rem;
+    margin-block-end: var(--chic-space-1);
+    font-weight: 400;
+  }
+
+  :where(fieldset) {
+    min-inline-size: 0;
+    margin-inline: 0;
+    padding: var(--chic-space-3);
+    border: 1px solid var(--chic-border);
+    border-radius: var(--chic-radius);
+  }
+
+  :where(legend) {
+    padding-inline: var(--chic-space-2);
+    color: var(--chic-muted);
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  :where(input, select, textarea)::placeholder {
+    color: var(--chic-muted);
+    opacity: 1;
+  }
+
+  :where(input, select, textarea):where([aria-invalid="true"], :user-invalid) {
+    border-color: var(--chic-danger);
+    border-inline-start-width: 3px;
+  }
+
+  :where(input, select, textarea):where([aria-invalid="false"]) {
+    border-color: var(--chic-positive);
+  }
+
+  /* A small directly after a control is its hint. */
+  :where(input, select, textarea) + :where(small) {
+    display: block;
+    margin-block: calc(var(--chic-space-3) * -0.75) var(--chic-space-3);
+    color: var(--chic-muted);
+  }
+
+  :where(input, select, textarea):where([aria-invalid="true"], :user-invalid) + :where(small) {
+    color: var(--chic-danger);
+  }
+
+  :where(input[readonly], textarea[readonly]) {
+    background-color: var(--chic-subtle);
+  }
+
+  /* Buttons: neutral by default, primary when they submit (as in Chota). */
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"], .button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--chic-space-2);
+    min-block-size: 2.75rem;
+    padding: var(--chic-space-2) 1.25em;
+    border: 1px solid transparent;
+    border-radius: var(--chic-radius);
+    background-color: var(--chic-neutral);
+    color: var(--chic-fg);
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+  }
+
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"], .button):where(
+    :hover:not(:disabled)
+  ) {
+    background-color: color-mix(in oklab, var(--chic-neutral), var(--chic-fg) 12%);
+    color: var(--chic-fg);
+  }
+
+  :where(
+    button[type="submit"],
+    input[type="submit"],
+    form button:not([type]),
+    :is(button, input, .button).primary
+  ) {
+    border-color: var(--chic-accent);
+    background-color: var(--chic-accent);
+    color: var(--chic-on-accent);
+  }
+
+  :where(
+    button[type="submit"],
+    input[type="submit"],
+    form button:not([type]),
+    :is(button, input, .button).primary
+  ):where(:hover:not(:disabled)) {
+    border-color: var(--chic-accent-hover);
+    background-color: var(--chic-accent-hover);
+    color: var(--chic-on-accent);
+  }
+
+  :where(:is(button, input, .button):is(.outline, .clear)) {
+    background-color: transparent;
+    color: var(--chic-fg);
+  }
+
+  :where(:is(button, input, .button).outline) {
+    border-color: var(--chic-control);
+  }
+
+  :where(:is(button, input, .button).clear) {
+    border-color: transparent;
+    color: var(--chic-accent);
+  }
+
+  :where(:is(button, input, .button).outline.primary) {
+    border-color: var(--chic-accent);
+    color: var(--chic-accent);
+  }
+
+  :where(:is(button, input, .button):is(.outline, .clear)):where(:hover:not(:disabled)) {
+    background-color: var(--chic-subtle);
+    color: var(--chic-accent);
+  }
+
+  :where(button, input, select, textarea):disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* role="group" and role="search" join their controls into one row (as in Pico). */
+  :where([role="group"], [role="search"]) {
+    display: flex;
+    align-items: stretch;
+    margin-block-end: var(--chic-space-3);
+  }
+
+  :where([role="group"], [role="search"]) > :where(*) {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  :where([role="group"], [role="search"]) > :where(input, select) {
+    flex: 1;
+  }
+
+  :where([role="group"], [role="search"]) > :where(* + *) {
+    margin-inline-start: -1px;
+  }
+
+  :where([role="group"], [role="search"]) > :where(:first-child) {
+    border-start-start-radius: var(--chic-radius);
+    border-end-start-radius: var(--chic-radius);
+  }
+
+  :where([role="group"], [role="search"]) > :where(:last-child) {
+    border-start-end-radius: var(--chic-radius);
+    border-end-end-radius: var(--chic-radius);
+  }
+
+  :where([role="group"], [role="search"]) > :where(:focus-visible) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Disclosure */
+  :where(details) {
+    border-block-end: 1px solid var(--chic-border);
+  }
+
+  :where(details:first-child, :not(details) + details) {
+    border-block-start: 1px solid var(--chic-border);
+  }
+
+  :where(details:has(+ details)) {
+    margin-block-end: 0;
+  }
+
+  :where(summary) {
+    padding-block: 0.75em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :where(summary:hover) {
+    color: var(--chic-accent);
+  }
+
+  :where(details[open] > summary) {
+    margin-block-end: var(--chic-space-1);
+  }
+
+  /* Dialog */
+  :where(dialog) {
+    inline-size: min(100% - 2 * var(--chic-gutter), 40rem);
+    max-block-size: calc(100% - 2 * var(--chic-gutter));
+    padding: var(--chic-space-4);
+    border: 1px solid var(--chic-border);
+    border-radius: calc(var(--chic-radius) * 2);
+    background: var(--chic-surface);
+    color: var(--chic-fg);
+    box-shadow: 0 1rem 3rem color-mix(in oklab, #000 25%, transparent);
+  }
+
+  :where(dialog)::backdrop {
+    background: color-mix(in oklab, #000 50%, transparent);
+  }
+
+  :where(dialog > :last-child) {
+    margin-block-end: 0;
+  }
+
+  /* Tables */
+  :where(table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(caption) {
+    padding-block-end: var(--chic-space-2);
+    text-align: start;
+  }
+
+  :where(th, td) {
+    padding: 0.75em 0.5em;
+    border-block-end: 1px solid var(--chic-border);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  :where(th) {
+    font-weight: 600;
+  }
+
+  :where(thead) :where(th, td) {
+    border-block-end-width: 2px;
+    vertical-align: bottom;
+  }
+
+  :where(tfoot) :where(th, td) {
+    border-block: 2px solid var(--chic-border) 0;
+  }
+
+  /* Indicators */
+  :where(progress, meter) {
+    inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  :where(progress) {
+    block-size: 0.75rem;
+  }
+
+  /* Preserve the browser's indeterminate indicator; only skin known values. */
   :where(progress[value]) {
-    appearance: auto;
+    appearance: none;
+    border: 0;
+    border-radius: var(--chic-radius);
+    background: var(--chic-subtle);
+    color: var(--chic-accent);
+  }
+
+  :where(progress[value])::-webkit-progress-bar {
+    border-radius: var(--chic-radius);
+    background: var(--chic-subtle);
+  }
+
+  :where(progress[value])::-webkit-progress-value {
+    border-radius: var(--chic-radius);
+    background: var(--chic-accent);
+  }
+
+  :where(progress[value])::-moz-progress-bar {
+    border-radius: var(--chic-radius);
+    background: var(--chic-accent);
+  }
+
+  /* aria-busy="true" marks real loading; motion.css animates the indicator. */
+  :where([aria-busy="true"]) {
+    cursor: progress;
+  }
+
+  :where([aria-busy="true"]:not(input, select, textarea, html, body, form))::before {
+    content: "";
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline-end: var(--chic-space-2);
+    border: 0.15em solid currentcolor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    vertical-align: -0.15em;
+  }
+
+  /*
+   * Navigation and breadcrumbs come after the generic list and link rules
+   * above, so their resets win within this layer. Navigation in headers and
+   * footers is a horizontal menu.
+   */
+  :where(header nav, footer nav) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--chic-space-1) var(--chic-space-3);
+  }
+
+  :where(header nav, footer nav, nav[aria-label~="breadcrumb" i]) :where(ul, ol) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--chic-space-1) var(--chic-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(header nav, footer nav, nav[aria-label~="breadcrumb" i]) :where(li) {
+    margin: 0;
+  }
+
+  :where(header nav, footer nav) :where(a) {
+    display: inline-block;
+    padding-block: var(--chic-space-2);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :where(header nav, footer nav) :where(a:hover) {
+    color: var(--chic-accent);
+  }
+
+  :where(header nav, footer nav) :where(a[aria-current="page"]) {
+    color: var(--chic-accent);
+    text-decoration: underline 2px;
+    text-underline-offset: 0.4em;
+  }
+
+  /* Breadcrumbs: nav[aria-label="Breadcrumb"] > ol, as in the WAI pattern. */
+  :where(nav[aria-label~="breadcrumb" i]) {
+    margin-block-end: var(--chic-space-3);
+    font-size: 0.875em;
+  }
+
+  :where(nav[aria-label~="breadcrumb" i] ol) {
+    gap: var(--chic-space-1) var(--chic-space-2);
+  }
+
+  :where(nav[aria-label~="breadcrumb" i] li + li)::before {
+    content: "/" / "";
+    margin-inline-end: var(--chic-space-2);
+    color: var(--chic-muted);
+  }
+
+  :where(nav[aria-label~="breadcrumb" i] [aria-current="page"]) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Controls in the site header (search, theme picker) stay compact. This rule
+   * follows the form rules above so it wins within the layer. */
+  :where(body > header) :where(input, select, button, .button) {
+    inline-size: auto;
+    min-block-size: 2.25rem;
+    margin-block-end: 0;
+    padding-block: var(--chic-space-1);
   }
 
   :focus-visible {
-    outline-color: Highlight;
+    outline: 2px solid var(--chic-focus);
+    outline-offset: 2px;
   }
+
+  [hidden]:not([hidden="until-found"]) {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    :where(progress[value]) {
+      appearance: auto;
+    }
+
+    :focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
+
+/* 3. Opt-in components ------------------------------------------------------ */
+
+@layer chic.components {
+  /* Responsive columns: set --chic-grid-min on the element to change the breakpoint. */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--chic-grid-min, 16rem)), 1fr));
+    gap: var(--chic-space-4);
+    margin-block-end: var(--chic-space-3);
+  }
+
+  .grid > * {
+    min-inline-size: 0;
+    margin-block: 0;
+  }
+
+  /* A wrapping row: button groups, tag lists, icon links. */
+  .cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--chic-space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .cluster > * {
+    margin: 0;
+  }
+
+  .card {
+    --chic-card-padding: calc(var(--chic-space-3) * 1.25);
+
+    margin-block-end: var(--chic-space-3);
+    padding: var(--chic-card-padding);
+    border: 1px solid light-dark(transparent, var(--chic-border));
+    border-radius: var(--chic-radius);
+    background: var(--chic-surface);
+    box-shadow: var(--chic-shadow);
+  }
+
+  .card > :last-child {
+    margin-block-end: 0;
+  }
+
+  /* Leading media in a card runs to its edges. */
+  .card > :is(img, video, picture, iframe):first-child {
+    display: block;
+    inline-size: calc(100% + 2 * var(--chic-card-padding));
+    max-inline-size: none;
+    margin: calc(-1 * var(--chic-card-padding));
+    margin-block-end: var(--chic-card-padding);
+    border-start-start-radius: var(--chic-radius);
+    border-start-end-radius: var(--chic-radius);
+  }
+
+  .card > header {
+    margin-block-end: var(--chic-space-3);
+  }
+
+  .card > footer {
+    margin-block-start: var(--chic-space-3);
+    padding-block-start: var(--chic-space-3);
+    border-block-start: 1px solid var(--chic-border);
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 0.35em 0.6em;
+    border: 1px solid var(--chic-border);
+    border-radius: var(--chic-radius);
+    color: var(--chic-muted);
+    font-size: 0.75em;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  a.tag:hover {
+    border-color: var(--chic-accent);
+    color: var(--chic-accent);
+  }
+
+  table.striped tbody tr:nth-child(even) {
+    background: var(--chic-subtle);
+  }
+}
+
+/* 4. Utilities ---------------------------------------------------------------
+ * Tachyons grammar on Chic tokens, mapped to logical properties:
+ * v/h = block/inline, t/b = block start/end, l/r = inline start/end.
+ * Scale: 0, 1 (0.25), 2 (0.5), 3 (1), 4 (2), 5 (4) x --chic-space.
+ */
+
+/* Spacing */
+.ma0 {
+  margin: 0;
+}
+
+.ma1 {
+  margin: var(--chic-space-1);
+}
+
+.ma2 {
+  margin: var(--chic-space-2);
+}
+
+.ma3 {
+  margin: var(--chic-space-3);
+}
+
+.ma4 {
+  margin: var(--chic-space-4);
+}
+
+.ma5 {
+  margin: var(--chic-space-5);
+}
+
+.mv0 {
+  margin-block: 0;
+}
+
+.mv1 {
+  margin-block: var(--chic-space-1);
+}
+
+.mv2 {
+  margin-block: var(--chic-space-2);
+}
+
+.mv3 {
+  margin-block: var(--chic-space-3);
+}
+
+.mv4 {
+  margin-block: var(--chic-space-4);
+}
+
+.mv5 {
+  margin-block: var(--chic-space-5);
+}
+
+.mh0 {
+  margin-inline: 0;
+}
+
+.mh1 {
+  margin-inline: var(--chic-space-1);
+}
+
+.mh2 {
+  margin-inline: var(--chic-space-2);
+}
+
+.mh3 {
+  margin-inline: var(--chic-space-3);
+}
+
+.mh4 {
+  margin-inline: var(--chic-space-4);
+}
+
+.mh5 {
+  margin-inline: var(--chic-space-5);
+}
+
+.mt0 {
+  margin-block-start: 0;
+}
+
+.mt1 {
+  margin-block-start: var(--chic-space-1);
+}
+
+.mt2 {
+  margin-block-start: var(--chic-space-2);
+}
+
+.mt3 {
+  margin-block-start: var(--chic-space-3);
+}
+
+.mt4 {
+  margin-block-start: var(--chic-space-4);
+}
+
+.mt5 {
+  margin-block-start: var(--chic-space-5);
+}
+
+.mb0 {
+  margin-block-end: 0;
+}
+
+.mb1 {
+  margin-block-end: var(--chic-space-1);
+}
+
+.mb2 {
+  margin-block-end: var(--chic-space-2);
+}
+
+.mb3 {
+  margin-block-end: var(--chic-space-3);
+}
+
+.mb4 {
+  margin-block-end: var(--chic-space-4);
+}
+
+.mb5 {
+  margin-block-end: var(--chic-space-5);
+}
+
+.ml0 {
+  margin-inline-start: 0;
+}
+
+.ml1 {
+  margin-inline-start: var(--chic-space-1);
+}
+
+.ml2 {
+  margin-inline-start: var(--chic-space-2);
+}
+
+.ml3 {
+  margin-inline-start: var(--chic-space-3);
+}
+
+.ml4 {
+  margin-inline-start: var(--chic-space-4);
+}
+
+.ml5 {
+  margin-inline-start: var(--chic-space-5);
+}
+
+.mr0 {
+  margin-inline-end: 0;
+}
+
+.mr1 {
+  margin-inline-end: var(--chic-space-1);
+}
+
+.mr2 {
+  margin-inline-end: var(--chic-space-2);
+}
+
+.mr3 {
+  margin-inline-end: var(--chic-space-3);
+}
+
+.mr4 {
+  margin-inline-end: var(--chic-space-4);
+}
+
+.mr5 {
+  margin-inline-end: var(--chic-space-5);
+}
+
+.pa0 {
+  padding: 0;
+}
+
+.pa1 {
+  padding: var(--chic-space-1);
+}
+
+.pa2 {
+  padding: var(--chic-space-2);
+}
+
+.pa3 {
+  padding: var(--chic-space-3);
+}
+
+.pa4 {
+  padding: var(--chic-space-4);
+}
+
+.pa5 {
+  padding: var(--chic-space-5);
+}
+
+.pv0 {
+  padding-block: 0;
+}
+
+.pv1 {
+  padding-block: var(--chic-space-1);
+}
+
+.pv2 {
+  padding-block: var(--chic-space-2);
+}
+
+.pv3 {
+  padding-block: var(--chic-space-3);
+}
+
+.pv4 {
+  padding-block: var(--chic-space-4);
+}
+
+.pv5 {
+  padding-block: var(--chic-space-5);
+}
+
+.ph0 {
+  padding-inline: 0;
+}
+
+.ph1 {
+  padding-inline: var(--chic-space-1);
+}
+
+.ph2 {
+  padding-inline: var(--chic-space-2);
+}
+
+.ph3 {
+  padding-inline: var(--chic-space-3);
+}
+
+.ph4 {
+  padding-inline: var(--chic-space-4);
+}
+
+.ph5 {
+  padding-inline: var(--chic-space-5);
+}
+
+.pt0 {
+  padding-block-start: 0;
+}
+
+.pt1 {
+  padding-block-start: var(--chic-space-1);
+}
+
+.pt2 {
+  padding-block-start: var(--chic-space-2);
+}
+
+.pt3 {
+  padding-block-start: var(--chic-space-3);
+}
+
+.pt4 {
+  padding-block-start: var(--chic-space-4);
+}
+
+.pt5 {
+  padding-block-start: var(--chic-space-5);
+}
+
+.pb0 {
+  padding-block-end: 0;
+}
+
+.pb1 {
+  padding-block-end: var(--chic-space-1);
+}
+
+.pb2 {
+  padding-block-end: var(--chic-space-2);
+}
+
+.pb3 {
+  padding-block-end: var(--chic-space-3);
+}
+
+.pb4 {
+  padding-block-end: var(--chic-space-4);
+}
+
+.pb5 {
+  padding-block-end: var(--chic-space-5);
+}
+
+.pl0 {
+  padding-inline-start: 0;
+}
+
+.pl1 {
+  padding-inline-start: var(--chic-space-1);
+}
+
+.pl2 {
+  padding-inline-start: var(--chic-space-2);
+}
+
+.pl3 {
+  padding-inline-start: var(--chic-space-3);
+}
+
+.pl4 {
+  padding-inline-start: var(--chic-space-4);
+}
+
+.pl5 {
+  padding-inline-start: var(--chic-space-5);
+}
+
+.pr0 {
+  padding-inline-end: 0;
+}
+
+.pr1 {
+  padding-inline-end: var(--chic-space-1);
+}
+
+.pr2 {
+  padding-inline-end: var(--chic-space-2);
+}
+
+.pr3 {
+  padding-inline-end: var(--chic-space-3);
+}
+
+.pr4 {
+  padding-inline-end: var(--chic-space-4);
+}
+
+.pr5 {
+  padding-inline-end: var(--chic-space-5);
+}
+
+.gap0 {
+  gap: 0;
+}
+
+.gap1 {
+  gap: var(--chic-space-1);
+}
+
+.gap2 {
+  gap: var(--chic-space-2);
+}
+
+.gap3 {
+  gap: var(--chic-space-3);
+}
+
+.gap4 {
+  gap: var(--chic-space-4);
+}
+
+.gap5 {
+  gap: var(--chic-space-5);
+}
+
+.center {
+  margin-inline: auto;
+}
+
+.ml-auto {
+  margin-inline-start: auto;
+}
+
+.mr-auto {
+  margin-inline-end: auto;
+}
+
+/* Display and flexbox */
+.dn {
+  display: none;
+}
+
+.di {
+  display: inline;
+}
+
+.db {
+  display: block;
+}
+
+.dib {
+  display: inline-block;
+}
+
+.flex {
+  display: flex;
+}
+
+.inline-flex {
+  display: inline-flex;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-auto {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.flex-none {
+  flex: none;
+}
+
+.items-start {
+  align-items: start;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-end {
+  align-items: end;
+}
+
+.items-baseline {
+  align-items: baseline;
+}
+
+.justify-start {
+  justify-content: start;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-end {
+  justify-content: end;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+/* Typography */
+.tl {
+  text-align: start;
+}
+
+.tc {
+  text-align: center;
+}
+
+.tr {
+  text-align: end;
+}
+
+.f1 {
+  font-size: 3rem;
+}
+
+.f2 {
+  font-size: 2.25rem;
+}
+
+.f3 {
+  font-size: 1.5rem;
+}
+
+.f4 {
+  font-size: 1.25rem;
+}
+
+.f5 {
+  font-size: 1rem;
+}
+
+.f6 {
+  font-size: 0.875rem;
+}
+
+.f7 {
+  font-size: 0.75rem;
+}
+
+.normal {
+  font-weight: 400;
+}
+
+.fw5 {
+  font-weight: 500;
+}
+
+.fw6 {
+  font-weight: 600;
+}
+
+.b {
+  font-weight: 700;
+}
+
+.i {
+  font-style: italic;
+}
+
+.ttu {
+  text-transform: uppercase;
+}
+
+.tracked {
+  letter-spacing: 0.1em;
+}
+
+.lh-solid {
+  line-height: 1;
+}
+
+.lh-title {
+  line-height: 1.25;
+}
+
+.lh-copy {
+  line-height: var(--chic-line-height);
+}
+
+.sans-serif {
+  font-family: var(--chic-font-sans);
+}
+
+.serif {
+  font-family: var(--chic-font-serif);
+}
+
+.code {
+  font-family: var(--chic-font-mono);
+}
+
+.measure {
+  max-inline-size: var(--chic-measure);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Color */
+.accent {
+  color: var(--chic-accent);
+}
+
+.muted {
+  color: var(--chic-muted);
+}
+
+.danger {
+  color: var(--chic-danger);
+}
+
+.positive {
+  color: var(--chic-positive);
+}
+
+.color-inherit {
+  color: inherit;
+}
+
+.bg-subtle {
+  background-color: var(--chic-subtle);
+}
+
+.bg-surface {
+  background-color: var(--chic-surface);
+}
+
+.bg-tint {
+  background-color: var(--chic-tint);
+}
+
+.bg-accent {
+  background-color: var(--chic-accent);
+  color: var(--chic-on-accent);
+}
+
+/* Borders and shadows */
+.ba {
+  border: 1px solid var(--chic-border);
+}
+
+.bt {
+  border-block-start: 1px solid var(--chic-border);
+}
+
+.bb {
+  border-block-end: 1px solid var(--chic-border);
+}
+
+.bn {
+  border: 0;
+}
+
+.br0 {
+  border-radius: 0;
+}
+
+.br1 {
+  border-radius: var(--chic-radius);
+}
+
+.br2 {
+  border-radius: calc(var(--chic-radius) * 2);
+}
+
+.br-100 {
+  border-radius: 50%;
+}
+
+.br-pill {
+  border-radius: 9999px;
+}
+
+.shadow-1 {
+  box-shadow: var(--chic-shadow);
+}
+
+/* Sizing */
+.w1 {
+  inline-size: 1rem;
+}
+
+.w2 {
+  inline-size: 2rem;
+}
+
+.w3 {
+  inline-size: 4rem;
+}
+
+.w4 {
+  inline-size: 8rem;
+}
+
+.w5 {
+  inline-size: 16rem;
+}
+
+.w-100 {
+  inline-size: 100%;
+}
+
+.w-auto {
+  inline-size: auto;
+}
+
+.h1 {
+  block-size: 1rem;
+}
+
+.h2 {
+  block-size: 2rem;
+}
+
+.h3 {
+  block-size: 4rem;
+}
+
+.h4 {
+  block-size: 8rem;
+}
+
+.h5 {
+  block-size: 16rem;
+}
+
+.mw-100 {
+  max-inline-size: 100%;
+}
+
+.mw-none {
+  max-inline-size: none;
+}
+
+.aspect-16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-4x3 {
+  aspect-ratio: 4 / 3;
+}
+
+.aspect-1x1 {
+  aspect-ratio: 1;
+}
+
+/* Media forced into a new shape is cropped rather than stretched. */
+:is(img, video):is(.aspect-16x9, .aspect-4x3, .aspect-1x1, .h1, .h2, .h3, .h4, .h5) {
+  object-fit: cover;
+}
+
+/* Lists, overflow, and visibility */
+.list {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.overflow-auto {
+  overflow: auto;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+/* Visually hidden but still announced (Tachyons .clip). */
+.clip {
+  position: absolute;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  white-space: nowrap;
 }

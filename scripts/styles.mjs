@@ -92,13 +92,16 @@ export function compareVariant(baseline, compiled) {
   assert.deepEqual(structure(actual.nodes), structure(expected.nodes), "Shared CSS rules changed");
   assert.equal(actual.first.text, expected.first.text, "The upstream license notice must survive");
 
+  // The settings are the --chic-* declarations of the first :root rule (inside
+  // @layer chic.tokens); derived tokens live in later rules and are shared CSS.
+  let settings;
+  expected.walkRules(":root", (rule) => {
+    settings ??= rule;
+  });
+  assert.ok(settings, "The core must declare its settings on :root");
   const defaults = new Map(
-    expected.nodes
-      .find((node) => node.selector === ":root")
-      .nodes.filter(
-        (node) =>
-          node.type === "decl" && (node.prop.startsWith("--chic-") || node.prop === "color-scheme"),
-      )
+    settings.nodes
+      .filter((node) => node.type === "decl" && node.prop.startsWith("--chic-"))
       .map((node) => [node.prop, normalizeValue(node.value)]),
   );
   const configured = new Map();
@@ -109,13 +112,22 @@ export function compareVariant(baseline, compiled) {
     assert.ok(!configured.has(node.prop), `Duplicate configuration token: ${node.prop}`);
     configured.set(node.prop, normalizeValue(node.value));
   }
+  // Optional settings have no default declaration; the core reads them with a fallback,
+  // as in var(--chic-primary-dark, ...). A configuration may set them too.
+  const optional = new Set(
+    [...baseline.matchAll(/var\((--chic-[\w-]+),/g)].map(([, name]) => name),
+  );
+  const required = [...configured.keys()].filter(
+    (name) => !optional.has(name) || defaults.has(name),
+  );
   assert.deepEqual(
-    [...configured.keys()].sort(),
+    required.sort(),
     [...defaults.keys()].sort(),
     "Configuration tokens differ from the baseline",
   );
-  return [...defaults].flatMap(([property, before]) => {
-    const after = configured.get(property);
+  return [...new Set([...defaults.keys(), ...configured.keys()])].flatMap((property) => {
+    const before = defaults.get(property) ?? "(derived)";
+    const after = configured.get(property) ?? "(derived)";
     return before === after ? [] : [{ property, baseline: before, configured: after }];
   });
 }

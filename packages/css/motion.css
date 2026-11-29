@@ -1,0 +1,168 @@
+/*
+ * Chic CSS motion module (optional). Load after styles.css:
+ *   <link rel="stylesheet" href="styles.css"> <link rel="stylesheet" href="motion.css">
+ *
+ * Everything that moves is gated on prefers-reduced-motion: no-preference and
+ * timed by the --chic-duration and --chic-ease settings in styles.css. Without
+ * this file, or with reduced motion requested, every element still renders in
+ * its final state.
+ */
+
+@layer chic.motion {
+  @keyframes chic-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @keyframes chic-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes chic-slide-up {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+
+  @keyframes chic-scale-in {
+    from {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      interpolate-size: allow-keywords;
+      scroll-behavior: smooth;
+    }
+
+    /* Interaction feedback */
+    :where(a, button, input, select, textarea, summary, .button, .tag, .card, .dim, .grow, .lift) {
+      transition-duration: var(--chic-duration);
+      transition-property:
+        color, background-color, border-color, text-decoration-color, box-shadow, opacity, scale,
+        translate;
+      transition-timing-function: var(--chic-ease);
+    }
+
+    :where(button, input[type="button"], input[type="submit"], input[type="reset"], .button):where(
+      :active:not(:disabled)
+    ) {
+      scale: 0.98;
+    }
+
+    /* Native disclosures ease open where ::details-content is supported. */
+    :where(details)::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--chic-duration) var(--chic-ease),
+        content-visibility var(--chic-duration) allow-discrete;
+    }
+
+    :where(details[open])::details-content {
+      block-size: auto;
+    }
+
+    /* Modal and non-modal dialogs fade and rise in, and back out. */
+    :where(dialog) {
+      opacity: 0;
+      translate: 0 1rem;
+      transition:
+        opacity var(--chic-duration) var(--chic-ease),
+        translate var(--chic-duration) var(--chic-ease),
+        overlay var(--chic-duration) allow-discrete,
+        display var(--chic-duration) allow-discrete;
+    }
+
+    :where(dialog[open]) {
+      opacity: 1;
+      translate: 0;
+    }
+
+    :where(dialog)::backdrop {
+      opacity: 0;
+      transition:
+        opacity var(--chic-duration) var(--chic-ease),
+        overlay var(--chic-duration) allow-discrete,
+        display var(--chic-duration) allow-discrete;
+    }
+
+    :where(dialog[open])::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      :where(dialog[open]) {
+        opacity: 0;
+        translate: 0 1rem;
+      }
+
+      :where(dialog[open])::backdrop {
+        opacity: 0;
+      }
+    }
+
+    /* The static busy ring from styles.css spins. */
+    :where([aria-busy="true"]:not(input, select, textarea, html, body, form))::before {
+      animation: chic-spin 0.75s linear infinite;
+    }
+
+    /* Same-origin page navigations cross-fade where supported. */
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-group(*) {
+      animation-duration: calc(var(--chic-duration) * 1.5);
+      animation-timing-function: var(--chic-ease);
+    }
+
+    /* Entrance utilities. Stagger with style="--chic-delay: 0.1s". */
+    .fade-in {
+      animation: chic-fade-in calc(var(--chic-duration) * 2) var(--chic-ease) var(--chic-delay, 0s)
+        both;
+    }
+
+    .slide-up {
+      animation: chic-slide-up calc(var(--chic-duration) * 2) var(--chic-ease) var(--chic-delay, 0s)
+        both;
+    }
+
+    .scale-in {
+      animation: chic-scale-in calc(var(--chic-duration) * 2) var(--chic-ease) var(--chic-delay, 0s)
+        both;
+    }
+
+    /* Reveal as the element scrolls into view, where scroll timelines exist. */
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: chic-slide-up linear both;
+        animation-range: entry 0% cover 25%;
+        animation-timeline: view();
+      }
+    }
+
+    /* Hover utilities (Tachyons .dim, .grow, and .shadow-hover). */
+    .dim:hover,
+    .dim:focus-visible {
+      opacity: 0.75;
+    }
+
+    .grow:hover,
+    .grow:focus-within {
+      scale: 1.03;
+    }
+
+    .lift:hover,
+    .lift:focus-within {
+      translate: 0 -0.25rem;
+      box-shadow: 0 0.5rem 1.5rem light-dark(#0002, #0008);
+    }
+  }
+}
