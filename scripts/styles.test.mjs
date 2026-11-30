@@ -103,3 +103,12 @@ test("every token the core and its modules use is declared by the core's :root",
     }
   }
 });
+
+test("scroll-driven animations avoid the animation shorthand", async () => {
+  // Parcel's CSS minifier folds animation-timeline into the animation shorthand, which
+  // browsers reject, silently dropping the animation. Longhands survive untouched.
+  const css = await readFile(resolve(packagesRoot, "css/motion.css"), "utf8");
+  for (const [rule] of css.matchAll(/[^{}]*\{[^{}]*animation-timeline:[^{}]*\}/g)) {
+    assert.doesNotMatch(rule, /\banimation:/, `Use animation longhands in:${rule}`);
+  }
+});

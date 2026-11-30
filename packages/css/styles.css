@@ -64,15 +64,16 @@
     --chic-font-mono:
       ui-monospace, "SFMono-Regular", "SF Mono", menlo, monaco, consolas, "Liberation Mono",
       monospace;
-    --chic-font-body: var(--chic-font-sans);
+    --chic-font-body: var(--chic-font-serif);
     --chic-font-heading: var(--chic-font-body);
+    --chic-font-ui: var(--chic-font-sans);
     --chic-font-print: var(--chic-font-serif);
-    --chic-font-size: 100%;
-    --chic-line-height: 1.6;
+    --chic-font-size: clamp(100%, 0.9rem + 0.4vw, 112.5%);
+    --chic-line-height: 1.65;
     --chic-space: 1rem;
     --chic-radius: 0.25rem;
-    --chic-width: 72rem;
-    --chic-measure: 42rem;
+    --chic-width: 68rem;
+    --chic-measure: 34rem;
     --chic-gutter: clamp(1rem, 4vw, 2rem);
     --chic-duration: 0.2s;
     --chic-ease: cubic-bezier(0.25, 0, 0.3, 1);
@@ -116,9 +117,9 @@
     );
     --chic-focus: var(--chic-accent);
     --chic-mark: light-dark(#fdf1a8, #5c4f12);
-    --chic-code: var(--chic-danger);
-    --chic-shadow: 0 1px 3px
-      light-dark(color-mix(in oklab, var(--chic-text) 45%, transparent), #0009);
+    --chic-code: var(--chic-fg);
+    --chic-shadow: 0 0.25rem 1rem -0.25rem
+      light-dark(color-mix(in oklab, var(--chic-text) 30%, transparent), #000c);
     --chic-space-1: calc(var(--chic-space) * 0.25);
     --chic-space-2: calc(var(--chic-space) * 0.5);
     --chic-space-3: var(--chic-space);
@@ -172,6 +173,12 @@
     background-color: var(--chic-bg);
     accent-color: var(--chic-accent);
     tab-size: 4;
+    hanging-punctuation: first;
+    text-size-adjust: none;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--chic-accent) 25%, transparent);
   }
 
   :where([data-theme]) {
@@ -188,7 +195,7 @@
   :where(a) {
     color: var(--chic-accent);
     text-decoration-color: color-mix(in oklab, currentcolor 40%, transparent);
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: max(1px, 0.06em);
     text-underline-offset: 0.2em;
   }
 
@@ -240,14 +247,15 @@
     justify-content: space-between;
     gap: var(--chic-space-2) var(--chic-space-4);
     padding-block: var(--chic-space-3);
-    border-block-end: 1px solid var(--chic-border);
   }
 
-  /* The first link in the site header is the brand. */
+  /* The first link in the site header is the brand, set like a heading. */
   :where(body > header > a:first-child) {
     color: inherit;
-    font-size: 1.25em;
-    font-weight: 600;
+    font-family: var(--chic-font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     text-decoration: none;
   }
 
@@ -255,11 +263,36 @@
     padding-block: var(--chic-space-4) var(--chic-space-5);
   }
 
+  /*
+   * Content is set in the body font; everything around it (navigation, controls,
+   * captions, tables, bylines) uses the quieter interface font.
+   */
+  :where(
+    body > header,
+    body > footer,
+    nav,
+    label,
+    legend,
+    summary,
+    table,
+    figcaption,
+    blockquote footer,
+    article > header p,
+    article > footer,
+    .button,
+    .tag
+  ) {
+    font-family: var(--chic-font-ui);
+  }
+
+  :where(body > header, body > footer, nav) {
+    font-size: 0.875rem;
+  }
+
   :where(body > footer) {
     padding-block: var(--chic-space-4);
     border-block-start: 1px solid var(--chic-border);
     color: var(--chic-muted);
-    font-size: 0.875em;
   }
 
   :where(body > footer > :last-child, article > :last-child, aside > :last-child) {
@@ -270,33 +303,45 @@
   :where(h1, h2, h3, h4, h5, h6) {
     margin-block: 0 0.5em;
     font-family: var(--chic-font-heading);
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.25;
     text-wrap: balance;
   }
 
+  /*
+   * A classical scale (48, 32, 24, 21, 18, 16 at an 18px body). The two large
+   * sizes are set light and tight; the small ones carry their rank in weight.
+   */
+  :where(h1, h2) {
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
   :where(h1) {
-    font-size: 2em;
+    font-size: clamp(2em, 1.5em + 2.5vw, 2.6667em);
+    line-height: 1.1;
   }
 
   :where(h2) {
-    font-size: 1.75em;
+    font-size: 1.7778em;
+    line-height: 1.15;
   }
 
   :where(h3) {
-    font-size: 1.5em;
+    font-size: 1.3333em;
   }
 
   :where(h4) {
-    font-size: 1.25em;
+    font-size: 1.1667em;
   }
 
   :where(h5) {
-    font-size: 1.125em;
+    font-size: 1em;
   }
 
   :where(h6) {
-    font-size: 1em;
+    color: var(--chic-muted);
+    font-size: 0.8889em;
   }
 
   /*
@@ -319,9 +364,10 @@
   }
 
   :where(hgroup > :not(h1, h2, h3, h4, h5, h6)) {
-    margin-block-start: var(--chic-space-2);
+    margin-block-start: var(--chic-space-3);
     color: var(--chic-muted);
-    font-size: 1.125em;
+    font-size: 1.1667em;
+    font-style: italic;
   }
 
   :where(p) {
@@ -369,6 +415,11 @@
 
   :where(section + section) {
     margin-block-start: var(--chic-space-4);
+  }
+
+  /* The sections of a page stand further apart than sections within one. */
+  :where(body > main > section:not(:first-child)) {
+    margin-block-start: var(--chic-space-5);
   }
 
   :where(dd + dt) {
@@ -419,17 +470,23 @@
     font-style: normal;
   }
 
+  /* A thematic break is three centered dots, as between scenes in a book. */
   :where(hr) {
-    margin-block: var(--chic-space-4);
+    inline-size: 4.5em;
+    block-size: 0.5em;
+    margin: var(--chic-space-4) auto;
     border: 0;
-    border-block-start: 1px solid var(--chic-border);
+    background-image: radial-gradient(circle, var(--chic-control) 0.14em, transparent 0.16em);
+    background-size: 1.5em 100%;
   }
 
   :where(blockquote) {
     margin-inline: 0;
-    padding: var(--chic-space-3) var(--chic-space-4);
-    border-inline-start: 3px solid var(--chic-border);
-    background: var(--chic-subtle);
+    padding-inline-start: var(--chic-space-4);
+    border-inline-start: 2px solid var(--chic-accent);
+    font-size: 1.1667em;
+    font-style: italic;
+    line-height: 1.5;
   }
 
   :where(blockquote > :last-child) {
@@ -439,7 +496,8 @@
   :where(blockquote footer) {
     margin-block-start: var(--chic-space-2);
     color: var(--chic-muted);
-    font-size: 0.875em;
+    font-size: 0.75em;
+    font-style: normal;
   }
 
   :where(blockquote footer)::before {
@@ -449,10 +507,9 @@
   /* An aside inside an article is a callout, not a sidebar. */
   :where(article aside) {
     padding: var(--chic-space-3) var(--chic-space-4);
-    border-inline-start: 3px solid var(--chic-accent);
-    border-start-end-radius: var(--chic-radius);
-    border-end-end-radius: var(--chic-radius);
+    border-radius: var(--chic-radius);
     background: var(--chic-tint);
+    font-size: 0.8889em;
   }
 
   /* Articles: posts, entries, and cards. */
@@ -462,6 +519,13 @@
 
   :where(article > header) :where(p) {
     color: var(--chic-muted);
+    font-size: 0.875em;
+  }
+
+  /* The first paragraph of a page's only article is its lede. */
+  :where(body > main > article:only-of-type > p:first-of-type) {
+    font-size: 1.1667em;
+    line-height: 1.5;
   }
 
   :where(article > header > :last-child) {
@@ -503,7 +567,8 @@
   /* Code */
   :where(code, kbd, samp, pre) {
     font-family: var(--chic-font-mono);
-    font-size: 0.9em;
+    font-size: 0.85em;
+    font-style: normal;
   }
 
   :where(code, kbd, samp) {
@@ -527,7 +592,7 @@
     padding: var(--chic-space-3);
     border-radius: var(--chic-radius);
     background: var(--chic-subtle);
-    line-height: 1.5;
+    line-height: 1.6;
   }
 
   :where(pre) :where(code, kbd, samp) {
@@ -581,7 +646,7 @@
 
   :where(figcaption, caption) {
     color: var(--chic-muted);
-    font-size: 0.875em;
+    font-size: 0.8rem;
   }
 
   :where(figcaption) {
@@ -592,6 +657,7 @@
   :where(button, input, select, textarea) {
     max-inline-size: 100%;
     font: inherit;
+    font-family: var(--chic-font-ui);
     color: inherit;
   }
 
@@ -657,7 +723,8 @@
   :where(label) {
     display: block;
     margin-block-end: var(--chic-space-1);
-    font-weight: 500;
+    font-size: 0.875rem;
+    font-weight: 600;
   }
 
   :where(label:has(> input[type="checkbox"], > input[type="radio"])) {
@@ -665,6 +732,7 @@
     align-items: center;
     min-block-size: 2rem;
     margin-block-end: var(--chic-space-1);
+    font-size: inherit;
     font-weight: 400;
   }
 
@@ -678,11 +746,8 @@
 
   :where(legend) {
     padding-inline: var(--chic-space-2);
-    color: var(--chic-muted);
-    font-size: 0.8em;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   :where(input, select, textarea)::placeholder {
@@ -704,6 +769,8 @@
     display: block;
     margin-block: calc(var(--chic-space-3) * -0.75) var(--chic-space-3);
     color: var(--chic-muted);
+    font-family: var(--chic-font-ui);
+    font-size: 0.8rem;
   }
 
   :where(input, select, textarea):where([aria-invalid="true"], :user-invalid) + :where(small) {
@@ -726,7 +793,8 @@
     border-radius: var(--chic-radius);
     background-color: var(--chic-neutral);
     color: var(--chic-fg);
-    font-weight: 500;
+    font-size: 0.9375rem;
+    font-weight: 600;
     line-height: 1.25;
     text-align: center;
     text-decoration: none;
@@ -907,8 +975,10 @@
   /* Tables */
   :where(table) {
     inline-size: 100%;
+    border-block: 1.5px solid var(--chic-fg);
     border-collapse: collapse;
     border-spacing: 0;
+    font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
   }
 
@@ -917,8 +987,10 @@
     text-align: start;
   }
 
+  /* Cells break long words only when they must, so short columns keep their width. */
   :where(th, td) {
     padding: 0.75em 0.5em;
+    overflow-wrap: break-word;
     border-block-end: 1px solid var(--chic-border);
     text-align: start;
     vertical-align: top;
@@ -928,13 +1000,18 @@
     font-weight: 600;
   }
 
+  /* Rules as in a typeset table: firm above and below, fine under the head. */
   :where(thead) :where(th, td) {
-    border-block-end-width: 2px;
+    border-block-end-color: var(--chic-fg);
     vertical-align: bottom;
   }
 
+  :where(tbody > tr:last-child, tfoot > tr:last-child) > :where(th, td) {
+    border-block-end: 0;
+  }
+
   :where(tfoot) :where(th, td) {
-    border-block: 2px solid var(--chic-border) 0;
+    border-block-start: 1px solid var(--chic-fg);
   }
 
   /* Indicators */
@@ -1167,7 +1244,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--chic-space-2);
-    padding: 0;
+    padding-inline: 0;
     list-style: none;
   }
 
@@ -1180,10 +1257,9 @@
 
     margin-block-end: var(--chic-space-3);
     padding: var(--chic-card-padding);
-    border: 1px solid light-dark(transparent, var(--chic-border));
-    border-radius: var(--chic-radius);
+    border: 1px solid var(--chic-border);
+    border-radius: calc(var(--chic-radius) * 2);
     background: var(--chic-surface);
-    box-shadow: var(--chic-shadow);
   }
 
   .card > :last-child {
@@ -1197,8 +1273,8 @@
     max-inline-size: none;
     margin: calc(-1 * var(--chic-card-padding));
     margin-block-end: var(--chic-card-padding);
-    border-start-start-radius: var(--chic-radius);
-    border-start-end-radius: var(--chic-radius);
+    border-start-start-radius: calc(var(--chic-radius) * 2 - 1px);
+    border-start-end-radius: calc(var(--chic-radius) * 2 - 1px);
   }
 
   .card > header {
@@ -1213,16 +1289,14 @@
 
   .tag {
     display: inline-block;
-    padding: 0.35em 0.6em;
+    padding: 0.4em 0.8em;
     border: 1px solid var(--chic-border);
-    border-radius: var(--chic-radius);
+    border-radius: 9999px;
     color: var(--chic-muted);
-    font-size: 0.75em;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.05em;
     line-height: 1;
     text-decoration: none;
-    text-transform: uppercase;
     vertical-align: middle;
     white-space: nowrap;
   }
@@ -2048,6 +2122,14 @@
 
 .overflow-hidden {
   overflow: hidden;
+}
+
+/* Stays at the top while its container scrolls: a site header, a table of contents. */
+.sticky {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  background-color: var(--chic-bg);
 }
 
 /* Visually hidden but still announced (Tachyons .clip). */

@@ -8,7 +8,7 @@ To sum up, the goal is to be stylish CSS for a modern age.
 
 ## Design References
 
-Chota is the visual baseline, Pico informs classless semantic styling, Cirrus provides the component reference, and Tachyons informs a small optional utility layer. Prefer native HTML behavior and meaningful accessibility states over extra classes or CSS-only interaction tricks. Open Props compatibility lives at the token boundary (an optional adapter file), not as a visual direction or dependency; PostCSS integration is out of scope for now. The print module follows the spirit of [Tufte CSS](https://github.com/edwardtufte/tufte-css) and [Gutenberg](https://github.com/BafS/Gutenberg).
+Chota is the starting point for controls and structure, Pico informs classless semantic styling, Cirrus provides the component reference, and Tachyons informs a small optional utility layer. Prefer native HTML behavior and meaningful accessibility states over extra classes or CSS-only interaction tricks. Open Props compatibility lives at the token boundary (an optional adapter file), not as a visual direction or dependency; PostCSS integration is out of scope for now. The print module follows the spirit of [Tufte CSS](https://github.com/edwardtufte/tufte-css) and [Gutenberg](https://github.com/BafS/Gutenberg).
 
 See the [CSS framework research](./inspired-css-frameworks/RESEARCH_INDEX.md) for verified code licenses, popularity and size notes, smaller alternatives, and what to borrow or avoid. These are selective references, not frameworks to combine wholesale.
 
@@ -18,13 +18,13 @@ See the [CSS framework research](./inspired-css-frameworks/RESEARCH_INDEX.md) fo
 
 Everything lives in `packages/css/` as plain CSS. Only the core is required; load the others after it.
 
-| File               | Purpose                                                                                                                                                                                                                |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `styles.css`       | The core: settings, derived tokens, classless element styles, the page shell, a few opt-in components, and Tachyons-style utilities. No motion.                                                                        |
-| `motion.css`       | Transitions, dialogs and disclosures that ease open, view transitions, a spinning `aria-busy` ring, and entrance, scroll-reveal, and hover utilities. All of it is off under `prefers-reduced-motion`.                 |
-| `print.css`        | Book-like printing: serif text, justification, hyphenation, first-line indents, small caps, side notes, written-out link URLs, page numbers, and no screen chrome. Adds `.no-print`, `.print-only`, and `.page-break`. |
-| `open-props.css`   | Optional adapter that maps Chic settings onto Open Props sizes, radius, fonts, and easing, with Chic's values as fallbacks.                                                                                            |
-| `chota-bridge.css` | Temporary migration aid: Chota's custom properties, `.row`/`.col-*`, `.nav-*`, common text utilities, and `body.dark`, answered by Chic tokens.                                                                        |
+| File               | Purpose                                                                                                                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `styles.css`       | The core: settings, derived tokens, classless element styles, the page shell, a few opt-in components, and Tachyons-style utilities. No motion.                                                  |
+| `motion.css`       | Feedback (transitions, dialogs, disclosures, theme cross-fade), page-to-page view transitions, and opt-in scroll-driven and entrance utilities. All of it is off under `prefers-reduced-motion`. |
+| `print.css`        | A designed page for paper: articles get a Tufte-style note margin, other pages print as a CV, and screen chrome is removed. Adds print utilities.                                                |
+| `open-props.css`   | Optional adapter that maps Chic settings onto Open Props sizes, radius, fonts, and easing, with Chic's values as fallbacks.                                                                      |
+| `chota-bridge.css` | Temporary migration aid: Chota's custom properties, `.row`/`.col-*`, `.nav-*`, common text utilities, and `body.dark`, answered by Chic tokens.                                                  |
 
 Rules sit in cascade layers (`chic.tokens`, `chic.base`, `chic.components`, `chic.motion`, `chic.print`), so any unlayered CSS you write wins without specificity fights. Utilities are unlayered on purpose and behave like ordinary classes.
 
@@ -34,10 +34,10 @@ All styling derives from one block of settings on `:root` at the top of `styles.
 
 ```css
 :root {
-  --chic-primary: #6b3fa0;
-  --chic-background: #fffdf8;
-  --chic-font-body: var(--chic-font-serif);
-  --chic-width: 64rem;
+  --chic-primary: #8a1c4a;
+  --chic-background: #fbfaf7;
+  --chic-font-body: var(--chic-font-sans); /* sans text instead of serif */
+  --chic-width: 60rem;
 }
 ```
 
@@ -48,13 +48,14 @@ All styling derives from one block of settings on `:root` at the top of `styles.
 | `--chic-primary-dark` (optional)                               | primary, lightened       | The primary color on dark backgrounds                                   |
 | `--chic-background`, `--chic-background-dark`                  | `#fff`, `#18191c`        | Page and card surfaces; every tint and border is mixed from these       |
 | `--chic-text`, `--chic-text-dark`                              | `#333`, `#e8e8ea`        | Body text, muted text, control borders                                  |
-| `--chic-error`, `--chic-success`                               | `#c53030`, `#2b7a3b`     | Validation states and inline code                                       |
+| `--chic-error`, `--chic-success`                               | `#c53030`, `#2b7a3b`     | Validation states                                                       |
 | `--chic-font-sans`, `--chic-font-serif`, `--chic-font-mono`    | system stacks            | Font families                                                           |
-| `--chic-font-body`, `--chic-font-heading`, `--chic-font-print` | sans, body, serif        | Which family the page, headings, and printed pages use                  |
-| `--chic-font-size`, `--chic-line-height`                       | `100%`, `1.6`            | Root type size and rhythm                                               |
+| `--chic-font-body`, `--chic-font-heading`, `--chic-font-print` | serif, body, serif       | The family for content, headings, and printed pages                     |
+| `--chic-font-ui`                                               | sans                     | Navigation, controls, tables, captions, bylines                         |
+| `--chic-font-size`, `--chic-line-height`                       | 16px–18px fluid, `1.65`  | Root type size and rhythm                                               |
 | `--chic-space`                                                 | `1rem`                   | Spacing scale `--chic-space-1` to `-5` (0.25, 0.5, 1, 2, 4 times)       |
 | `--chic-radius`                                                | `0.25rem`                | Corners                                                                 |
-| `--chic-width`, `--chic-measure`                               | `72rem`, `42rem`         | Page column, and the reading column used when `main` holds an `article` |
+| `--chic-width`, `--chic-measure`                               | `68rem`, `34rem`         | Page column, and the reading column used when `main` holds an `article` |
 | `--chic-gutter`                                                | `clamp(1rem, 4vw, 2rem)` | Space between the page column and the window edge                       |
 | `--chic-duration`, `--chic-ease`                               | `0.2s`, ease-out curve   | All timing in `motion.css`                                              |
 
@@ -99,7 +100,57 @@ Styling follows the HTML you already write:
 
 Components: `.grid` (responsive columns; set `--chic-grid-min` to change the breakpoint), `.cluster` (wrapping row without bullets), `.card` (raised panel; leading media runs to its edges), `.tag`, button modifiers `.primary`, `.outline`, `.clear`, `.button` for links, `.container`, `table.striped`, and `.carousel`.
 
-Utilities use the Tachyons grammar on Chic tokens with logical properties (`v`/`h` mean block/inline, `t`/`b` block start/end, `l`/`r` inline start/end): spacing `ma pa mv pv mh ph mt mb ml mr pt pb pl pr gap` with steps `0`–`5`, plus `center`, `ml-auto`, `mr-auto`; layout `dn di db dib flex inline-flex flex-wrap flex-column flex-auto flex-none items-* justify-*`; type `f1`–`f7 tl tc tr b fw5 fw6 normal i ttu tracked lh-solid lh-title lh-copy sans-serif serif code measure nowrap truncate`; color `accent muted danger positive color-inherit bg-subtle bg-surface bg-tint bg-accent`; shape `ba bt bb bn br0 br1 br2 br-100 br-pill shadow-1`; size `w1`–`w5 h1`–`h5 w-100 w-auto mw-100 mw-none aspect-16x9 aspect-4x3 aspect-1x1`; and `list overflow-auto overflow-hidden clip`. `motion.css` adds `fade-in slide-up scale-in reveal dim grow lift` (stagger with `--chic-delay`).
+Utilities use the Tachyons grammar on Chic tokens with logical properties (`v`/`h` mean block/inline, `t`/`b` block start/end, `l`/`r` inline start/end): spacing `ma pa mv pv mh ph mt mb ml mr pt pb pl pr gap` with steps `0`–`5`, plus `center`, `ml-auto`, `mr-auto`; layout `dn di db dib flex inline-flex flex-wrap flex-column flex-auto flex-none items-* justify-*`; type `f1`–`f7 tl tc tr b fw5 fw6 normal i ttu tracked lh-solid lh-title lh-copy sans-serif serif code measure nowrap truncate`; color `accent muted danger positive color-inherit bg-subtle bg-surface bg-tint bg-accent`; shape `ba bt bb bn br0 br1 br2 br-100 br-pill shadow-1`; size `w1`–`w5 h1`–`h5 w-100 w-auto mw-100 mw-none aspect-16x9 aspect-4x3 aspect-1x1`; and `list overflow-auto overflow-hidden clip`. `sticky` pins an element to the top of its scroller. `motion.css` adds `fade-in slide-up scale-in stagger reveal parallax reading-progress dim grow lift`; `print.css` adds `no-print print-only page-break keep print-wide print-columns print-landscape`. Both are described below.
+
+### Look and type
+
+Content is the focus, so the core separates it from everything around it. Text you wrote (paragraphs, headings, lists, quotes) is set in `--chic-font-body`, a system serif by default. Interface text (navigation, controls, labels, tables, captions, bylines, tags) is set in `--chic-font-ui`, the system sans. Set `--chic-font-body: var(--chic-font-sans)` for an all-sans site. No web fonts are loaded.
+
+Headings follow a classical scale (48, 32, 24, 21, 18, 16 at an 18px body); the two largest are light and tight, the rest carry rank by weight. The first paragraph of a page's only article is a slightly larger lede. Tables use typeset rules (firm above and below, fine under the head), block quotes are italic beside an accent rule, `hr` is three centered dots, and the single accent color (`--chic-primary`) marks links, primary actions, focus, and the current page.
+
+### Motion
+
+`motion.css` is optional and does nothing under `prefers-reduced-motion: reduce`. Where a browser lacks a feature the element simply appears in its final state.
+
+On by default once the file is loaded:
+
+- Color, border, and scale transitions on interactive elements; menu links draw their underline.
+- `details`, `dialog`, and `[popover]` ease open and closed.
+- Changing the theme with a `data-theme-picker` cross-fades the page.
+- A followed in-page link (a table of contents entry, a footnote) briefly highlights its target.
+- Carousel slides settle in and recede as they scroll.
+- Same-origin navigations are view transitions: the site header stays put and `main` changes under it. To carry an element between pages, such as a post title from the index to the post, give both the same `view-transition-name`.
+
+Opt-in:
+
+| Class                             | Effect                                                                       |
+| --------------------------------- | ---------------------------------------------------------------------------- |
+| `reading-progress` on `<body>`    | A bar across the top of the window fills as the page scrolls                 |
+| `sticky` on the site `<header>`   | The header stays in view (core); a rule appears under it after scrolling     |
+| `reveal`                          | Rises into place as it scrolls into view                                     |
+| `parallax` on an image            | The image drifts inside its `figure`, `.card`, link, or `picture`            |
+| `fade-in`, `slide-up`, `scale-in` | Entrances on page load; delay with `style="--chic-delay: 0.1s"`              |
+| `stagger` on a parent             | Its children slide up one after another (together without `sibling-index()`) |
+| `dim`, `grow`, `lift`             | Hover and focus feedback                                                     |
+
+### Print
+
+`print.css` is optional. It removes navigation, forms, buttons, embeds, and loading indicators, sets text in `--chic-font-print` with justified, hyphenated paragraphs, numbers the pages, and chooses a layout from the markup:
+
+- **Reading pages** (`main > article`) follow Tufte's books. The text column takes two thirds of the page. The outer margin holds every `aside` as a side note, each figure's caption, and the address of each link, numbered where the link appears. The article opens with a drop cap and a small-caps first line.
+- **Other pages** (`main > section`) hang each section's heading in a left column, the way a CV is set, so a portfolio homepage prints as one. Add contact details that only belong on paper with `.print-only`.
+
+Carousels print as a contact sheet, closed `details` print their contents, and tables repeat their head on each page.
+
+| Class             | Effect on paper                                              |
+| ----------------- | ------------------------------------------------------------ |
+| `no-print`        | Left out                                                     |
+| `print-only`      | Shown only on paper                                          |
+| `page-break`      | Starts a new page                                            |
+| `keep`            | Not split across pages                                       |
+| `print-wide`      | In a reading page, spans the text column and the note margin |
+| `print-columns`   | Set in two columns                                           |
+| `print-landscape` | Placed on landscape pages of its own (wide tables)           |
 
 ### Migrating from Chota
 

@@ -4,8 +4,15 @@
  *
  * Everything that moves is gated on prefers-reduced-motion: no-preference and
  * timed by the --chic-duration and --chic-ease settings in styles.css. Without
- * this file, or with reduced motion requested, every element still renders in
- * its final state.
+ * this file, with reduced motion requested, or in a browser that lacks a
+ * feature, every element still renders in its final state.
+ *
+ * 1. Feedback        on by default: transitions, disclosures, dialogs, popovers,
+ *                    theme changes, followed in-page links, carousels
+ * 2. Page changes    on by default: cross-document view transitions
+ * 3. Scroll-driven   opt-in: .reading-progress, header.sticky, .reveal, .parallax
+ * 4. Entrances       opt-in: .fade-in, .slide-up, .scale-in, .stagger
+ * 5. Hover           opt-in: .dim, .grow, .lift
  */
 
 @layer chic.motion {
@@ -21,17 +28,66 @@
     }
   }
 
+  @keyframes chic-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
   @keyframes chic-slide-up {
     from {
       opacity: 0;
-      translate: 0 1.5rem;
+      translate: 0 1rem;
     }
   }
 
   @keyframes chic-scale-in {
     from {
       opacity: 0;
-      scale: 0.95;
+      scale: 0.96;
+    }
+  }
+
+  @keyframes chic-grow-inline {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  @keyframes chic-rule-in {
+    to {
+      border-block-end-color: var(--chic-border);
+    }
+  }
+
+  @keyframes chic-flash {
+    from {
+      background-color: var(--chic-mark);
+      box-shadow: 0 0 0 0.3em var(--chic-mark);
+    }
+  }
+
+  @keyframes chic-drift {
+    from {
+      translate: 0 -6%;
+    }
+
+    to {
+      translate: 0 6%;
+    }
+  }
+
+  /* A carousel slide is dimmed and smaller the further it is from the center. */
+  @keyframes chic-pass {
+    0%,
+    100% {
+      opacity: 0.35;
+      scale: 0.94;
+    }
+
+    50% {
+      opacity: 1;
+      scale: 1;
     }
   }
 
@@ -41,7 +97,8 @@
       scroll-behavior: smooth;
     }
 
-    /* Interaction feedback */
+    /* 1. Feedback ---------------------------------------------------------- */
+
     :where(a, button, input, select, textarea, summary, .button, .tag, .card, .dim, .grow, .lift) {
       transition-duration: var(--chic-duration);
       transition-property:
@@ -53,7 +110,25 @@
     :where(button, input[type="button"], input[type="submit"], input[type="reset"], .button):where(
       :active:not(:disabled)
     ) {
-      scale: 0.98;
+      scale: 0.97;
+    }
+
+    /* Menu links draw their underline from the start edge. */
+    :where(header nav, footer nav) :where(a:not([aria-current="page"])) {
+      background: linear-gradient(currentcolor 0 0) 0 calc(100% - 0.3em) / 0 2px no-repeat;
+      transition:
+        color var(--chic-duration) var(--chic-ease),
+        background-size var(--chic-duration) var(--chic-ease);
+    }
+
+    :where(header nav, footer nav)
+      :where(a:not([aria-current="page"])):where(:hover, :focus-visible) {
+      background-size: 100% 2px;
+    }
+
+    /* A header or footer link that is spying on its section keeps the core underline. */
+    :where(header nav, footer nav) :where(a:target-current) {
+      background-size: 0 2px;
     }
 
     /* Native disclosures ease open where ::details-content is supported. */
@@ -131,8 +206,26 @@
       }
     }
 
-    :where(.carousel) {
-      scroll-behavior: smooth;
+    /*
+     * Choosing a theme cross-fades the page instead of flashing. Only surfaces
+     * and borders transition on every element; text color follows from the
+     * root, because transitioning an inherited property on each element lags.
+     */
+    :root:has([data-theme-picker]:is(:focus, :focus-within)) {
+      transition:
+        color calc(var(--chic-duration) * 2) var(--chic-ease),
+        background-color calc(var(--chic-duration) * 2) var(--chic-ease);
+    }
+
+    :root:has([data-theme-picker]:is(:focus, :focus-within)) :where(body, body *) {
+      transition:
+        background-color calc(var(--chic-duration) * 2) var(--chic-ease),
+        border-color calc(var(--chic-duration) * 2) var(--chic-ease);
+    }
+
+    /* A followed in-page link briefly marks where it landed. */
+    :where(:target:not(html, body, main, article, section, dialog, [popover])) {
+      animation: chic-flash 1.5s var(--chic-ease) 0.2s backwards;
     }
 
     /* The static busy ring from styles.css spins. */
@@ -140,42 +233,144 @@
       animation: chic-spin 0.75s linear infinite;
     }
 
-    /* Same-origin page navigations cross-fade where supported. */
+    /* Carousel slides settle into place and recede as they leave. */
+    :where(.carousel) {
+      scroll-behavior: smooth;
+    }
+
+    @supports (animation-timeline: view()) {
+      :where(.carousel > *) {
+        animation-name: chic-pass;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view(inline);
+      }
+    }
+
+    /* 2. Page changes ------------------------------------------------------ */
+
+    /*
+     * Same-origin navigations keep the site header in place while the content
+     * changes under it. To carry one element across (a post title from the
+     * index to the post), give both the same view-transition-name.
+     */
     @view-transition {
       navigation: auto;
     }
 
+    :where(body > header) {
+      view-transition-name: chic-header;
+    }
+
+    :where(body > main) {
+      view-transition-name: chic-main;
+    }
+
     ::view-transition-group(*) {
-      animation-duration: calc(var(--chic-duration) * 1.5);
+      animation-duration: calc(var(--chic-duration) * 2);
       animation-timing-function: var(--chic-ease);
     }
 
-    /* Entrance utilities. Stagger with style="--chic-delay: 0.1s". */
-    .fade-in {
-      animation: chic-fade-in calc(var(--chic-duration) * 2) var(--chic-ease) var(--chic-delay, 0s)
+    ::view-transition-old(chic-main) {
+      animation: chic-fade-out var(--chic-duration) var(--chic-ease) both;
+    }
+
+    ::view-transition-new(chic-main) {
+      animation: chic-slide-up calc(var(--chic-duration) * 2) var(--chic-ease) var(--chic-duration)
         both;
     }
 
-    .slide-up {
-      animation: chic-slide-up calc(var(--chic-duration) * 2) var(--chic-ease) var(--chic-delay, 0s)
-        both;
+    /* 3. Scroll-driven ----------------------------------------------------- */
+
+    /*
+     * Scroll-driven animations are written as longhands, never with the
+     * animation shorthand: some CSS minifiers fold animation-timeline into the
+     * shorthand, which browsers then reject.
+     */
+
+    @supports (animation-timeline: scroll()) {
+      /* <body class="reading-progress">: a bar across the top fills as the page is read. */
+      .reading-progress::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 20;
+        block-size: 3px;
+        background: var(--chic-accent);
+        transform-origin: 0 0;
+        animation-name: chic-grow-inline;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root block);
+      }
+
+      .reading-progress:dir(rtl)::before {
+        transform-origin: 100% 0;
+      }
+
+      /* <header class="sticky">: a rule appears under it once the page scrolls. */
+      :where(body > header.sticky) {
+        border-block-end: 1px solid transparent;
+        animation-name: chic-rule-in;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-range: 0 4rem;
+        animation-timeline: scroll(root block);
+      }
     }
 
-    .scale-in {
-      animation: chic-scale-in calc(var(--chic-duration) * 2) var(--chic-ease) var(--chic-delay, 0s)
-        both;
-    }
-
-    /* Reveal as the element scrolls into view, where scroll timelines exist. */
     @supports (animation-timeline: view()) {
+      /* Rises into place as it scrolls into view. */
       .reveal {
-        animation: chic-slide-up linear both;
-        animation-range: entry 0% cover 25%;
+        animation-name: chic-slide-up;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-range: entry 0% entry 60%;
+        animation-timeline: view();
+      }
+
+      /* An image that drifts inside its frame as it crosses the screen. */
+      :where(figure, .card, a, picture):has(> .parallax) {
+        overflow: clip;
+      }
+
+      .parallax {
+        scale: 1.14;
+        animation-name: chic-drift;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: view();
       }
     }
 
-    /* Hover utilities (Tachyons .dim, .grow, and .shadow-hover). */
+    /* 4. Entrances --------------------------------------------------------- */
+
+    /* Delay any of these with style="--chic-delay: 0.1s". */
+    .fade-in {
+      animation: chic-fade-in calc(var(--chic-duration) * 3) var(--chic-ease) var(--chic-delay, 0s)
+        both;
+    }
+
+    .slide-up,
+    .stagger > * {
+      animation: chic-slide-up calc(var(--chic-duration) * 3) var(--chic-ease) var(--chic-delay, 0s)
+        both;
+    }
+
+    .scale-in {
+      animation: chic-scale-in calc(var(--chic-duration) * 3) var(--chic-ease) var(--chic-delay, 0s)
+        both;
+    }
+
+    /* Children enter one after another; without sibling-index() they enter together. */
+    @supports (order: sibling-index()) {
+      .stagger > * {
+        animation-delay: calc(var(--chic-delay, 0s) + (sibling-index() - 1) * 80ms);
+      }
+    }
+
+    /* 5. Hover (Tachyons .dim and .grow, plus .lift for cards) ------------- */
+
     .dim:hover,
     .dim:focus-visible {
       opacity: 0.75;
@@ -189,7 +384,8 @@
     .lift:hover,
     .lift:focus-within {
       translate: 0 -0.25rem;
-      box-shadow: 0 0.5rem 1.5rem light-dark(#0002, #0008);
+      border-color: var(--chic-control);
+      box-shadow: var(--chic-shadow);
     }
   }
 }
