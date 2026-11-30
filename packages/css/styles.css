@@ -47,8 +47,12 @@
   /*
    * The single configuration root. Every color, size, and font below derives
    * from these values. The SCSS, Less, and Stylus packages emit this same list.
+   * Override any of them in your own (unlayered) CSS, on :root or on one element.
+   * The derived tokens in the next rule (--chic-accent, --chic-border,
+   * --chic-shadow, ...) can be overridden the same way for finer control.
    */
   :root {
+    /* Color: two page palettes and three signal colors; the rest is derived. */
     --chic-color-scheme: light dark;
     --chic-primary: #127c4a;
     --chic-background: #fff;
@@ -57,6 +61,8 @@
     --chic-text-dark: #e8e8ea;
     --chic-error: #c53030;
     --chic-success: #2b7a3b;
+
+    /* Type */
     --chic-font-sans:
       system-ui, -apple-system, "Segoe UI", roboto, ubuntu, cantarell, "Noto Sans",
       "Helvetica Neue", sans-serif;
@@ -69,11 +75,30 @@
     --chic-font-print: var(--chic-font-serif);
     --chic-font-size: 100%;
     --chic-line-height: 1.6;
+    --chic-heading-size: 2em;
+    --chic-heading-weight: 500;
+    --chic-heading-line-height: 1.25;
+
+    /* Space and shape: one spacing unit scales every margin, padding, and gap. */
     --chic-space: 1rem;
     --chic-radius: 0.25rem;
+    --chic-border-width: 1px;
+    --chic-control-height: 2.75rem;
+
+    /* Layout */
     --chic-width: 72rem;
     --chic-measure: 42rem;
     --chic-gutter: clamp(1rem, 4vw, 2rem);
+    --chic-section-space: calc(var(--chic-space) * 4);
+
+    /* Components: also settable on one element to change just that instance. */
+    --chic-grid-min: 16rem;
+    --chic-grid-columns: 3;
+    --chic-gallery-min: 12rem;
+    --chic-card-padding: calc(var(--chic-space) * 1.25);
+    --chic-avatar-size: 4rem;
+
+    /* Motion (used by motion.css) */
     --chic-duration: 0.2s;
     --chic-ease: cubic-bezier(0.25, 0, 0.3, 1);
 
@@ -240,7 +265,7 @@
     justify-content: space-between;
     gap: var(--chic-space-2) var(--chic-space-4);
     padding-block: var(--chic-space-3);
-    border-block-end: 1px solid var(--chic-border);
+    border-block-end: var(--chic-border-width) solid var(--chic-border);
   }
 
   /* The first link in the site header is the brand. */
@@ -257,7 +282,7 @@
 
   :where(body > footer) {
     padding-block: var(--chic-space-4);
-    border-block-start: 1px solid var(--chic-border);
+    border-block-start: var(--chic-border-width) solid var(--chic-border);
     color: var(--chic-muted);
     font-size: 0.875em;
   }
@@ -266,33 +291,36 @@
     margin-block-end: 0;
   }
 
-  /* Typography */
+  /*
+   * Typography. --chic-heading-size is the h1; h2 to h5 step down evenly from
+   * it to the body size, which h6 keeps.
+   */
   :where(h1, h2, h3, h4, h5, h6) {
     margin-block: 0 0.5em;
     font-family: var(--chic-font-heading);
-    font-weight: 500;
-    line-height: 1.25;
+    font-weight: var(--chic-heading-weight);
+    line-height: var(--chic-heading-line-height);
     text-wrap: balance;
   }
 
   :where(h1) {
-    font-size: 2em;
+    font-size: var(--chic-heading-size);
   }
 
   :where(h2) {
-    font-size: 1.75em;
+    font-size: calc(1em + (var(--chic-heading-size) - 1em) * 0.75);
   }
 
   :where(h3) {
-    font-size: 1.5em;
+    font-size: calc(1em + (var(--chic-heading-size) - 1em) * 0.5);
   }
 
   :where(h4) {
-    font-size: 1.25em;
+    font-size: calc(1em + (var(--chic-heading-size) - 1em) * 0.25);
   }
 
   :where(h5) {
-    font-size: 1.125em;
+    font-size: calc(1em + (var(--chic-heading-size) - 1em) * 0.125);
   }
 
   :where(h6) {
@@ -422,7 +450,7 @@
   :where(hr) {
     margin-block: var(--chic-space-4);
     border: 0;
-    border-block-start: 1px solid var(--chic-border);
+    border-block-start: var(--chic-border-width) solid var(--chic-border);
   }
 
   :where(blockquote) {
@@ -471,7 +499,7 @@
   :where(article > footer) {
     margin-block-start: var(--chic-space-4);
     padding-block-start: var(--chic-space-3);
-    border-block-start: 1px solid var(--chic-border);
+    border-block-start: var(--chic-border-width) solid var(--chic-border);
     color: var(--chic-muted);
     font-size: 0.875em;
   }
@@ -479,14 +507,14 @@
   :where(main > article + article) {
     margin-block-start: var(--chic-space-4);
     padding-block-start: var(--chic-space-4);
-    border-block-start: 1px solid var(--chic-border);
+    border-block-start: var(--chic-border-width) solid var(--chic-border);
   }
 
   /* Footnotes from Markdown renderers and DPUB-ARIA endnotes. */
   :where([role="doc-endnotes"], section[data-footnotes], section.footnotes) {
     margin-block-start: var(--chic-space-5);
     padding-block-start: var(--chic-space-3);
-    border-block-start: 1px solid var(--chic-border);
+    border-block-start: var(--chic-border-width) solid var(--chic-border);
     font-size: 0.875em;
   }
 
@@ -517,7 +545,7 @@
   }
 
   :where(kbd) {
-    border: 1px solid var(--chic-control);
+    border: var(--chic-border-width) solid var(--chic-control);
     border-block-end-width: 2px;
   }
 
@@ -615,10 +643,10 @@
     display: block;
     inline-size: 100%;
     min-inline-size: 0;
-    min-block-size: 2.75rem;
+    min-block-size: var(--chic-control-height);
     margin-block-end: var(--chic-space-3);
     padding: var(--chic-space-2) 0.75em;
-    border: 1px solid var(--chic-control);
+    border: var(--chic-border-width) solid var(--chic-control);
     border-radius: var(--chic-radius);
     background-color: var(--chic-surface);
   }
@@ -672,7 +700,7 @@
     min-inline-size: 0;
     margin-inline: 0;
     padding: var(--chic-space-3);
-    border: 1px solid var(--chic-border);
+    border: var(--chic-border-width) solid var(--chic-border);
     border-radius: var(--chic-radius);
   }
 
@@ -720,9 +748,9 @@
     align-items: center;
     justify-content: center;
     gap: var(--chic-space-2);
-    min-block-size: 2.75rem;
+    min-block-size: var(--chic-control-height);
     padding: var(--chic-space-2) 1.25em;
-    border: 1px solid transparent;
+    border: var(--chic-border-width) solid transparent;
     border-radius: var(--chic-radius);
     background-color: var(--chic-neutral);
     color: var(--chic-fg);
@@ -809,7 +837,7 @@
   }
 
   :where([role="group"], [role="search"]) > :where(* + *) {
-    margin-inline-start: -1px;
+    margin-inline-start: calc(var(--chic-border-width) * -1);
   }
 
   :where([role="group"], [role="search"]) > :where(:first-child) {
@@ -829,11 +857,11 @@
 
   /* Disclosure */
   :where(details) {
-    border-block-end: 1px solid var(--chic-border);
+    border-block-end: var(--chic-border-width) solid var(--chic-border);
   }
 
   :where(details:first-child, :not(details) + details) {
-    border-block-start: 1px solid var(--chic-border);
+    border-block-start: var(--chic-border-width) solid var(--chic-border);
   }
 
   :where(details:has(+ details)) {
@@ -860,7 +888,7 @@
    */
   :where([popover]) {
     padding: var(--chic-space-3);
-    border: 1px solid var(--chic-border);
+    border: var(--chic-border-width) solid var(--chic-border);
     border-radius: var(--chic-radius);
     background: var(--chic-surface);
     color: var(--chic-fg);
@@ -889,7 +917,7 @@
     inline-size: min(100% - 2 * var(--chic-gutter), 40rem);
     max-block-size: calc(100% - 2 * var(--chic-gutter));
     padding: var(--chic-space-4);
-    border: 1px solid var(--chic-border);
+    border: var(--chic-border-width) solid var(--chic-border);
     border-radius: calc(var(--chic-radius) * 2);
     background: var(--chic-surface);
     color: var(--chic-fg);
@@ -919,7 +947,7 @@
 
   :where(th, td) {
     padding: 0.75em 0.5em;
-    border-block-end: 1px solid var(--chic-border);
+    border-block-end: var(--chic-border-width) solid var(--chic-border);
     text-align: start;
     vertical-align: top;
   }
@@ -986,6 +1014,126 @@
     border-inline-end-color: transparent;
     border-radius: 50%;
     vertical-align: -0.15em;
+  }
+
+  /*
+   * Page structure. These follow the generic element rules above so they win
+   * within the layer. Each has a class for markup that cannot follow the
+   * structure: .hero, .timeline, .gallery, and .pagination.
+   */
+
+  /* Top-level sections of a page are set apart. */
+  :where(main > section:not(:first-child)) {
+    margin-block-start: var(--chic-section-space);
+  }
+
+  /* A header directly in main introduces the page: a large title and a lead. */
+  :where(main > header, .hero) {
+    padding-block: var(--chic-space-4);
+  }
+
+  :where(main > header, .hero) :where(h1) {
+    font-size: clamp(var(--chic-heading-size), 1em + 4vw, calc(var(--chic-heading-size) * 1.5));
+  }
+
+  :where(main > header, .hero) :where(h1 + p) {
+    max-inline-size: var(--chic-measure);
+    color: var(--chic-muted);
+    font-size: 1.25em;
+  }
+
+  :where(main > header, .hero) > :where(:last-child) {
+    margin-block-end: 0;
+  }
+
+  /* Centered with the tc utility, the lead stays centered too. */
+  :where(main > header, .hero):where(.tc) :where(h1 + p) {
+    margin-inline: auto;
+  }
+
+  /* An ordered list whose items each start with a time is a timeline. */
+  :where(ol:has(> li > time:first-child), .timeline) {
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  :where(ol:has(> li > time:first-child), .timeline) > :where(li) {
+    position: relative;
+    margin-block: 0;
+    margin-inline-start: 0.375rem;
+    padding-block-end: var(--chic-space-4);
+    padding-inline-start: var(--chic-space-4);
+    border-inline-start: 2px solid var(--chic-border);
+  }
+
+  :where(ol:has(> li > time:first-child), .timeline) > :where(li:last-child) {
+    padding-block-end: 0;
+  }
+
+  :where(ol:has(> li > time:first-child), .timeline) > :where(li)::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.4em;
+    inset-inline-start: calc(-0.375rem - 1px);
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border-radius: 50%;
+    background: var(--chic-accent);
+    box-shadow: 0 0 0 3px var(--chic-bg);
+  }
+
+  :where(ol:has(> li > time:first-child), .timeline) > :where(li) > :where(time:first-child) {
+    display: block;
+    color: var(--chic-muted);
+    font-size: 0.875em;
+  }
+
+  :where(ol:has(> li > time:first-child), .timeline) > :where(li) > :where(h2, h3, h4, h5, h6) {
+    margin-block: 0 var(--chic-space-1);
+    font-size: 1.125em;
+  }
+
+  :where(ol:has(> li > time:first-child), .timeline) > :where(li) > :where(:last-child) {
+    margin-block-end: 0;
+  }
+
+  /* A figure that holds a blockquote is an attributed quote or testimonial. */
+  :where(figure:has(> blockquote) > blockquote) {
+    margin-block-end: 0;
+  }
+
+  :where(figure:has(> blockquote) > figcaption)::before {
+    content: "— ";
+  }
+
+  /* A figure that holds several images is a gallery of evenly cropped tiles. */
+  :where(figure:has(> :is(img, picture, video) ~ :is(img, picture, video)), .gallery) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--chic-gallery-min)), 1fr));
+    gap: var(--chic-space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(figure:has(> :is(img, picture, video) ~ :is(img, picture, video)), .gallery)
+    > :where(:not(figcaption)) {
+    margin: 0;
+  }
+
+  :where(figure:has(> :is(img, picture, video) ~ :is(img, picture, video)), .gallery)
+    :where(img, video) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: var(--chic-radius);
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  :where(figure:has(> :is(img, picture, video) ~ :is(img, picture, video)), .gallery)
+    > :where(figcaption) {
+    grid-column: 1 / -1;
+    margin-block-start: 0;
   }
 
   /*
@@ -1116,6 +1264,81 @@
     text-decoration: none;
   }
 
+  /*
+   * Pagination: nav[aria-label="Pagination"] holding previous and next links
+   * (rel="prev" and rel="next"), a list of page links, or both.
+   */
+  :where(nav[aria-label~="pagination" i], .pagination),
+  :where(nav[aria-label~="pagination" i], .pagination) :where(ul, ol) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--chic-space-2);
+  }
+
+  :where(nav[aria-label~="pagination" i], .pagination) {
+    margin-block: var(--chic-space-4) var(--chic-space-3);
+  }
+
+  :where(nav[aria-label~="pagination" i], .pagination) :where(ul, ol) {
+    flex: 1;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(nav[aria-label~="pagination" i], .pagination) :where(li) {
+    margin: 0;
+  }
+
+  :where(nav[aria-label~="pagination" i], .pagination) :where(a, [aria-current]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--chic-space-2);
+    min-inline-size: var(--chic-control-height);
+    min-block-size: var(--chic-control-height);
+    padding: var(--chic-space-1) var(--chic-space-3);
+    border: var(--chic-border-width) solid var(--chic-border);
+    border-radius: var(--chic-radius);
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  :where(nav[aria-label~="pagination" i], .pagination) :where(a:hover) {
+    border-color: var(--chic-accent);
+    color: var(--chic-accent);
+  }
+
+  :where(nav[aria-label~="pagination" i], .pagination) :where([aria-current="page"]) {
+    border-color: var(--chic-accent);
+    background: var(--chic-accent);
+    color: var(--chic-on-accent);
+  }
+
+  /* A next link without a previous one still sits at the end. */
+  :where(nav[aria-label~="pagination" i], .pagination) > :where(a[rel~="next"]) {
+    margin-inline-start: auto;
+  }
+
+  :where(nav[aria-label~="pagination" i], .pagination) :where(a[rel~="prev"])::before {
+    content: "←" / "";
+  }
+
+  :where(nav[aria-label~="pagination" i], .pagination) :where(a[rel~="next"])::after {
+    content: "→" / "";
+  }
+
+  :where(nav[aria-label~="pagination" i], .pagination) :where(a[rel~="prev"]:dir(rtl))::before {
+    content: "→" / "";
+  }
+
+  :where(nav[aria-label~="pagination" i], .pagination) :where(a[rel~="next"]:dir(rtl))::after {
+    content: "←" / "";
+  }
+
   /* Controls in the site header (search, theme picker) stay compact. This rule
    * follows the form rules above so it wins within the layer. */
   :where(body > header) :where(input, select, button, .button) {
@@ -1145,13 +1368,17 @@
   }
 }
 
-/* 3. Opt-in components ------------------------------------------------------ */
+/* 3. Components ------------------------------------------------------------
+ * Structure first: a top-level section that holds several articles is a grid of
+ * cards, and a rel="tag" link is a tag. The classes (.grid, .card, .tag, ...)
+ * give the same look to markup that does not follow the structure.
+ */
 
 @layer chic.components {
   /* Responsive columns: set --chic-grid-min on the element to change the breakpoint. */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--chic-grid-min, 16rem)), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--chic-grid-min)), 1fr));
     gap: var(--chic-space-4);
     margin-block-end: var(--chic-space-3);
   }
@@ -1159,6 +1386,48 @@
   .grid > * {
     min-inline-size: 0;
     margin-block: 0;
+  }
+
+  /*
+   * The section itself is the grid; its heading and other content span every
+   * column. At most --chic-grid-columns columns, so rows fill evenly; two or
+   * four articles pair up.
+   */
+  :where(main > section:has(> article ~ article)) {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        min(
+          100%,
+          max(
+            var(--chic-grid-min),
+            (100% - (var(--chic-grid-columns) - 1) * var(--chic-space-4)) / var(--chic-grid-columns)
+          )
+        ),
+        1fr
+      )
+    );
+    gap: var(--chic-space-4);
+  }
+
+  :where(
+    main > section:has(> article:first-of-type:is(:nth-last-of-type(2), :nth-last-of-type(4)))
+  ) {
+    --chic-grid-columns: 2;
+  }
+
+  :where(main > section:has(> article ~ article)) > :where(*) {
+    min-inline-size: 0;
+    margin-block: 0;
+  }
+
+  :where(main > section:has(> article ~ article)) > :where(:not(article)) {
+    grid-column: 1 / -1;
+  }
+
+  :where(main > section:has(> article ~ article)) > :where(:not(article):has(+ article)) {
+    margin-block-end: calc(var(--chic-space-3) - var(--chic-space-4));
   }
 
   /* A wrapping row: button groups, tag lists, icon links. */
@@ -1175,22 +1444,27 @@
     margin: 0;
   }
 
+  :where(main > section:has(> article ~ article) > article),
   .card {
-    --chic-card-padding: calc(var(--chic-space-3) * 1.25);
-
-    margin-block-end: var(--chic-space-3);
     padding: var(--chic-card-padding);
-    border: 1px solid light-dark(transparent, var(--chic-border));
+    border: var(--chic-border-width) solid light-dark(transparent, var(--chic-border));
     border-radius: var(--chic-radius);
     background: var(--chic-surface);
     box-shadow: var(--chic-shadow);
   }
 
+  .card {
+    margin-block-end: var(--chic-space-3);
+  }
+
+  :where(main > section:has(> article ~ article) > article) > :last-child,
   .card > :last-child {
     margin-block-end: 0;
   }
 
   /* Leading media in a card runs to its edges. */
+  :where(main > section:has(> article ~ article) > article)
+    > :is(img, video, picture, iframe):first-child,
   .card > :is(img, video, picture, iframe):first-child {
     display: block;
     inline-size: calc(100% + 2 * var(--chic-card-padding));
@@ -1201,20 +1475,24 @@
     border-start-end-radius: var(--chic-radius);
   }
 
+  :where(main > section:has(> article ~ article) > article) > header,
   .card > header {
     margin-block-end: var(--chic-space-3);
   }
 
+  :where(main > section:has(> article ~ article) > article) > footer,
   .card > footer {
     margin-block-start: var(--chic-space-3);
     padding-block-start: var(--chic-space-3);
-    border-block-start: 1px solid var(--chic-border);
+    border-block-start: var(--chic-border-width) solid var(--chic-border);
   }
 
+  /* Tags: a rel="tag" link names a topic of the page; .tag labels anything else. */
+  :where(a[rel~="tag"]),
   .tag {
     display: inline-block;
     padding: 0.35em 0.6em;
-    border: 1px solid var(--chic-border);
+    border: var(--chic-border-width) solid var(--chic-border);
     border-radius: var(--chic-radius);
     color: var(--chic-muted);
     font-size: 0.75em;
@@ -1227,9 +1505,41 @@
     white-space: nowrap;
   }
 
+  :where(a[rel~="tag"]):hover,
   a.tag:hover {
     border-color: var(--chic-accent);
     color: var(--chic-accent);
+  }
+
+  /* A round, cropped image; --chic-avatar-size sets its size. */
+  .avatar {
+    flex: none;
+    inline-size: var(--chic-avatar-size);
+    block-size: var(--chic-avatar-size);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  /* Media object: an image or avatar beside text; the text wraps below when narrow. */
+  .media {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--chic-space-3) var(--chic-space-4);
+    margin-block-end: var(--chic-space-3);
+  }
+
+  .media > :first-child {
+    flex: none;
+  }
+
+  .media > :last-child {
+    flex: 1 1 16rem;
+    min-inline-size: 0;
+  }
+
+  .media > :last-child > :last-child {
+    margin-block-end: 0;
   }
 
   table.striped tbody tr:nth-child(even) {
@@ -1275,7 +1585,7 @@
     content: "" / "Slide " counter(chic-slide);
     inline-size: 0.75rem;
     block-size: 0.75rem;
-    border: 1px solid var(--chic-control);
+    border: var(--chic-border-width) solid var(--chic-control);
     border-radius: 50%;
   }
 
@@ -1923,15 +2233,15 @@
 
 /* Borders and shadows */
 .ba {
-  border: 1px solid var(--chic-border);
+  border: var(--chic-border-width) solid var(--chic-border);
 }
 
 .bt {
-  border-block-start: 1px solid var(--chic-border);
+  border-block-start: var(--chic-border-width) solid var(--chic-border);
 }
 
 .bb {
-  border-block-end: 1px solid var(--chic-border);
+  border-block-end: var(--chic-border-width) solid var(--chic-border);
 }
 
 .bn {

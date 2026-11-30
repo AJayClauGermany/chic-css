@@ -72,6 +72,22 @@ Keep these as optional reading, each for one distinct lesson. All are below the 
 
 Sakura and Picnic occur in both discovery lists; Tacit is in troxler's Class-less and gabrielizalo's Lightweight sections. Almond adds a useful lead from the latter's Lightweight list. Simple.css was just above this pass's screen at 5,014 stars and overlaps these semantic-baseline lessons, so the shortlist stops here rather than growing another catalog. Older references can still teach useful CSS; none is being selected as a maintained runtime dependency.
 
+## Structure-Driven Component References
+
+Checked **2026-11-30 (UTC)** for the portfolio and blog components (page introduction, card collections, timeline, gallery, pagination, tags, avatar, media object). Both licenses were read from the repositories' `LICENSE` files at the pinned revisions. Chic follows their ideas without copying code.
+
+| Reference | Code License | Borrow / Avoid |
+| --- | --- | --- |
+| [missing.css][missing] at `b74e1c0` | [BSD-2-Clause][missing-license] | Styling keyed on structure and real ARIA (`:has()` containers, `aria-current`, roles) with a class as the alternative. Avoid its ARIA widget roles (`tablist`, `menu`, `listbox`), which need scripted keyboard behavior Chic does not ship. |
+| [Spectre][spectre] at `8847251` | [MIT][spectre-license] | Coverage checklist for portfolio pieces: timeline, avatar, hero, tiles, pagination, chips. Its timeline needs four classes per item; Chic derives the same line-and-marker look from `ol > li > time`. |
+
+The structures themselves come from HTML rather than a framework: `figure > blockquote + figcaption` for attributed quotes, `rel="tag"`, `rel="prev"`/`rel="next"`, `aria-current="page"`, and `nav` landmarks named by `aria-label`.
+
+[missing]: https://github.com/bigskysoftware/missing
+[missing-license]: https://github.com/bigskysoftware/missing/blob/b74e1c0da398b2a1ae8a91253cd45337dac12559/LICENSE
+[spectre]: https://github.com/picturepan2/spectre
+[spectre-license]: https://github.com/picturepan2/spectre/blob/8847251d71b4dac27e8407cbdb71ae89ce156a43/LICENSE
+
 ## Print References
 
 Checked **2026-11-29 (UTC)** for the optional print module. Both licenses were read from the repositories' `LICENSE` files. `print.css` follows their ideas without copying code.

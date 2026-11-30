@@ -1,0 +1,25 @@
+// Helpers for your own Sass. They read and write the same --chic-* custom properties as
+// the core, so they follow runtime themes (dark mode, data-theme) like everything else.
+@use "sass:meta";
+
+// A token as a CSS value: color: chic.token(accent) -> color: var(--chic-accent).
+@function token($name, $fallback: null) {
+  @if $fallback {
+    @return var(--chic-#{$name}, #{$fallback});
+  }
+
+  @return var(--chic-#{$name});
+}
+
+// The spacing scale, steps 1 to 5: padding: chic.space(4) -> var(--chic-space-4).
+@function space($step) {
+  @return var(--chic-space-#{$step});
+}
+
+// Settings for one subtree. Put data-theme on the element so derived tokens follow:
+//   [data-theme="brand"] { @include chic.theme((primary: #b4005a, radius: 1rem)); }
+@mixin theme($settings) {
+  @each $name, $value in $settings {
+    --chic-#{$name}: #{meta.inspect($value)};
+  }
+}

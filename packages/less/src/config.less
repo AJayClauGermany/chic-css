@@ -1,39 +1,74 @@
-// Edit this file to configure the Less build. Use ~"..." to preserve CSS expressions.
-// Every color, size, and font in the core derives from these settings.
-@tokens: {
-  color-scheme: light dark;
-  primary: #127c4a;
-  // Optional: the primary color on dark backgrounds (default: primary, lightened).
-  // primary-dark: #69c133;
-  background: #fff;
-  background-dark: #18191c;
-  text: #333;
-  text-dark: #e8e8ea;
-  error: #c53030;
-  success: #2b7a3b;
-  font-sans:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    roboto,
-    ubuntu,
-    cantarell,
-    "Noto Sans",
-    "Helvetica Neue",
-    sans-serif;
-  font-serif: charter, "Bitstream Charter", "Sitka Text", cambria, georgia, serif;
-  font-mono:
-    ui-monospace, "SFMono-Regular", "SF Mono", menlo, monaco, consolas, "Liberation Mono", monospace;
-  font-body: var(--chic-font-sans);
-  font-heading: var(--chic-font-body);
-  font-print: var(--chic-font-serif);
-  font-size: 100%;
-  line-height: 1.6;
-  space: 1rem;
-  radius: 0.25rem;
-  width: 72rem;
-  measure: 42rem;
-  gutter: ~"clamp(1rem, 4vw, 2rem)";
-  duration: 0.2s;
-  ease: cubic-bezier(0.25, 0, 0.3, 1);
-};
+// Chic CSS settings as Less variables. Override them after importing the build:
+//
+//   @import "@chic-css/less/src/styles.less";
+//   @chic-primary: #b4005a;
+//   @chic-radius: 0.5rem;
+//
+// or edit the defaults below. Each one becomes a --chic-* custom property on :root, so
+// every color, size, and font in the core derives from them. Use ~"..." to preserve CSS
+// expressions Less would otherwise evaluate.
+
+// Color: two page palettes and three signal colors; the rest is derived.
+@chic-color-scheme: light dark;
+@chic-primary: #127c4a;
+// Optional: the primary color on dark backgrounds (false: primary, lightened).
+@chic-primary-dark: false;
+@chic-background: #fff;
+@chic-background-dark: #18191c;
+@chic-text: #333;
+@chic-text-dark: #e8e8ea;
+@chic-error: #c53030;
+@chic-success: #2b7a3b;
+
+// Type
+@chic-font-sans:
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  roboto,
+  ubuntu,
+  cantarell,
+  "Noto Sans",
+  "Helvetica Neue",
+  sans-serif;
+@chic-font-serif: charter, "Bitstream Charter", "Sitka Text", cambria, georgia, serif;
+@chic-font-mono: ui-monospace, "SFMono-Regular", "SF Mono", menlo, monaco, consolas,
+  "Liberation Mono", monospace;
+@chic-font-body: var(--chic-font-sans);
+@chic-font-heading: var(--chic-font-body);
+@chic-font-print: var(--chic-font-serif);
+@chic-font-size: 100%;
+@chic-line-height: 1.6;
+@chic-heading-size: 2em;
+@chic-heading-weight: 500;
+@chic-heading-line-height: 1.25;
+
+// Space and shape: one spacing unit scales every margin, padding, and gap.
+@chic-space: 1rem;
+@chic-radius: 0.25rem;
+@chic-border-width: 1px;
+@chic-control-height: 2.75rem;
+
+// Layout
+@chic-width: 72rem;
+@chic-measure: 42rem;
+@chic-gutter: ~"clamp(1rem, 4vw, 2rem)";
+@chic-section-space: ~"calc(var(--chic-space) * 4)";
+
+// Components
+@chic-grid-min: 16rem;
+@chic-grid-columns: 3;
+@chic-gallery-min: 12rem;
+@chic-card-padding: ~"calc(var(--chic-space) * 1.25)";
+@chic-avatar-size: 4rem;
+
+// Motion (used by motion.css)
+@chic-duration: 0.2s;
+@chic-ease: cubic-bezier(0.25, 0, 0.3, 1);
+
+// The settings emitted on :root, each read from the @chic-* variable of the same name.
+@chic-settings: color-scheme, primary, background, background-dark, text, text-dark, error, success,
+  font-sans, font-serif, font-mono, font-body, font-heading, font-print, font-size, line-height,
+  heading-size, heading-weight, heading-line-height, space, radius, border-width, control-height,
+  width, measure, gutter, section-space, grid-min, grid-columns, gallery-min, card-padding,
+  avatar-size, duration, ease;

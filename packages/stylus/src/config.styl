@@ -1,6 +1,15 @@
-// Edit this file to configure the Stylus build. unquote preserves native CSS expressions.
-// Every color, size, and font in the core derives from these settings.
-tokens = {
+// Chic CSS settings for Stylus. Override one by defining a chic-<name> variable before
+// requiring the build:
+//
+//   chic-primary = #b4005a
+//   chic-radius = 0.5rem
+//   @require '@chic-css/stylus/src/styles'
+//
+// or edit the defaults below. Each one becomes a --chic-* custom property on :root, so
+// every color, size, and font in the core derives from them. unquote preserves native
+// CSS expressions.
+chic-settings = {
+  // Color: two page palettes and three signal colors; the rest is derived.
   'color-scheme': unquote('light dark'),
   'primary': #127c4a,
   // Optional: the primary color on dark backgrounds (default: primary, lightened).
@@ -11,6 +20,7 @@ tokens = {
   'text-dark': #e8e8ea,
   'error': #c53030,
   'success': #2b7a3b,
+  // Type
   'font-sans': unquote('system-ui, -apple-system, "Segoe UI", roboto, ubuntu, cantarell, "Noto Sans", "Helvetica Neue", sans-serif'),
   'font-serif': unquote('charter, "Bitstream Charter", "Sitka Text", cambria, georgia, serif'),
   'font-mono': unquote('ui-monospace, "SFMono-Regular", "SF Mono", menlo, monaco, consolas, "Liberation Mono", monospace'),
@@ -19,11 +29,26 @@ tokens = {
   'font-print': unquote('var(--chic-font-serif)'),
   'font-size': 100%,
   'line-height': 1.6,
+  'heading-size': 2em,
+  'heading-weight': 500,
+  'heading-line-height': 1.25,
+  // Space and shape: one spacing unit scales every margin, padding, and gap.
   'space': 1rem,
   'radius': 0.25rem,
+  'border-width': 1px,
+  'control-height': 2.75rem,
+  // Layout
   'width': 72rem,
   'measure': 42rem,
   'gutter': unquote('clamp(1rem, 4vw, 2rem)'),
+  'section-space': unquote('calc(var(--chic-space) * 4)'),
+  // Components
+  'grid-min': 16rem,
+  'grid-columns': 3,
+  'gallery-min': 12rem,
+  'card-padding': unquote('calc(var(--chic-space) * 1.25)'),
+  'avatar-size': 4rem,
+  // Motion (used by motion.css)
   'duration': 0.2s,
   'ease': unquote('cubic-bezier(0.25, 0, 0.3, 1)')
 }

@@ -1,0 +1,16 @@
+// Helpers for your own Less. They write the same --chic-* custom properties as the core.
+
+// Settings for one subtree. Put data-theme on the element so derived tokens follow:
+//   [data-theme="brand"] {
+//     .chic-theme({ primary: #b4005a; radius: 1rem; });
+//   }
+.chic-theme(@settings) {
+  each(@settings, {
+    --chic-@{key}: @value;
+  });
+}
+
+// Emits a setting only when it has a value (optional settings default to false).
+.chic-optional(@name, @value) when not (@value = false) {
+  --chic-@{name}: @value;
+}

@@ -1,6 +1,12 @@
 @import '../../css/styles.css'
 @require 'config'
+@require 'tools'
+
+// A chic-<name> variable defined before this file is required replaces that default.
+if lookup('chic-primary-dark') != null
+  chic-settings['primary-dark'] = chic-primary-dark
 
 :root
-  for token, setting in tokens
-    {'--chic-' + token} setting
+  for name, value in chic-settings
+    override = lookup('chic-' + name)
+    {'--chic-' + name} override == null ? value : override

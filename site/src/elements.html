@@ -38,18 +38,20 @@
           <li><span aria-current="page">Element reference</span></li>
         </ol>
       </nav>
-      <hgroup>
+      <header>
         <h1>Element reference</h1>
         <p>
           Native elements and states in one place, with no classes and no JavaScript. When a
           stylesheet rule is added or changed, its element should appear here.
         </p>
-      </hgroup>
+      </header>
       <p>
         The page shell above is classless too: a first in-page link is a skip link (press
         <kbd>Tab</kbd>), the first link in <code>body &gt; header</code> is the brand, a header
         <code>nav</code> is a menu, a <code>select[data-theme-picker]</code> switches the color
-        scheme with CSS alone, and <code>nav[aria-label="Breadcrumb"]</code> gets separators.
+        scheme with CSS alone, and <code>nav[aria-label="Breadcrumb"]</code> gets separators. A
+        <code>header</code> directly in <code>main</code> introduces the page with a larger title
+        and lead, and top-level sections are set apart.
       </p>
 
       <details>
@@ -60,6 +62,7 @@
             <li><a href="#headings">Headings</a></li>
             <li><a href="#lists">Lists</a></li>
             <li><a href="#articles">Articles</a></li>
+            <li><a href="#collections">Collections</a></li>
             <li><a href="#blocks">Blocks and media</a></li>
             <li><a href="#tables">Tables</a></li>
             <li><a href="#forms">Forms</a></li>
@@ -122,6 +125,23 @@
           <dd>First description of the second term.</dd>
           <dd>Second description of the second term.</dd>
         </dl>
+        <p>An ordered list whose items each start with a <code>time</code> is a timeline:</p>
+        <ol>
+          <li>
+            <time datetime="2026-11">November 2026</time>
+            <h3>Timeline entry with a heading</h3>
+            <p>A heading and paragraphs are optional; any content can follow the time.</p>
+          </li>
+          <li>
+            <time datetime="2026-06">June 2026</time>
+            An entry can also be plain text after its time.
+          </li>
+          <li>
+            <time datetime="2025">2025</time>
+            <h3>The first entry</h3>
+            <p>The line runs from the newest entry to the oldest.</p>
+          </li>
+        </ol>
       </section>
 
       <section aria-labelledby="articles">
@@ -152,8 +172,51 @@
               </li>
             </ol>
           </section>
-          <footer>An article footer: tags, author, or license.</footer>
+          <footer>
+            An article footer: author, license, or topics, where each
+            <code>rel="tag"</code> link is a tag: <a rel="tag" href="#articles">Semantics</a>
+            <a rel="tag" href="#articles">HTML</a>
+          </footer>
         </article>
+      </section>
+
+      <section aria-labelledby="collections">
+        <h2 id="collections">Collections</h2>
+        <p>
+          A top-level section that holds several articles lays them out as a grid of cards. Leading
+          media runs to the card's edges, and its header and footer are set apart.
+        </p>
+        <article>
+          <img
+            src="./markdown-landscape.svg"
+            alt="A simple landscape with two green hills and an orange sun."
+            width="1200"
+            height="400"
+          />
+          <h3>Card with leading media</h3>
+          <p>Projects, posts, or products: each article is one item of the collection.</p>
+        </article>
+        <article>
+          <header>
+            <h3>Card with a header</h3>
+            <p>Header paragraphs are metadata.</p>
+          </header>
+          <p>The grid fits as many columns as the page allows and stacks on small screens.</p>
+          <footer><a rel="tag" href="#collections">Topic</a></footer>
+        </article>
+        <article>
+          <h3>Plain card</h3>
+          <p>Content after the articles spans the full width again, like the navigation below.</p>
+        </article>
+        <nav aria-label="Pagination">
+          <a href="#collections" rel="prev">Newer</a>
+          <ol>
+            <li><a href="#collections">1</a></li>
+            <li><a href="#collections" aria-current="page">2</a></li>
+            <li><a href="#collections">3</a></li>
+          </ol>
+          <a href="#collections" rel="next">Older</a>
+        </nav>
       </section>
 
       <section aria-labelledby="blocks">
@@ -164,6 +227,12 @@
             <cite>Someone Quotable</cite>
           </footer>
         </blockquote>
+        <figure>
+          <blockquote>
+            <p>A blockquote in a figure is an attributed quote, such as a testimonial.</p>
+          </blockquote>
+          <figcaption>The person quoted, in the figure's caption</figcaption>
+        </figure>
         <hr />
         <figure>
           <img
@@ -179,6 +248,25 @@
   margin-inline: 0;
 }</code></pre>
           <figcaption>A figure caption below a code block.</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="./markdown-landscape.svg"
+            alt="Landscape, first copy."
+            width="1200"
+            height="400"
+          />
+          <img src="./avatar.svg" alt="A placeholder portrait." width="160" height="160" />
+          <img
+            src="./markdown-landscape.svg"
+            alt="Landscape, second copy."
+            width="1200"
+            height="400"
+          />
+          <img src="./avatar.svg" alt="A second placeholder portrait." width="160" height="160" />
+          <figcaption>
+            A figure with several images is a gallery of evenly cropped tiles.
+          </figcaption>
         </figure>
         <figure>
           <video controls width="640" height="360" aria-label="Empty video player"></video>

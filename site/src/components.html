@@ -137,6 +137,85 @@
         </ul>
       </section>
 
+      <section aria-labelledby="structure-classes">
+        <h2 id="structure-classes">Structure, by class</h2>
+        <p>
+          Chic styles page structure first: a <code>header</code> in <code>main</code> is the page
+          introduction, several articles in a top-level section are cards, an ordered list of
+          <code>time</code> entries is a timeline, a figure of images is a gallery, and
+          <code>nav[aria-label="Pagination"]</code> is pagination (all shown on the
+          <a href="./elements.html">elements page</a>). When your markup cannot follow that
+          structure, these classes give the same look: <code>.hero</code>, <code>.grid</code> with
+          <code>.card</code>, <code>.timeline</code>, <code>.gallery</code>,
+          <code>.pagination</code>, and <code>.tag</code>.
+        </p>
+        <div class="hero tc card">
+          <h2>A hero anywhere</h2>
+          <p>
+            <code>.hero</code> on any block gives its first heading and lead the page-intro look.
+          </p>
+          <p class="cluster justify-center">
+            <a class="button primary" href="#structure-classes">Primary action</a>
+            <a class="button outline" href="#structure-classes">Secondary</a>
+          </p>
+        </div>
+        <div class="grid">
+          <div>
+            <h3 class="f4">Media object and avatar</h3>
+            <div class="media">
+              <img src="./avatar.svg" alt="" width="160" height="160" class="avatar" />
+              <p>
+                <code>.media</code> sets an image beside text; <code>.avatar</code> crops it to a
+                circle sized by <code>--chic-avatar-size</code>.
+              </p>
+            </div>
+            <ul class="gallery" aria-label="Linked gallery">
+              <li>
+                <a href="#structure-classes"
+                  ><img
+                    src="./markdown-landscape.svg"
+                    alt="Landscape one."
+                    width="1200"
+                    height="400"
+                /></a>
+              </li>
+              <li>
+                <a href="#structure-classes"
+                  ><img src="./avatar.svg" alt="Placeholder portrait." width="160" height="160"
+                /></a>
+              </li>
+              <li>
+                <a href="#structure-classes"
+                  ><img
+                    src="./markdown-landscape.svg"
+                    alt="Landscape two."
+                    width="1200"
+                    height="400"
+                /></a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="f4">Timeline without times</h3>
+            <ul class="timeline">
+              <li>
+                <h4>Sketch</h4>
+                <p><code>.timeline</code> works on any list, with or without dates.</p>
+              </li>
+              <li>
+                <h4>Prototype</h4>
+                <p>Each item gets a marker on the line.</p>
+              </li>
+              <li><h4>Ship</h4></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pagination" role="group" aria-label="Steps">
+          <a href="#structure-classes" rel="prev">Back</a>
+          <a href="#structure-classes" rel="next">Continue</a>
+        </div>
+      </section>
+
       <section aria-labelledby="tables">
         <h2 id="tables">Striped table</h2>
         <table class="striped">
