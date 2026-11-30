@@ -12,14 +12,14 @@ import { compile as stylus } from "../packages/stylus/build.mjs";
 
 export const packagesRoot = resolve(import.meta.dirname, "../packages");
 export const variants = {
-  scss: { compile: scss, config: "src/_config.scss" },
-  less: { compile: less, config: "src/config.less" },
-  stylus: { compile: stylus, config: "src/config.styl" },
+  scss: { compile: scss },
+  less: { compile: less },
+  stylus: { compile: stylus },
 };
 
 // `root` holds the css/ and <variant>/ package directories (a copy of packages/ in tests).
-export function compileVariant(name, root = packagesRoot) {
-  return variants[name].compile(resolve(root, name));
+export function compileVariant(name, root = packagesRoot, entry = undefined) {
+  return variants[name].compile(resolve(root, name), entry);
 }
 
 function normalizeValue(value) {

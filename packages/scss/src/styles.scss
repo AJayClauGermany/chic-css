@@ -1,11 +1,15 @@
 @use "sass:meta";
+@forward "config";
+@forward "tools";
 @use "config";
 
 // Reuse the native CSS core instead of maintaining a second set of selectors.
 @include meta.load-css("../../css/styles.css");
 
 :root {
-  @each $name, $value in config.$tokens {
-    --chic-#{$name}: #{meta.inspect($value)};
+  @each $name, $value in meta.module-variables("config") {
+    @if $value {
+      --chic-#{$name}: #{meta.inspect($value)};
+    }
   }
 }

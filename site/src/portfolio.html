@@ -24,26 +24,27 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="./blog.html">Writing</a></li>
           <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
       <label><input type="checkbox" data-theme-picker value="toggle" /> Switch theme</label>
     </header>
     <main id="content">
-      <hgroup class="tc mv5 slide-up">
-        <h1 class="f1">Alex Morgan</h1>
-        <p class="measure center">
+      <header class="tc slide-up">
+        <h1>Alex Morgan</h1>
+        <p>
           A software developer making games and interactive tools that help people learn. I care
           about clear explanations, accessible interfaces, and the small details that make software
           feel friendly.
         </p>
-      </hgroup>
-      <p class="cluster justify-center">
-        <a class="button primary" href="#projects">See projects</a>
-        <a class="button outline" href="#contact">Contact me</a>
-      </p>
+        <p class="cluster justify-center">
+          <a class="button primary" href="#projects">See projects</a>
+          <a class="button outline" href="#contact">Contact me</a>
+        </p>
+      </header>
 
-      <section aria-labelledby="skills" class="mt5">
+      <section aria-labelledby="skills">
         <h2 id="skills" class="tc">Skills</h2>
         <ul class="cluster justify-center">
           <li><span class="tag">Rust</span></li>
@@ -57,85 +58,105 @@
         </ul>
       </section>
 
-      <section aria-labelledby="projects" class="mt5">
+      <section aria-labelledby="projects">
         <h2 id="projects">Featured projects</h2>
-        <div class="grid">
-          <article class="card lift reveal">
-            <img
-              src="./markdown-landscape.svg"
-              alt="Screenshot of a hillside level in Eco Defender."
-              width="1200"
-              height="400"
-              class="aspect-16x9"
-            />
-            <h3><a href="./post.html">Eco Defender</a></h3>
-            <p>A tower defense game about protecting a watershed. Winner of a spring game jam.</p>
-            <footer class="cluster">
-              <span class="tag">Unity</span>
-              <span class="tag">C#</span>
-            </footer>
-          </article>
-          <article class="card lift reveal">
-            <img
-              src="./markdown-landscape.svg"
-              alt="The Tech Tree Blog home page."
-              width="1200"
-              height="400"
-              class="aspect-16x9"
-            />
-            <h3><a href="./post.html">Tech Tree Blog</a></h3>
-            <p>An interactive map of how programming concepts build on one another.</p>
-            <footer class="cluster">
-              <span class="tag">Svelte</span>
-              <span class="tag">TypeScript</span>
-            </footer>
-          </article>
-          <article class="card lift reveal">
-            <img
-              src="./markdown-landscape.svg"
-              alt="A terminal showing a speech transcription."
-              width="1200"
-              height="400"
-              class="aspect-16x9"
-            />
-            <h3><a href="./post.html">Speech Notes</a></h3>
-            <p>A desktop app that turns spoken notes into tidy, searchable text.</p>
-            <footer class="cluster">
-              <span class="tag">Rust</span>
-              <span class="tag">Tauri</span>
-            </footer>
-          </article>
-        </div>
+        <article class="lift reveal">
+          <img
+            src="./markdown-landscape.svg"
+            alt="Screenshot of a hillside level in Eco Defender."
+            width="1200"
+            height="400"
+            class="aspect-16x9"
+          />
+          <h3><a href="./post.html">Eco Defender</a></h3>
+          <p>A tower defense game about protecting a watershed. Winner of a spring game jam.</p>
+          <footer class="cluster">
+            <span class="tag">Unity</span>
+            <span class="tag">C#</span>
+          </footer>
+        </article>
+        <article class="lift reveal">
+          <img
+            src="./markdown-landscape.svg"
+            alt="The Tech Tree Blog home page."
+            width="1200"
+            height="400"
+            class="aspect-16x9"
+          />
+          <h3><a href="./post.html">Tech Tree Blog</a></h3>
+          <p>An interactive map of how programming concepts build on one another.</p>
+          <footer class="cluster">
+            <span class="tag">Svelte</span>
+            <span class="tag">TypeScript</span>
+          </footer>
+        </article>
+        <article class="lift reveal">
+          <img
+            src="./markdown-landscape.svg"
+            alt="A terminal showing a speech transcription."
+            width="1200"
+            height="400"
+            class="aspect-16x9"
+          />
+          <h3><a href="./post.html">Speech Notes</a></h3>
+          <p>A desktop app that turns spoken notes into tidy, searchable text.</p>
+          <footer class="cluster">
+            <span class="tag">Rust</span>
+            <span class="tag">Tauri</span>
+          </footer>
+        </article>
         <p class="tr"><a href="./blog.html">All projects and write-ups</a></p>
       </section>
 
-      <section aria-labelledby="about" class="mt5">
+      <section aria-labelledby="about">
         <h2 id="about">About</h2>
-        <div class="flex flex-wrap items-start gap4">
+        <div class="media">
           <img
             src="./avatar.svg"
             alt="Portrait of Alex Morgan."
             width="160"
             height="160"
-            class="w4 h4 br-100 flex-none"
+            class="avatar"
+            style="--chic-avatar-size: 8rem"
           />
-          <div class="flex-auto measure">
+          <div class="measure">
             <p>
               I studied computer science and taught programming to middle and high school students
               before working on developer tools and games. Teaching taught me to explain things
               simply, and that shows in the software I build.
             </p>
-            <dl>
-              <dt>Currently</dt>
-              <dd>Building speech tools and writing about programming languages.</dd>
-              <dt>Previously</dt>
-              <dd>Game developer, programming instructor, and research assistant.</dd>
-            </dl>
+            <figure>
+              <blockquote>
+                <p>Alex explains hard ideas so plainly that you forget they were ever hard.</p>
+              </blockquote>
+              <figcaption>Jordan Lee, lead engineer on Speech Notes</figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="contact" class="mt5 measure center">
+      <section aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <ol>
+          <li>
+            <time datetime="2024">2024 to now</time>
+            <h3>Independent developer</h3>
+            <p>Building speech tools and writing about programming languages.</p>
+          </li>
+          <li>
+            <time datetime="2021">2021 to 2024</time>
+            <h3>Game developer, Riverbend Studio</h3>
+            <p>Shipped two educational games and the tools their designers used every day.</p>
+          </li>
+          <li>
+            <time datetime="2018">2018 to 2021</time>
+            <h3>Programming instructor</h3>
+            <p>Taught Python and web basics to middle and high school students.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="contact" class="measure center">
         <h2 id="contact">Send me a message</h2>
         <!-- Outside a dialog, method="dialog" validates without sending data or navigating. -->
         <form method="dialog">

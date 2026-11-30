@@ -33,14 +33,14 @@
       </select>
     </header>
     <main id="content">
-      <hgroup>
+      <header>
         <h1>Writing</h1>
         <p>Notes on programming languages, games, and teaching.</p>
-      </hgroup>
-      <form role="search" action="./blog.html">
-        <input type="search" name="q" aria-label="Search posts" placeholder="Search posts" />
-        <button type="submit">Search</button>
-      </form>
+        <form role="search" action="./blog.html">
+          <input type="search" name="q" aria-label="Search posts" placeholder="Search posts" />
+          <button type="submit">Search</button>
+        </form>
+      </header>
 
       <article>
         <header>
@@ -52,9 +52,9 @@
           where each language helped, where it fought back, and which mistakes followed me
           everywhere.
         </p>
-        <footer class="cluster">
-          <a class="tag" href="#content">Rust</a>
-          <a class="tag" href="#content">Languages</a>
+        <footer>
+          <a rel="tag" href="#content">Rust</a>
+          <a rel="tag" href="#content">Languages</a>
         </footer>
       </article>
 
@@ -67,9 +67,9 @@
           A scope plan that fits in 48 hours, the one mechanic worth protecting, and why sound was
           the best use of the last six hours.
         </p>
-        <footer class="cluster">
-          <a class="tag" href="#content">Games</a>
-          <a class="tag" href="#content">Unity</a>
+        <footer>
+          <a rel="tag" href="#content">Games</a>
+          <a rel="tag" href="#content">Unity</a>
         </footer>
       </article>
 
@@ -82,14 +82,19 @@
           Students stopped fearing recursion once they could see each call as a smaller copy of the
           same picture. Here is the lesson plan.
         </p>
-        <footer class="cluster">
-          <a class="tag" href="#content">Teaching</a>
+        <footer>
+          <a rel="tag" href="#content">Teaching</a>
         </footer>
       </article>
 
-      <nav aria-label="Pagination" class="flex justify-between mt5">
-        <a href="./blog.html" class="button outline">Newer posts</a>
-        <a href="./blog.html" class="button outline">Older posts</a>
+      <nav aria-label="Pagination">
+        <a href="./blog.html" rel="prev">Newer</a>
+        <ol>
+          <li><a href="./blog.html">1</a></li>
+          <li><a href="./blog.html" aria-current="page">2</a></li>
+          <li><a href="./blog.html">3</a></li>
+        </ol>
+        <a href="./blog.html" rel="next">Older</a>
       </nav>
     </main>
     <footer>

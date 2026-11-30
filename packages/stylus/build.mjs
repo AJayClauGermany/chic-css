@@ -5,8 +5,9 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import stylus from "stylus";
 
-export async function compile(packageDir = import.meta.dirname) {
-  const filename = resolve(packageDir, "src/styles.styl");
+// `entry` may name another file in the package, such as one that configures the build.
+export async function compile(packageDir = import.meta.dirname, entry = "src/styles.styl") {
+  const filename = resolve(packageDir, entry);
   return stylus(await readFile(filename, "utf8"))
     .set("filename", filename)
     .set("include css", true)

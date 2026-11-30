@@ -1,0 +1,13 @@
+// Helpers for your own Stylus. They read and write the same --chic-* custom properties
+// as the core, so they follow runtime themes (dark mode, data-theme) like everything else.
+
+// A token as a CSS value: color chic(accent) -> color: var(--chic-accent).
+chic(name)
+  unquote('var(--chic-' + name + ')')
+
+// Settings for one subtree. Put data-theme on the element so derived tokens follow:
+//   [data-theme="brand"]
+//     chic-theme({ primary: #b4005a, radius: 1rem })
+chic-theme(settings)
+  for name, value in settings
+    {'--chic-' + name} value

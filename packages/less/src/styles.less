@@ -1,8 +1,11 @@
 @import (inline) "../../css/styles.css";
 @import "config.less";
+@import "tools.less";
 
 :root {
-  each(@tokens, {
-    --chic-@{key}: @value;
+  each(@chic-settings, {
+    @setting: ~"chic-@{value}";
+    --chic-@{value}: @@setting;
   });
+  .chic-optional(primary-dark, @chic-primary-dark);
 }

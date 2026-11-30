@@ -1,55 +1,73 @@
-// Edit this file to configure the SCSS build. Values remain native CSS at runtime, and
-// every color, size, and font in the core derives from these settings.
-$tokens: (
-  "color-scheme": light dark,
-  "primary": #127c4a,
-  // Optional: the primary color on dark backgrounds (default: primary, lightened).
-  // "primary-dark": #69c133,
-  "background": #fff,
-  "background-dark": #18191c,
-  "text": #333,
-  "text-dark": #e8e8ea,
-  "error": #c53030,
-  "success": #2b7a3b,
-  "font-sans": (
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    roboto,
-    ubuntu,
-    cantarell,
-    "Noto Sans",
-    "Helvetica Neue",
-    sans-serif,
-  ),
-  "font-serif": (
-    charter,
-    "Bitstream Charter",
-    "Sitka Text",
-    cambria,
-    georgia,
-    serif,
-  ),
-  "font-mono": (
-    ui-monospace,
-    "SFMono-Regular",
-    "SF Mono",
-    menlo,
-    monaco,
-    consolas,
-    "Liberation Mono",
-    monospace,
-  ),
-  "font-body": var(--chic-font-sans),
-  "font-heading": var(--chic-font-body),
-  "font-print": var(--chic-font-serif),
-  "font-size": 100%,
-  "line-height": 1.6,
-  "space": 1rem,
-  "radius": 0.25rem,
-  "width": 72rem,
-  "measure": 42rem,
-  "gutter": clamp(1rem, 4vw, 2rem),
-  "duration": 0.2s,
-  "ease": cubic-bezier(0.25, 0, 0.3, 1),
+// Chic CSS settings as Sass variables. Configure them where you load the module:
+//   @use "@chic-css/scss/src/styles" as chic with ($primary: #b4005a, $radius: 0.5rem);
+// or edit the defaults below. Each one becomes a --chic-* custom property on :root, so
+// values remain native CSS at runtime and every color, size, and font in the core
+// derives from them.
+
+// Color: two page palettes and three signal colors; the rest is derived.
+$color-scheme: light dark !default;
+$primary: #127c4a !default;
+
+// Optional: the primary color on dark backgrounds (default: primary, lightened).
+$primary-dark: null !default;
+$background: #fff !default;
+$background-dark: #18191c !default;
+$text: #333 !default;
+$text-dark: #e8e8ea !default;
+$error: #c53030 !default;
+$success: #2b7a3b !default;
+
+// Type
+$font-sans: (
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  roboto,
+  ubuntu,
+  cantarell,
+  "Noto Sans",
+  "Helvetica Neue",
+  sans-serif
 ) !default;
+$font-serif: (charter, "Bitstream Charter", "Sitka Text", cambria, georgia, serif) !default;
+$font-mono: (
+  ui-monospace,
+  "SFMono-Regular",
+  "SF Mono",
+  menlo,
+  monaco,
+  consolas,
+  "Liberation Mono",
+  monospace
+) !default;
+$font-body: var(--chic-font-sans) !default;
+$font-heading: var(--chic-font-body) !default;
+$font-print: var(--chic-font-serif) !default;
+$font-size: 100% !default;
+$line-height: 1.6 !default;
+$heading-size: 2em !default;
+$heading-weight: 500 !default;
+$heading-line-height: 1.25 !default;
+
+// Space and shape: one spacing unit scales every margin, padding, and gap.
+$space: 1rem !default;
+$radius: 0.25rem !default;
+$border-width: 1px !default;
+$control-height: 2.75rem !default;
+
+// Layout
+$width: 72rem !default;
+$measure: 42rem !default;
+$gutter: clamp(1rem, 4vw, 2rem) !default;
+$section-space: calc(var(--chic-space) * 4) !default;
+
+// Components
+$grid-min: 16rem !default;
+$grid-columns: 3 !default;
+$gallery-min: 12rem !default;
+$card-padding: calc(var(--chic-space) * 1.25) !default;
+$avatar-size: 4rem !default;
+
+// Motion (used by motion.css)
+$duration: 0.2s !default;
+$ease: cubic-bezier(0.25, 0, 0.3, 1) !default;

@@ -214,3 +214,58 @@ test("an invalid field colors its hint after the visitor leaves it", async (t) =
   await page.locator("#e").blur();
   assert.notEqual(await hint(), before);
 });
+
+test("structure and its classes give the same components", async (t) => {
+  const page = await open(
+    t,
+    `<main>
+      <section id="cards"><h2>Work</h2><article id="a">One</article><article>Two</article></section>
+      <section id="single"><article id="lone">Only</article></section>
+      <div class="card" id="card">Card</div>
+      <ol id="times"><li><time>2026</time> Now</li><li><time>2025</time> Then</li></ol>
+      <ol id="plain"><li>One</li></ol>
+      <ul id="steps" class="timeline"><li>One</li></ul>
+      <p><a id="rel" rel="tag" href="#">Topic</a> <span id="tag" class="tag">Topic</span></p>
+    </main>`,
+  );
+  if (!page) return;
+  const style = (id, property) =>
+    page.locator(id).evaluate((e, p) => getComputedStyle(e).getPropertyValue(p), property);
+  assert.equal(await style("#cards", "display"), "grid");
+  assert.equal(await style("#single", "display"), "block");
+  // Two articles pair up beside each other; the heading spans both columns.
+  const [one, two] = await Promise.all(
+    ["#a", "#a + article"].map((selector) => page.locator(selector).boundingBox()),
+  );
+  assert.equal(one.y, two.y);
+  for (const property of ["padding-top", "box-shadow", "border-radius"]) {
+    assert.equal(await style("#a", property), await style("#card", property));
+    assert.notEqual(await style("#lone", property), await style("#card", property));
+  }
+  assert.equal(await style("#times", "list-style-type"), "none");
+  assert.equal(await style("#steps", "list-style-type"), "none");
+  assert.equal(await style("#plain", "list-style-type"), "decimal");
+  assert.equal(await style("#rel", "text-transform"), await style("#tag", "text-transform"));
+  assert.equal(await style("#rel", "border-top-width"), "1px");
+});
+
+test("root settings restyle the page, and one element can differ", async (t) => {
+  const page = await open(
+    t,
+    `<style>:root { --chic-heading-size: 3em; --chic-border-width: 3px; --chic-control-height: 4rem;
+        --chic-card-padding: 40px; }</style>
+      <main><h1 id="h1">Title</h1><h3 id="h3">Sub</h3><input id="i">
+      <div class="card" id="card">Card</div>
+      <div class="card" id="own" style="--chic-card-padding: 8px">Card</div></main>`,
+  );
+  if (!page) return;
+  const px = (id, property) =>
+    page.locator(id).evaluate((e, p) => parseFloat(getComputedStyle(e)[p]), property);
+  assert.equal(await px("#h1", "fontSize"), 48);
+  // h3 sits halfway between the body size and the h1.
+  assert.equal(await px("#h3", "fontSize"), 32);
+  assert.equal(await px("#i", "borderTopWidth"), 3);
+  assert.equal(await px("#i", "minHeight"), 64);
+  assert.equal(await px("#card", "paddingTop"), 40);
+  assert.equal(await px("#own", "paddingTop"), 8);
+});

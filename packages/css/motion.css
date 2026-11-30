@@ -42,7 +42,21 @@
     }
 
     /* Interaction feedback */
-    :where(a, button, input, select, textarea, summary, .button, .tag, .card, .dim, .grow, .lift) {
+    :where(
+      a,
+      button,
+      input,
+      select,
+      textarea,
+      summary,
+      .button,
+      .tag,
+      .card,
+      .dim,
+      .grow,
+      .lift,
+      main > section:has(> article ~ article) > article
+    ) {
       transition-duration: var(--chic-duration);
       transition-property:
         color, background-color, border-color, text-decoration-color, box-shadow, opacity, scale,

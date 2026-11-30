@@ -20,7 +20,7 @@ Everything lives in `packages/css/` as plain CSS. Only the core is required; loa
 
 | File               | Purpose                                                                                                                                                                                                                |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `styles.css`       | The core: settings, derived tokens, classless element styles, the page shell, a few opt-in components, and Tachyons-style utilities. No motion.                                                                        |
+| `styles.css`       | The core: settings, derived tokens, classless element styles, the page shell, structure-driven components and their classes, and Tachyons-style utilities. No motion.                                                  |
 | `motion.css`       | Transitions, dialogs and disclosures that ease open, view transitions, a spinning `aria-busy` ring, and entrance, scroll-reveal, and hover utilities. All of it is off under `prefers-reduced-motion`.                 |
 | `print.css`        | Book-like printing: serif text, justification, hyphenation, first-line indents, small caps, side notes, written-out link URLs, page numbers, and no screen chrome. Adds `.no-print`, `.print-only`, and `.page-break`. |
 | `open-props.css`   | Optional adapter that maps Chic settings onto Open Props sizes, radius, fonts, and easing, with Chic's values as fallbacks.                                                                                            |
@@ -41,22 +41,30 @@ All styling derives from one block of settings on `:root` at the top of `styles.
 }
 ```
 
-| Setting                                                        | Default                  | Drives                                                                  |
-| -------------------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------- |
-| `--chic-color-scheme`                                          | `light dark`             | Automatic dark mode; `light` or `dark` fixes one scheme                 |
-| `--chic-primary`                                               | `#127c4a`                | Links, primary buttons, focus rings, callouts, current-page markers     |
-| `--chic-primary-dark` (optional)                               | primary, lightened       | The primary color on dark backgrounds                                   |
-| `--chic-background`, `--chic-background-dark`                  | `#fff`, `#18191c`        | Page and card surfaces; every tint and border is mixed from these       |
-| `--chic-text`, `--chic-text-dark`                              | `#333`, `#e8e8ea`        | Body text, muted text, control borders                                  |
-| `--chic-error`, `--chic-success`                               | `#c53030`, `#2b7a3b`     | Validation states and inline code                                       |
-| `--chic-font-sans`, `--chic-font-serif`, `--chic-font-mono`    | system stacks            | Font families                                                           |
-| `--chic-font-body`, `--chic-font-heading`, `--chic-font-print` | sans, body, serif        | Which family the page, headings, and printed pages use                  |
-| `--chic-font-size`, `--chic-line-height`                       | `100%`, `1.6`            | Root type size and rhythm                                               |
-| `--chic-space`                                                 | `1rem`                   | Spacing scale `--chic-space-1` to `-5` (0.25, 0.5, 1, 2, 4 times)       |
-| `--chic-radius`                                                | `0.25rem`                | Corners                                                                 |
-| `--chic-width`, `--chic-measure`                               | `72rem`, `42rem`         | Page column, and the reading column used when `main` holds an `article` |
-| `--chic-gutter`                                                | `clamp(1rem, 4vw, 2rem)` | Space between the page column and the window edge                       |
-| `--chic-duration`, `--chic-ease`                               | `0.2s`, ease-out curve   | All timing in `motion.css`                                              |
+| Setting                                                                      | Default                  | Drives                                                                                                    |
+| ---------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `--chic-color-scheme`                                                        | `light dark`             | Automatic dark mode; `light` or `dark` fixes one scheme                                                   |
+| `--chic-primary`                                                             | `#127c4a`                | Links, primary buttons, focus rings, callouts, current-page markers                                       |
+| `--chic-primary-dark` (optional)                                             | primary, lightened       | The primary color on dark backgrounds                                                                     |
+| `--chic-background`, `--chic-background-dark`                                | `#fff`, `#18191c`        | Page and card surfaces; every tint and border is mixed from these                                         |
+| `--chic-text`, `--chic-text-dark`                                            | `#333`, `#e8e8ea`        | Body text, muted text, control borders                                                                    |
+| `--chic-error`, `--chic-success`                                             | `#c53030`, `#2b7a3b`     | Validation states and inline code                                                                         |
+| `--chic-font-sans`, `--chic-font-serif`, `--chic-font-mono`                  | system stacks            | Font families                                                                                             |
+| `--chic-font-body`, `--chic-font-heading`, `--chic-font-print`               | sans, body, serif        | Which family the page, headings, and printed pages use                                                    |
+| `--chic-font-size`, `--chic-line-height`                                     | `100%`, `1.6`            | Root type size and rhythm                                                                                 |
+| `--chic-heading-size`, `--chic-heading-weight`, `--chic-heading-line-height` | `2em`, `500`, `1.25`     | The `h1` size (`h2` to `h5` step down evenly to the body size), and heading weight and leading            |
+| `--chic-space`                                                               | `1rem`                   | Spacing scale `--chic-space-1` to `-5` (0.25, 0.5, 1, 2, 4 times); every margin, padding, and gap follows |
+| `--chic-radius`, `--chic-border-width`                                       | `0.25rem`, `1px`         | Corners and hairlines                                                                                     |
+| `--chic-control-height`                                                      | `2.75rem`                | Minimum height of buttons, fields, and pagination links                                                   |
+| `--chic-width`, `--chic-measure`                                             | `72rem`, `42rem`         | Page column, and the reading column used when `main` holds an `article`                                   |
+| `--chic-gutter`                                                              | `clamp(1rem, 4vw, 2rem)` | Space between the page column and the window edge                                                         |
+| `--chic-section-space`                                                       | 4 x space                | Distance between top-level sections of `main`                                                             |
+| `--chic-grid-min`, `--chic-grid-columns`                                     | `16rem`, `3`             | Narrowest card or `.grid` column, and the most columns a section of articles uses                         |
+| `--chic-gallery-min`                                                         | `12rem`                  | Narrowest gallery tile                                                                                    |
+| `--chic-card-padding`, `--chic-avatar-size`                                  | 1.25 x space, `4rem`     | Card inset and `.avatar` diameter                                                                         |
+| `--chic-duration`, `--chic-ease`                                             | `0.2s`, ease-out curve   | All timing in `motion.css`                                                                                |
+
+Settings inherit, so any of them can also be set on one element to change just that part of the page: `<section style="--chic-grid-min: 20rem; --chic-card-padding: 2rem">`.
 
 From these, the core derives role tokens such as `--chic-bg`, `--chic-fg`, `--chic-accent`, `--chic-on-accent` (black or white, whichever reads better on the accent), `--chic-subtle`, `--chic-border`, `--chic-control`, `--chic-muted`, `--chic-tint`, `--chic-danger`, `--chic-positive`, `--chic-code`, and `--chic-shadow`, using `light-dark()`, `color-mix()`, and relative colors. The default palette was checked for WCAG AA text contrast in both schemes, including links and muted text on tinted backgrounds; check again when you change colors. You can override a derived token directly too, for example `--chic-code: currentcolor` for uncolored inline code.
 
@@ -90,6 +98,10 @@ Styling follows the HTML you already write:
 
 - `body > header`, `main`, and `footer` share a centered column of `--chic-width`. The first link in `body > header` is the brand, a `nav` in any header or footer is a horizontal menu, and `aria-current="page"` marks the current link. A first in-page link in `body` is a skip link, hidden until focused.
 - A `main` that directly contains an `article` is a reading page and narrows to `--chic-measure`. `article > header` paragraphs are metadata, `article > footer` is separated by a rule, and articles directly in `main` (a blog index) are separated from each other.
+- A `header` directly in `main` introduces the page: a larger `h1` and a lead paragraph (add `tc` to center it). Top-level `section`s of `main` are set `--chic-section-space` apart.
+- A top-level `section` holding two or more `article`s is a collection: the articles become cards in a responsive grid of at most `--chic-grid-columns` columns, and the section's heading and other content span it. Leading media runs to a card's edges.
+- An `ol` whose items each start with a `time` is a timeline. A `figure` holding a `blockquote` is an attributed quote; a `figure` holding several images is a gallery of evenly cropped tiles.
+- `nav[aria-label="Pagination"]` lays out `rel="prev"` and `rel="next"` links (with arrows), a list of page links, or both; `aria-current="page"` marks the current page. A `rel="tag"` link is a tag.
 - An `aside` inside an `article` is a callout on screen and a side note in the margin when printed.
 - `nav[aria-label="Breadcrumb"] > ol` gets separators; `hgroup` paragraphs are subtitles; `role="doc-endnotes"` or a Markdown footnotes section is set small.
 - Forms: labels sit above controls, a `small` right after a control is its hint, `:user-invalid` and `aria-invalid` show errors (and color the hint), and submit buttons are primary while other buttons are neutral, as in Chota. `role="group"` and `role="search"` join controls into one row.
@@ -97,7 +109,9 @@ Styling follows the HTML you already write:
 
 ### Opt-in components and utilities
 
-Components: `.grid` (responsive columns; set `--chic-grid-min` to change the breakpoint), `.cluster` (wrapping row without bullets), `.card` (raised panel; leading media runs to its edges), `.tag`, button modifiers `.primary`, `.outline`, `.clear`, `.button` for links, `.container`, `table.striped`, and `.carousel`.
+Structure comes first; classes are for markup that cannot follow it. Each structural component has a class that gives the same look anywhere: `.hero` (page introduction), `.grid` with `.card` (a collection of cards), `.timeline`, `.gallery` (also for linked images in a list), `.pagination`, and `.tag`.
+
+Other components: `.cluster` (wrapping row without bullets), `.media` (image or avatar beside text), `.avatar` (round, cropped image), button modifiers `.primary`, `.outline`, `.clear`, `.button` for links, `.container`, `table.striped`, and `.carousel`.
 
 Utilities use the Tachyons grammar on Chic tokens with logical properties (`v`/`h` mean block/inline, `t`/`b` block start/end, `l`/`r` inline start/end): spacing `ma pa mv pv mh ph mt mb ml mr pt pb pl pr gap` with steps `0`–`5`, plus `center`, `ml-auto`, `mr-auto`; layout `dn di db dib flex inline-flex flex-wrap flex-column flex-auto flex-none items-* justify-*`; type `f1`–`f7 tl tc tr b fw5 fw6 normal i ttu tracked lh-solid lh-title lh-copy sans-serif serif code measure nowrap truncate`; color `accent muted danger positive color-inherit bg-subtle bg-surface bg-tint bg-accent`; shape `ba bt bb bn br0 br1 br2 br-100 br-pill shadow-1`; size `w1`–`w5 h1`–`h5 w-100 w-auto mw-100 mw-none aspect-16x9 aspect-4x3 aspect-1x1`; and `list overflow-auto overflow-hidden clip`. `motion.css` adds `fade-in slide-up scale-in reveal dim grow lift` (stagger with `--chic-delay`).
 
@@ -203,32 +217,64 @@ The production site is static and can be deployed from `site/dist/` to any stati
 
 Run `mise exec -- yarn dev`, open `/variants.html`, and choose Native CSS, SCSS, Less, or Stylus. The same semantic HTML remains on screen while the stylesheet changes, so open disclosures and form values survive. The baseline remains active if another stylesheet fails to load. Without JavaScript, the page still displays the plain CSS baseline and working native controls.
 
-Edit **one configuration file for the language you want to try**:
+Each package exposes the settings the way its language expects, so **override them from your own entry file**, or edit the defaults in the package's configuration file:
 
-| Version      | Configuration                                | Native mechanism                          |
-| ------------ | -------------------------------------------- | ----------------------------------------- |
-| CSS baseline | `packages/css/styles.css`, the `:root` block | Browser custom properties                 |
-| SCSS         | `packages/scss/src/_config.scss`             | Sass module, map, and `@each`             |
-| Less         | `packages/less/src/config.less`              | Variables, detached ruleset, and `each()` |
-| Stylus       | `packages/stylus/src/config.styl`            | Variables, hash, and iteration            |
-
-These are **native configuration adapters over a shared CSS core**, not three separate rewrites of every selector. Each entry includes `packages/css/styles.css`, then emits a final `:root` block with the configured `--chic-*` settings (including `--chic-color-scheme`). Default values match the baseline. This adds a small duplicate token block, but keeps component behavior, selector specificity, focus handling, forced colors, and upstream license notices in one place. No PostCSS transformation pipeline or framework dependency is introduced; the comparison script only uses the existing PostCSS parser to inspect output.
-
-For example, change the `primary` entry to `#6b3fa0`, `space` to `1.25rem`, or `width` to `64rem` in your chosen config. Every color, space, and font derives from these settings, so nothing else needs editing. The optional `primary-dark` setting is commented out in each file; uncomment it to choose the dark-mode primary yourself. Check contrast when changing colors.
-
-Keep responsive and runtime logic native. For a gutter tied to a site token, use these values in the appropriate map/ruleset/hash:
+| Version      | Configuration                                | Native mechanism                                             |
+| ------------ | -------------------------------------------- | ------------------------------------------------------------ |
+| CSS baseline | `packages/css/styles.css`, the `:root` block | Browser custom properties                                    |
+| SCSS         | `packages/scss/src/_config.scss`             | `!default` module variables, configured with `@use ... with` |
+| Less         | `packages/less/src/config.less`              | `@chic-*` variables; a later definition wins                 |
+| Stylus       | `packages/stylus/src/config.styl`            | A hash of defaults; `chic-*` variables defined first win     |
 
 ```scss
-"gutter": var(--site-gutter, clamp(1rem, 4vw, 2rem)),
+@use "@chic-css/scss/src/styles" as chic with (
+  $primary: #6b3fa0,
+  $space: 1.25rem,
+  $gutter: var(--site-gutter, clamp(1rem, 4vw, 2rem))
+);
+
+[data-theme="brand"] {
+  @include chic.theme(
+    (
+      primary: #b4005a,
+      radius: 1rem,
+    )
+  );
+}
+
+.note {
+  padding: chic.space(3);
+  border-color: chic.token(border);
+}
 ```
 
 ```less
-gutter: ~"var(--site-gutter, clamp(1rem, 4vw, 2rem))";
+@import "@chic-css/less/src/styles.less";
+@chic-primary: #6b3fa0;
+@chic-space: 1.25rem;
+@chic-gutter: ~"var(--site-gutter, clamp(1rem, 4vw, 2rem))";
+
+[data-theme="brand"] {
+  .chic-theme({ primary: #b4005a; radius: 1rem; });
+}
 ```
 
 ```stylus
-'gutter': unquote('var(--site-gutter, clamp(1rem, 4vw, 2rem))'),
+chic-primary = #6b3fa0
+chic-space = 1.25rem
+chic-gutter = unquote('var(--site-gutter, clamp(1rem, 4vw, 2rem))')
+@require '@chic-css/stylus/src/styles'
+
+[data-theme="brand"]
+  chic-theme({ primary: #b4005a, radius: 1rem })
+
+.note
+  border-color chic(border)
 ```
+
+These are **native configuration adapters over a shared CSS core**, not three separate rewrites of every selector. Each entry includes `packages/css/styles.css`, then emits a final `:root` block with the configured `--chic-*` settings (including `--chic-color-scheme`). Default values match the baseline. This adds a small duplicate token block, but keeps component behavior, selector specificity, focus handling, forced colors, and upstream license notices in one place. No PostCSS transformation pipeline or framework dependency is introduced; the comparison script only uses the existing PostCSS parser to inspect output.
+
+Every color, space, and font derives from these settings, so nothing else needs editing. The optional `primary-dark` setting (`$primary-dark`, `@chic-primary-dark`, `chic-primary-dark`) chooses the dark-mode primary yourself. Check contrast when changing colors. The helpers (`theme`, `token`, `space` in Sass; `.chic-theme()` in Less; `chic-theme()` and `chic()` in Stylus) only read and write `--chic-*` custom properties, so they follow dark mode and `data-theme` like the core. Keep responsive and runtime logic native, as in the gutter above.
 
 Less escaping and Stylus `unquote()` prevent compile-time functions from interpreting browser expressions. SCSS uses `meta.inspect()` to retain quotes in font stacks. Runtime custom-property overrides still work; add your own stylesheet after the compiled build, or scope overrides to a subtree. No preprocessor or JavaScript is needed by consumers of the compiled CSS.
 

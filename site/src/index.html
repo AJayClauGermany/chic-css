@@ -180,14 +180,29 @@
                 <td>Root type size and rhythm</td>
               </tr>
               <tr>
+                <th scope="row">
+                  <code>--chic-heading-size</code>, <code>-weight</code>, <code>-line-height</code>
+                </th>
+                <td><code>2em</code>, <code>500</code>, <code>1.25</code></td>
+                <td>
+                  The <code>h1</code> size, from which the smaller headings step down; heading
+                  weight and leading
+                </td>
+              </tr>
+              <tr>
                 <th scope="row"><code>--chic-space</code></th>
                 <td><code>1rem</code></td>
                 <td>The spacing scale (0.25, 0.5, 1, 2, and 4 times) and density</td>
               </tr>
               <tr>
-                <th scope="row"><code>--chic-radius</code></th>
-                <td><code>0.25rem</code></td>
-                <td>Corners of controls, cards, and code</td>
+                <th scope="row"><code>--chic-radius</code>, <code>--chic-border-width</code></th>
+                <td><code>0.25rem</code>, <code>1px</code></td>
+                <td>Corners and hairlines of controls, cards, and code</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-control-height</code></th>
+                <td><code>2.75rem</code></td>
+                <td>Minimum height of buttons and fields</td>
               </tr>
               <tr>
                 <th scope="row"><code>--chic-width</code>, <code>--chic-measure</code></th>
@@ -200,6 +215,27 @@
                 <th scope="row"><code>--chic-gutter</code></th>
                 <td><code>clamp(1rem, 4vw, 2rem)</code></td>
                 <td>Space between the page column and the window edge</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-section-space</code></th>
+                <td>4 &times; space</td>
+                <td>Distance between top-level sections of <code>main</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--chic-grid-min</code>, <code>--chic-grid-columns</code></th>
+                <td><code>16rem</code>, <code>3</code></td>
+                <td>Narrowest card column, and the most columns a section of articles uses</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>--chic-gallery-min</code>, <code>--chic-card-padding</code>,
+                  <code>--chic-avatar-size</code>
+                </th>
+                <td><code>12rem</code>, 1.25 &times; space, <code>4rem</code></td>
+                <td>
+                  Gallery tiles, card inset, and avatar diameter; like every setting, also settable
+                  on one element
+                </td>
               </tr>
               <tr>
                 <th scope="row"><code>--chic-duration</code>, <code>--chic-ease</code></th>
@@ -220,6 +256,17 @@
               <code>body &gt; header</code>, <code>main</code>, and <code>footer</code> share a
               centered column. The first link in the header is the brand, and its
               <code>nav</code> becomes a menu with <code>aria-current="page"</code> marked.
+            </p>
+          </div>
+          <div>
+            <h3 class="f4">Portfolios and blogs</h3>
+            <p>
+              A <code>header</code> in <code>main</code> is the page introduction. Several
+              <code>article</code>s in a section become a grid of cards, an <code>ol</code> of
+              <code>time</code> entries a timeline, a <code>figure</code> of images a gallery, and
+              <code>nav[aria-label="Pagination"]</code> page links. Each has a class
+              (<code>.hero</code>, <code>.card</code>, <code>.timeline</code>, ...) for markup that
+              cannot follow the structure.
             </p>
           </div>
           <div>

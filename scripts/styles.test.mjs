@@ -7,13 +7,48 @@ import { compareVariant, compileVariant, packagesRoot, variants } from "./styles
 
 const baseline = await readFile(resolve(packagesRoot, "css/styles.css"), "utf8");
 
-for (const [name, variant] of Object.entries(variants)) {
+// A site's own entry file for each package: configure the build, then theme a subtree.
+const sites = {
+  scss: {
+    entry: "src/site.scss",
+    configure: `@use "styles" as chic with (
+      $primary: #123456,
+      $primary-dark: #abcdef,
+      $space: 1.5rem,
+      $width: 64rem,
+      $gutter: var(--site-gutter, clamp(1rem, 5vw, 4rem))
+    );\n`,
+    theme: `[data-theme="brand"] { @include chic.theme((primary: red, radius: 1rem)); }\n`,
+  },
+  less: {
+    entry: "src/site.less",
+    configure: `@import "styles.less";
+      @chic-primary: #123456;
+      @chic-primary-dark: #abcdef;
+      @chic-space: 1.5rem;
+      @chic-width: 64rem;
+      @chic-gutter: ~"var(--site-gutter, clamp(1rem, 5vw, 4rem))";\n`,
+    theme: `[data-theme="brand"] { .chic-theme({ primary: red; radius: 1rem; }); }\n`,
+  },
+  stylus: {
+    entry: "src/site.styl",
+    configure: `chic-primary = #123456
+chic-primary-dark = #abcdef
+chic-space = 1.5rem
+chic-width = 64rem
+chic-gutter = unquote('var(--site-gutter, clamp(1rem, 5vw, 4rem))')
+@require 'styles'\n`,
+    theme: `[data-theme="brand"]\n  chic-theme({ primary: red, radius: 1rem })\n`,
+  },
+};
+
+for (const name of Object.keys(variants)) {
   test(`${name}: shared rules, token coverage, native functions, and license survive compilation`, async () => {
     // Intentional theme edits are allowed; compare:styles --strict checks default-value parity.
     compareVariant(baseline, await compileVariant(name));
   });
 
-  test(`${name}: one configuration file controls colors, dimensions, and native CSS values`, async (t) => {
+  test(`${name}: settings are overridden the way the language expects`, async (t) => {
     const fixture = await mkdtemp(resolve(tmpdir(), "chic-styles-"));
     t.after(() => rm(fixture, { recursive: true, force: true }));
     // Copy only sources, keeping the packages/<name>/src -> packages/css layout.
@@ -21,34 +56,27 @@ for (const [name, variant] of Object.entries(variants)) {
     await cp(resolve(packagesRoot, name, "src"), resolve(fixture, name, "src"), {
       recursive: true,
     });
-    const file = resolve(fixture, name, variant.config);
-    let config = await readFile(file, "utf8");
-    const replacements = {
-      primary: "#123456",
-      space: "1.5rem",
-      width: "64rem",
-      gutter:
-        name === "scss"
-          ? "var(--site-gutter, clamp(1rem, 5vw, 4rem))"
-          : name === "less"
-            ? '~"var(--site-gutter, clamp(1rem, 5vw, 4rem))"'
-            : "unquote('var(--site-gutter, clamp(1rem, 5vw, 4rem))')",
-    };
-    for (const [key, value] of Object.entries(replacements)) {
-      const pattern = new RegExp(`^(\\s*["']?${key}["']?: )[^\\n]+`, "m");
-      assert.match(config, pattern, `Missing editable ${key} setting`);
-      config = config.replace(pattern, `$1${value}${name === "less" ? ";" : ","}`);
-    }
-    await writeFile(file, config);
-    const differences = compareVariant(baseline, await compileVariant(name, fixture));
-    for (const key of Object.keys(replacements)) {
-      const expected =
-        key === "gutter" ? "var(--site-gutter,clamp(1rem,5vw,4rem))" : replacements[key];
-      assert.equal(
-        differences.find((change) => change.property === `--chic-${key}`)?.configured,
-        expected,
-      );
-    }
+    const site = sites[name];
+    await writeFile(resolve(fixture, name, site.entry), site.configure);
+    const differences = compareVariant(baseline, await compileVariant(name, fixture, site.entry));
+    assert.deepEqual(
+      Object.fromEntries(differences.map((change) => [change.property, change.configured])),
+      {
+        "--chic-primary": "#123456",
+        "--chic-primary-dark": "#abcdef",
+        "--chic-space": "1.5rem",
+        "--chic-width": "64rem",
+        "--chic-gutter": "var(--site-gutter,clamp(1rem,5vw,4rem))",
+      },
+    );
+
+    // The helpers scope settings to a subtree and never touch the shared rules.
+    await writeFile(resolve(fixture, name, site.entry), site.configure + site.theme);
+    const themed = await compileVariant(name, fixture, site.entry);
+    assert.match(
+      themed.slice(themed.lastIndexOf("[data-theme")).replaceAll(/\s+/g, " "),
+      /^\[data-theme="?brand"?\] \{ --chic-primary: (red|#f00); --chic-radius: 1rem; \}/,
+    );
   });
 }
 
@@ -78,7 +106,7 @@ test("math normalization preserves grouping when calc is part of a larger expres
 
 test("every token the core and its modules use is declared by the core's :root", async () => {
   // Per-element hooks are documented inputs with a fallback, not root settings.
-  const hooks = new Set(["--chic-grid-min", "--chic-delay", "--chic-row-gap"]);
+  const hooks = new Set(["--chic-delay", "--chic-row-gap"]);
   // Optional settings are read with a fallback, e.g. var(--chic-primary-dark, ...).
   const declared = new Set([
     ...baseline.match(/--chic-[\w-]+(?=:)/g),

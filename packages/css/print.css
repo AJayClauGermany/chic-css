@@ -72,6 +72,7 @@
       samp,
       mark,
       .card,
+      main > section:has(> article ~ article) > article,
       .bg-subtle,
       .bg-tint
     ) {
@@ -227,7 +228,16 @@
     }
 
     /* Keep blocks together and repeat table headers on each page. */
-    :where(pre, blockquote, figure, img, svg, tr, .card) {
+    :where(
+      pre,
+      blockquote,
+      figure,
+      img,
+      svg,
+      tr,
+      .card,
+      main > section:has(> article ~ article) > article
+    ) {
       break-inside: avoid;
     }
 

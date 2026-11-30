@@ -3,8 +3,9 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import less from "less";
 
-export async function compile(packageDir = import.meta.dirname) {
-  const filename = resolve(packageDir, "src/styles.less");
+// `entry` may name another file in the package, such as one that configures the build.
+export async function compile(packageDir = import.meta.dirname, entry = "src/styles.less") {
+  const filename = resolve(packageDir, entry);
   const result = await less.render(await readFile(filename, "utf8"), {
     filename,
     math: "parens-division",
