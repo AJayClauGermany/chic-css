@@ -1,0 +1,48 @@
+/* Page layout for the customizer only; reads the core tokens. */
+.customizer {
+  display: grid;
+  gap: var(--chic-space);
+  max-inline-size: none;
+}
+
+@media (width >= 60rem) {
+  .customizer {
+    grid-template-columns: minmax(18rem, 24rem) 1fr;
+  }
+
+  .customizer > hgroup,
+  .customizer > section:last-child {
+    grid-column: 1 / -1;
+  }
+
+  #settings {
+    position: sticky;
+    inset-block-start: var(--chic-space);
+    max-block-size: calc(100dvh - var(--chic-space) * 2);
+    overflow-y: auto;
+  }
+}
+
+#settings label {
+  display: grid;
+  gap: calc(var(--chic-space) * 0.25);
+  margin-block-end: calc(var(--chic-space) * 0.75);
+}
+
+#settings .swatch {
+  display: flex;
+  gap: calc(var(--chic-space) * 0.5);
+}
+
+#settings input[type="color"] {
+  flex: none;
+  inline-size: var(--chic-control-height);
+  padding: 2px;
+}
+
+#preview {
+  inline-size: 100%;
+  block-size: 80dvh;
+  border: var(--chic-border-width) solid var(--chic-border);
+  border-radius: var(--chic-radius);
+}

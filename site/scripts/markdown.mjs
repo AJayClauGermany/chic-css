@@ -36,6 +36,7 @@ export async function renderMarkdown() {
           <li><a href="./blog.html">Blog</a></li>
           <li><a href="./markdown.html" aria-current="page">Markdown</a></li>
           <li><a href="./variants.html">Variants</a></li>
+          <li><a href="./customize.html">Customize</a></li>
         </ul>
       </nav>
     </header>

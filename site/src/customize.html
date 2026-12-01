@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Tune the Chic CSS settings, preview them on an example site, and copy the :root block."
+    />
+    <title>Chic CSS | Customize</title>
+    <link rel="stylesheet" href="npm:@chic-css/css/styles.css" />
+    <link rel="stylesheet" href="./customize.css" />
+    <script type="module" src="./theme.js"></script>
+    <script type="module" src="./customize.js"></script>
+  </head>
+  <body>
+    <a href="#content">Skip to content</a>
+    <header>
+      <a href="./index.html">Chic CSS</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./index.html">Overview</a></li>
+          <li><a href="./elements.html">Elements</a></li>
+          <li><a href="./components.html">Components</a></li>
+          <li><a href="./portfolio.html">Portfolio</a></li>
+          <li><a href="./blog.html">Blog</a></li>
+          <li><a href="./markdown.html">Markdown</a></li>
+          <li><a href="./variants.html">Variants</a></li>
+          <li><a href="./customize.html" aria-current="page">Customize</a></li>
+        </ul>
+      </nav>
+      <select data-theme-picker aria-label="Color theme">
+        <option value="auto">Auto theme</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </header>
+    <main id="content" class="customizer">
+      <hgroup>
+        <h1>Customize</h1>
+        <p class="measure">
+          Every Chic style derives from the settings on <code>:root</code>. Change them here, watch
+          the example site update, then paste the generated block after <code>styles.css</code>.
+          Only the values you change are included.
+        </p>
+      </hgroup>
+
+      <form id="settings" aria-label="Settings">
+        <noscript
+          ><p>
+            The customizer needs JavaScript; the settings are listed at the top of
+            <code>styles.css</code>.
+          </p></noscript
+        >
+      </form>
+
+      <section aria-labelledby="preview-heading">
+        <p class="cluster">
+          <label for="preview-page" id="preview-heading">Preview</label>
+          <select id="preview-page">
+            <option value="portfolio.html">Portfolio</option>
+            <option value="blog.html">Blog</option>
+            <option value="post.html">Post</option>
+            <option value="elements.html">Elements</option>
+            <option value="components.html">Components</option>
+          </select>
+        </p>
+        <iframe id="preview" title="Example site preview" src="./portfolio.html"></iframe>
+      </section>
+
+      <section aria-labelledby="output-heading">
+        <h2 id="output-heading">Your CSS</h2>
+        <pre><code id="output"></code></pre>
+        <p class="cluster">
+          <button type="button" class="primary" id="copy">Copy CSS</button>
+          <button type="button" id="share">Copy share link</button>
+          <button type="reset" form="settings">Reset</button>
+          <output id="status" aria-live="polite"></output>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
