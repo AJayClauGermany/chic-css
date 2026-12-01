@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An example blog index built with semantic HTML and Chic CSS."
+    />
+    <title>Writing, page 3 | Alex Morgan (Chic CSS example)</title>
+    <link rel="stylesheet" href="npm:@chic-css/css/styles.css" />
+    <link rel="stylesheet" href="npm:@chic-css/css/motion.css" />
+    <link rel="stylesheet" href="npm:@chic-css/css/print.css" />
+    <script type="module" src="./theme.js"></script>
+  </head>
+  <body>
+    <a href="#content">Skip to content</a>
+    <header>
+      <a href="./portfolio.html">Alex Morgan</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="./portfolio.html">Home</a></li>
+          <li><a href="./portfolio.html#projects">Projects</a></li>
+          <li><a href="./blog.html" aria-current="page">Writing</a></li>
+          <li><a href="./portfolio.html#about">About</a></li>
+          <li><a href="./portfolio.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <select data-theme-picker aria-label="Color theme">
+        <option value="auto">Auto theme</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </header>
+    <main id="content">
+      <header>
+        <h1>Writing, page 3</h1>
+        <p>Notes on maps, data, and accessible web pages.</p>
+        <form role="search" action="./blog.html">
+          <input type="search" name="q" aria-label="Search posts" placeholder="Search posts" />
+          <button type="submit">Search</button>
+        </form>
+      </header>
+      <p role="note">
+          <strong>Example content.</strong> Alex Morgan is a fictional person and these posts are
+          placeholder text, largely AI generated, written to show how Chic CSS styles a blog. They
+          are not real articles.
+        </p>
+
+      <article>
+        <header>
+          <h2><a href="./post.html">Accessible map legends</a></h2>
+          <p><time datetime="2026-03-08">8 March 2026</time> · 5 minute read</p>
+        </header>
+        <p>
+          A legend is a table in disguise. Marking it up as one gave screen reader users the same
+          key that sighted readers get.
+        </p>
+        <footer>
+          <a rel="tag" href="#content">Maps</a>
+          <a rel="tag" href="#content">Accessibility</a>
+        </footer>
+      </article>
+      <article>
+        <header>
+          <h2><a href="./post.html">Small datasets deserve small tools</a></h2>
+          <p><time datetime="2025-12-11">11 December 2025</time> · 7 minute read</p>
+        </header>
+        <p>
+          Most community groups keep their data in one spreadsheet. A static page and a CSV file
+          often beat a database, a server, and a monthly bill.
+        </p>
+        <footer>
+          <a rel="tag" href="#content">Data</a>
+        </footer>
+      </article>
+      <nav aria-label="Pagination">
+        <a href="./blog-2.html" rel="prev">Newer</a>
+        <ol>
+          <li><a href="./blog.html">1</a></li>
+          <li><a href="./blog-2.html">2</a></li>
+          <li><a href="./blog-3.html" aria-current="page">3</a></li>
+        </ol>
+      </nav>
+    </main>
+    <footer>
+      <p>
+        © 2026 Alex Morgan. A Chic CSS example page;
+        <a href="./index.html">return to the overview</a>.
+      </p>
+    </footer>
+  </body>
+</html>
