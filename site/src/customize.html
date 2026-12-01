@@ -69,10 +69,18 @@
       </section>
 
       <section aria-labelledby="output-heading">
-        <h2 id="output-heading">Your CSS</h2>
+        <h2 id="output-heading">Your settings</h2>
+        <fieldset id="format" class="cluster">
+          <legend>Language</legend>
+          <label><input type="radio" name="format" value="css" checked /> CSS</label>
+          <label><input type="radio" name="format" value="scss" /> SCSS</label>
+          <label><input type="radio" name="format" value="less" /> Less</label>
+          <label><input type="radio" name="format" value="stylus" /> Stylus</label>
+        </fieldset>
+        <p id="format-note" class="muted"></p>
         <pre><code id="output"></code></pre>
         <p class="cluster">
-          <button type="button" class="primary" id="copy">Copy CSS</button>
+          <button type="button" class="primary" id="copy">Copy code</button>
           <button type="button" id="share">Copy share link</button>
           <button type="reset" form="settings">Reset</button>
           <output id="status" aria-live="polite"></output>

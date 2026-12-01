@@ -1,10 +1,22 @@
 // Builds a form from the settings block in styles.css (the :root rule in the
 // chic.tokens layer), applies changes to the preview frame, and prints only the
 // changed settings as a :root block to paste after styles.css.
+import { formats } from "./formats.js";
+
 const form = document.querySelector("#settings");
 const frame = document.querySelector("#preview");
 const output = document.querySelector("#output");
 const status = document.querySelector("#status");
+const formatPicker = document.querySelector("#format");
+const formatNote = document.querySelector("#format-note");
+const formatKey = "chic-customize-format";
+try {
+  const saved = localStorage.getItem(formatKey);
+  if (formats[saved]) formatPicker.querySelector(`[value="${saved}"]`).checked = true;
+} catch {
+  // Storage can be unavailable; CSS stays the default.
+}
+const format = () => formatPicker.querySelector(":checked").value;
 
 const groups = [
   ["Color", /^--chic-(color-scheme|primary|background|text|error|success)/],
@@ -106,9 +118,17 @@ function changed() {
     .filter(([name, value]) => value && value !== defaults.get(name));
 }
 
+const strip = (entries) => entries.map(([name, value]) => [name.replace("--chic-", ""), value]);
+
+// The preview always uses native CSS; the preprocessor output compiles to the same.
 function css(entries) {
-  if (!entries.length) return "/* No changes yet: edit a setting to generate your :root block. */";
-  return `:root {\n${entries.map(([name, value]) => `  ${name}: ${value};`).join("\n")}\n}`;
+  return formats.css.write(strip(entries));
+}
+
+function code(entries) {
+  const comment = format() === "css" ? ["/* ", " */"] : ["// ", ""];
+  if (!entries.length) return `${comment[0]}No changes yet: edit a setting.${comment[1]}`;
+  return formats[format()].write(strip(entries));
 }
 
 function apply() {
@@ -124,7 +144,8 @@ function apply() {
 
 function update() {
   const entries = changed();
-  output.textContent = css(entries);
+  output.textContent = code(entries);
+  formatNote.textContent = formats[format()].note;
   apply();
   const hash = new URLSearchParams(entries.map(([n, v]) => [n.replace("--chic-", ""), v]));
   history.replaceState(null, "", hash.size ? `#${hash}` : location.pathname);
@@ -133,10 +154,20 @@ function update() {
 // Restore settings shared through the URL hash.
 for (const [name, value] of new URLSearchParams(location.hash.slice(1))) {
   const input = form.elements.namedItem(`--chic-${name}`);
-  if (input) input.value = value;
+  if (!input) continue;
+  input.value = value;
+  input.dispatchEvent(new Event("input")); // syncs its color swatch
 }
 
 form.addEventListener("input", update);
+formatPicker.addEventListener("change", () => {
+  try {
+    localStorage.setItem(formatKey, format());
+  } catch {
+    // Ignore: the choice applies to this visit either way.
+  }
+  update();
+});
 form.addEventListener("reset", () => queueMicrotask(update));
 frame.addEventListener("load", apply);
 document.querySelector("#preview-page").addEventListener("change", (event) => {
@@ -153,7 +184,7 @@ async function copy(text, message) {
 }
 document
   .querySelector("#copy")
-  .addEventListener("click", () => copy(output.textContent, "CSS copied."));
+  .addEventListener("click", () => copy(output.textContent, "Code copied."));
 document
   .querySelector("#share")
   .addEventListener("click", () => copy(location.href, "Link copied."));

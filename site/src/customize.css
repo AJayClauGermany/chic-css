@@ -10,9 +10,17 @@
     grid-template-columns: minmax(18rem, 24rem) 1fr;
   }
 
-  .customizer > hgroup,
-  .customizer > section:last-child {
+  .customizer > hgroup {
     grid-column: 1 / -1;
+  }
+
+  /* Keep the sticky settings column clear of everything below the preview. */
+  #settings {
+    grid-row: span 2;
+  }
+
+  .customizer > section {
+    grid-column: 2;
   }
 
   #settings {

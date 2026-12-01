@@ -19,7 +19,7 @@
     "build:styles": "yarn workspaces foreach --all --include '@chic-css/*' --exclude @chic-css/site run build",
     "check": "yarn format:check && yarn lint && yarn test:styles && yarn test:browser",
     "compare:styles": "node scripts/styles.mjs",
-    "test:styles": "node --test scripts/styles.test.mjs",
+    "test:styles": "node --test scripts/styles.test.mjs scripts/customize.test.mjs",
     "test:browser": "node --test scripts/browser.test.mjs",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
