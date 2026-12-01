@@ -7,7 +7,7 @@
       name="description"
       content="An example blog post built with semantic HTML and Chic CSS, with motion and print modules."
     />
-    <title>Building a language in every language | Alex Morgan (Chic CSS example)</title>
+    <title>Drawing a bus network with plain SVG | Alex Morgan (Chic CSS example)</title>
     <link rel="stylesheet" href="npm:@chic-css/css/styles.css" />
     <link rel="stylesheet" href="npm:@chic-css/css/motion.css" />
     <link rel="stylesheet" href="npm:@chic-css/css/print.css" />
@@ -37,12 +37,12 @@
         <ol>
           <li><a href="./portfolio.html">Home</a></li>
           <li><a href="./blog.html">Writing</a></li>
-          <li><span aria-current="page">Building a language in every language</span></li>
+          <li><span aria-current="page">Drawing a bus network with plain SVG</span></li>
         </ol>
       </nav>
       <article>
         <header>
-          <h1>Building a language in every language</h1>
+          <h1>Drawing a bus network with plain SVG</h1>
           <p>
             By Alex Morgan · <time datetime="2026-11-20">20 November 2026</time> · 9 minute read
           </p>
@@ -52,24 +52,28 @@
           <summary>On this page</summary>
           <nav aria-label="On this page">
             <ol>
-              <li><a href="#reader">The reader</a></li>
-              <li><a href="#evaluator">The evaluator</a></li>
+              <li><a href="#reader">Reading the timetable</a></li>
+              <li><a href="#evaluator">Drawing the lines</a></li>
               <li><a href="#demo">A short demo</a></li>
-              <li><a href="#followed">What followed me everywhere</a></li>
+              <li><a href="#followed">What I would do differently</a></li>
               <li><a href="#comments">Comments</a></li>
             </ol>
           </nav>
         </details>
 
-        <p>
-          Writing the same program twice is the fastest way to learn what a language is actually
-          for. Writing it three times, in Rust, TypeScript, and Python, taught me which of my habits
-          were good engineering and which were just habits. The program was a small Lisp: a reader,
-          an evaluator, and a handful of special forms.
+        <p role="note">
+          <strong>Example content.</strong> This is not a real blog post. Alex Morgan is fictional,
+          and the text is placeholder writing, largely AI generated, that shows how Chic CSS styles
+          an article.
         </p>
         <p>
-          The rules were simple. Each version had to pass the same test suite, use only the standard
-          library, and stay small enough to read in one sitting. The interesting part was everything
+          Most transit maps start in a mapping library and end up looking like every other mapping
+          library. I wanted a route map that reads like a subway diagram: straight lines, clear
+          labels, and nothing on screen that a rider does not need.
+        </p>
+        <p>
+          The rules were simple. Use the timetable the city already publishes, keep the build to one
+          short script, and ship a single SVG file that works without JavaScript. The interesting part was everything
           those rules did not say.
         </p>
 
@@ -82,27 +86,23 @@
 
         <h2 id="reader">The reader</h2>
         <p>
-          Every version starts by turning text into nested lists. In Rust the reader is an iterator
-          over characters with a peekable cursor; in Python it is a list of tokens and an index.<sup
+          The timetable arrives as a folder of CSV files. The script only needs two of them: the
+          stops, and the order in which each route visits them.<sup
             ><a href="#fn-1" id="fnref-1" role="doc-noteref">1</a></sup
           >
-          The TypeScript version ended up somewhere in between.
+          Everything else can wait.
         </p>
         <pre
           tabindex="0"
-          aria-label="Rust tokenizer"
-        ><code>fn tokenize(source: &amp;str) -&gt; Vec&lt;String&gt; {
-    source
-        .replace('(', " ( ")
-        .replace(')', " ) ")
-        .split_whitespace()
-        .map(String::from)
-        .collect()
-}</code></pre>
+          aria-label="Python stop loader"
+        ><code>import csv
+
+def load_stops(path):
+    with open(path, newline="") as file:
+        return {row["stop_id"]: row["stop_name"] for row in csv.DictReader(file)}</code></pre>
         <p>
-          The one-line trick of padding parentheses with spaces works in all three, and it is the
-          first thing I would replace in a real interpreter. Strings with spaces in them break it
-          immediately.
+          A dictionary from stop ID to name is enough to label the map. Real coordinates matter
+          less than you would think once the lines are straightened.
         </p>
 
         <figure>
@@ -112,58 +112,58 @@
             width="1200"
             height="400"
           />
-          <figcaption>Figure 1. The three readers produce the same tree.</figcaption>
+          <figcaption>Figure 1. Each route becomes a list of stops.</figcaption>
         </figure>
 
         <h2 id="evaluator">The evaluator</h2>
         <p>
-          Here the languages diverged. Rust wanted me to decide who owns the environment; TypeScript
-          let me ignore it until closures captured the wrong scope; Python was happy either way and
-          so was I, until the tests ran.
+          Each route is a single <code>path</code> that only turns at 45 degree angles. Shared stops
+          are where it got hard: two routes through the same street need to sit side by side
+          without crossing.
         </p>
         <blockquote>
           <p>
-            A language that doesn't affect the way you think about programming is not worth knowing.
+            Simplicity is prerequisite for reliability.
           </p>
-          <footer><cite>Alan Perlis, Epigrams on Programming</cite></footer>
+          <footer><cite>Edsger W. Dijkstra</cite></footer>
         </blockquote>
         <table>
           <caption>
-            Lines of code per part
+            Size of each part
           </caption>
           <thead>
             <tr>
               <th scope="col">Part</th>
-              <th scope="col">Rust</th>
-              <th scope="col">TypeScript</th>
-              <th scope="col">Python</th>
+              <th scope="col">Lines</th>
+              <th scope="col">Hours</th>
+              <th scope="col">Rewrites</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Reader</th>
-              <td>84</td>
-              <td>61</td>
+              <th scope="row">Loader</th>
               <td>38</td>
+              <td>2</td>
+              <td>0</td>
             </tr>
             <tr>
-              <th scope="row">Evaluator</th>
+              <th scope="row">Layout</th>
               <td>212</td>
-              <td>148</td>
-              <td>97</td>
+              <td>14</td>
+              <td>3</td>
             </tr>
             <tr>
-              <th scope="row">Standard library</th>
+              <th scope="row">Labels</th>
               <td>130</td>
-              <td>102</td>
-              <td>71</td>
+              <td>9</td>
+              <td>2</td>
             </tr>
           </tbody>
         </table>
 
         <h2 id="demo">A short demo</h2>
         <p>
-          The recording below shows the TypeScript version running in the browser. Video embeds keep
+          The recording below walks through the finished map. Video embeds keep
           their shape at any width without a wrapper.
         </p>
         <iframe
@@ -184,48 +184,48 @@
             <figure>
               <img
                 src="./markdown-landscape.svg"
-                alt="The REPL after loading the standard library."
+                alt="The full route map."
                 width="1200"
                 height="400"
               />
-              <figcaption>1. The REPL starts with the standard library loaded.</figcaption>
+              <figcaption>1. The full network at a glance.</figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <img
                 src="./markdown-landscape.svg"
-                alt="A closure capturing its defining scope."
+                alt="Two routes sharing a street."
                 width="1200"
                 height="400"
               />
-              <figcaption>2. Closures capture the scope they were defined in.</figcaption>
+              <figcaption>2. Shared streets run side by side.</figcaption>
             </figure>
           </li>
           <li>
             <figure>
               <img
                 src="./markdown-landscape.svg"
-                alt="The test runner reporting all tests passing."
+                alt="The map in high contrast mode."
                 width="1200"
                 height="400"
               />
-              <figcaption>3. The shared test suite passes in all three languages.</figcaption>
+              <figcaption>3. The map keeps its labels in high contrast mode.</figcaption>
             </figure>
           </li>
         </ul>
 
         <h2 id="followed">What followed me everywhere</h2>
         <p>
-          The same three bugs appeared in every version: forgetting that the empty list is a value,
-          evaluating arguments to special forms, and letting <code>define</code> leak out of a
-          function body. Language features did not prevent any of them. Tests did.
+          I would write the labels first. Every layout change broke a label somewhere, and fixing
+          labels last meant fixing them three times. I would also add a <code>title</code> to each
+          route so screen readers announce more than a line.
         </p>
 
         <section role="doc-endnotes" aria-label="Footnotes">
           <ol>
             <li id="fn-1">
-              The Python reader was the shortest by far, and also the slowest.
+              The full timetable has a dozen files; most describe fares and calendars.
               <a href="#fnref-1" role="doc-backlink" aria-label="Back to reference 1">↩</a>
             </li>
           </ol>
@@ -233,14 +233,14 @@
 
         <footer>
           <p>
-            Tagged <a rel="tag" href="./blog.html">Rust</a>
-            <a rel="tag" href="./blog.html">Languages</a>
+            Tagged <a rel="tag" href="./blog.html">SVG</a>
+            <a rel="tag" href="./blog.html">Maps</a>
           </p>
           <address class="media">
             <img src="./avatar.svg" alt="" width="160" height="160" class="avatar" />
             <p>
-              Written by <a rel="author" href="./portfolio.html">Alex Morgan</a>, who makes games
-              and tools that help people learn.
+              Written by <a rel="author" href="./portfolio.html">Alex Morgan</a>, a fictional
+              developer who makes maps and data tools.
             </p>
           </address>
         </footer>
@@ -251,7 +251,7 @@
             <header>
               <p><strong>Sam</strong> · <time datetime="2026-11-21">21 November 2026</time></p>
             </header>
-            <p>The bit about <code>define</code> leaking out of functions got me too.</p>
+            <p>Labels first is great advice. I learned that one the hard way too.</p>
           </article>
           <p aria-busy="true">Loading older comments</p>
           <!-- Outside a dialog, method="dialog" validates without sending data or navigating. -->
@@ -269,8 +269,8 @@
         </section>
       </article>
       <nav aria-label="Pagination">
-        <a href="./post.html" rel="prev">Designing a game jam entry in a weekend</a>
-        <a href="./post.html" rel="next">Teaching recursion with drawings</a>
+        <a href="./post.html" rel="prev">Charts that still work in grayscale</a>
+        <a href="./post.html" rel="next">Running a library inventory offline</a>
       </nav>
     </main>
     <footer>
