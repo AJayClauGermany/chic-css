@@ -35,66 +35,53 @@
     <main id="content">
       <header>
         <h1>Writing</h1>
-        <p>Notes on programming languages, games, and teaching.</p>
+        <p>Notes on maps, data, and accessible web pages.</p>
         <form role="search" action="./blog.html">
           <input type="search" name="q" aria-label="Search posts" placeholder="Search posts" />
           <button type="submit">Search</button>
         </form>
       </header>
+      <p role="note">
+          <strong>Example content.</strong> Alex Morgan is a fictional person and these posts are
+          placeholder text, largely AI generated, written to show how Chic CSS styles a blog. They
+          are not real articles.
+        </p>
 
       <article>
         <header>
-          <h2><a href="./post.html">Building a language in every language</a></h2>
+          <h2><a href="./post.html">Drawing a bus network with plain SVG</a></h2>
           <p><time datetime="2026-11-20">20 November 2026</time> · 9 minute read</p>
         </header>
         <p>
-          What I learned writing the same small Lisp interpreter in Rust, TypeScript, and Python:
-          where each language helped, where it fought back, and which mistakes followed me
-          everywhere.
+          How I turned a city's published timetable into a readable route map with a short
+          Python script and hand-tuned SVG, and why I skipped the mapping library.
         </p>
         <footer>
-          <a rel="tag" href="#content">Rust</a>
-          <a rel="tag" href="#content">Languages</a>
+          <a rel="tag" href="#content">SVG</a>
+          <a rel="tag" href="#content">Maps</a>
         </footer>
       </article>
-
       <article>
         <header>
-          <h2><a href="./post.html">Designing a game jam entry in a weekend</a></h2>
+          <h2><a href="./post.html">Charts that still work in grayscale</a></h2>
           <p><time datetime="2026-09-02">2 September 2026</time> · 6 minute read</p>
         </header>
         <p>
-          A scope plan that fits in 48 hours, the one mechanic worth protecting, and why sound was
-          the best use of the last six hours.
+          Patterns, direct labels, and line styles: a checklist for charts that survive
+          photocopiers, projectors, and color blindness.
         </p>
         <footer>
-          <a rel="tag" href="#content">Games</a>
-          <a rel="tag" href="#content">Unity</a>
+          <a rel="tag" href="#content">Charts</a>
+          <a rel="tag" href="#content">Accessibility</a>
         </footer>
       </article>
-
-      <article>
-        <header>
-          <h2><a href="./post.html">Teaching recursion with drawings</a></h2>
-          <p><time datetime="2026-06-14">14 June 2026</time> · 4 minute read</p>
-        </header>
-        <p>
-          Students stopped fearing recursion once they could see each call as a smaller copy of the
-          same picture. Here is the lesson plan.
-        </p>
-        <footer>
-          <a rel="tag" href="#content">Teaching</a>
-        </footer>
-      </article>
-
       <nav aria-label="Pagination">
-        <a href="./blog.html" rel="prev">Newer</a>
         <ol>
-          <li><a href="./blog.html">1</a></li>
-          <li><a href="./blog.html" aria-current="page">2</a></li>
-          <li><a href="./blog.html">3</a></li>
+          <li><a href="./blog.html" aria-current="page">1</a></li>
+          <li><a href="./blog-2.html">2</a></li>
+          <li><a href="./blog-3.html">3</a></li>
         </ol>
-        <a href="./blog.html" rel="next">Older</a>
+        <a href="./blog-2.html" rel="next">Older</a>
       </nav>
     </main>
     <footer>
