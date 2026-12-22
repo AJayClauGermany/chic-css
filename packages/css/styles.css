@@ -122,12 +122,13 @@
     --chic-accent-hover: color-mix(in oklab, var(--chic-accent) 80%, var(--chic-fg));
 
     /*
-     * White on accents darker than 0.58, black on the rest. Rounding up makes it a hard
-     * switch: a steep ramp leaves some colors with gray text.
+     * White or black, whichever contrasts more: color() turns the accent into the gray of
+     * the same luminance, and rounding up makes the choice a hard switch at the lightness
+     * where both reach AA (4.5:1).
      */
-    --chic-on-accent: light-dark(
-      oklch(from var(--chic-primary) round(up, clamp(0, 0.58 - l, 1), 1) 0 0deg),
-      oklch(from var(--chic-accent-dark) round(up, clamp(0, 0.58 - l, 1), 1) 0 0deg)
+    --chic-on-accent: oklch(
+      from color(from var(--chic-accent) xyz-d65 calc(y * 0.9505) y calc(y * 1.089))
+        round(up, clamp(0, 0.564 - l, 1), 1) 0 0deg
     );
     --chic-surface: light-dark(
       var(--chic-background),
@@ -160,10 +161,10 @@
    * Contracts: `yarn prove` proves these for every value, in this file and in the
    * compiled SCSS, Less, and Stylus. See scripts/prove/.
    *
-   * @prove on-accent: button text is legible on any primary color, hovered or not.
+   * @prove on-accent: button text is AA on any primary color; hovered, it stays above 3.6:1.
    *   forall --chic-primary
-   *   ensures contrast(var(--chic-on-accent), var(--chic-accent)) >= 3.9
-   *   ensures contrast(var(--chic-on-accent), var(--chic-accent-hover)) >= 3.4
+   *   ensures contrast(var(--chic-on-accent), var(--chic-accent)) >= 4.5
+   *   ensures contrast(var(--chic-on-accent), var(--chic-accent-hover)) >= 3.6
    *
    * @prove dark-signals: any color is lightened enough to be AA text on the dark page.
    *   forall --chic-primary, --chic-error, --chic-success

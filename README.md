@@ -213,7 +213,7 @@ The script uses [Playwright](https://playwright.dev/), pinned as a development d
 
 ## Proofs
 
-Tests check examples. `yarn prove` goes further: it proves a claim for _every_ value it allows, or prints one that breaks it. For instance, no primary color can take button text below 3.9:1 contrast (3.4:1 while hovered), and the page column cannot overflow any screen wider than `4rem`, at any zoom level.
+Tests check examples. `yarn prove` goes further: it proves a claim for _every_ value it allows, or prints one that breaks it. For instance, no primary color can take button text below AA contrast, 4.5:1 (3.6:1 while hovered), and the page column cannot overflow any screen wider than `4rem`, at any zoom level.
 
 None of the languages here has formal verification built in, so the claims are comments beside the code they describe, in one notation for all of them:
 

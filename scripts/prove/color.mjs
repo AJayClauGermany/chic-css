@@ -16,6 +16,16 @@ const toRgb = [
   [-1.2684380046, 2.6097574011, -0.3413193965],
   [-0.0041960863, -0.7034186147, 1.707614701],
 ];
+const rgbToXyz = [
+  [0.4123907993, 0.3575843394, 0.1804807884],
+  [0.2126390059, 0.7151686788, 0.0721923154],
+  [0.0193308187, 0.1191947798, 0.9505321522],
+];
+const xyzToLms = [
+  [0.8189330101, 0.3618667424, -0.1288597137],
+  [0.0329845436, 0.9293118715, 0.0361456387],
+  [0.0482003018, 0.2643662691, 0.633851707],
+];
 const lightnessWeights = [0.2104542553, 0.793617785, -0.0040720468];
 const luminanceWeights = [0.2126, 0.7152, 0.0722];
 const MAX_BOXES = 200_000;
@@ -31,8 +41,9 @@ const times = (a, b) => {
   return widen(Math.min(...all), Math.max(...all));
 };
 
-// Evaluate one resolved expression on one box. `halves` are the box's half-widths.
-function evaluator(boxes, path) {
+// Evaluate one resolved expression on one box. `halves` are the box's half-widths. `pull`
+// collects how much each dimension moves the conditions, to choose where to split the box.
+function evaluator(boxes, path = [], pull = []) {
   const names = [...boxes.keys()];
   const halves = [...boxes.values()].flat().map(([low, high]) => ((high - low) / 2) * (1 + 1e-12));
   const zero = halves.map(() => [0, 0]);
@@ -123,30 +134,49 @@ function evaluator(boxes, path) {
   const clamp = (low, x, high) => max(low, min(x, high));
 
   // A jump: try each whole number the interval can round up to on its own path.
+  const note = ({ slopes }) =>
+    slopes.forEach(([low, high], i) => {
+      pull[i] = (pull[i] ?? 0) + product(Math.max(Math.abs(low), Math.abs(high)), halves[i]);
+    });
   const roundUp = (term) => {
     const first = Math.ceil(term.range[0]);
     const count = Math.ceil(term.range[1]) - first + 1;
     path[steps] ??= { choice: 0 };
     path[steps].count = count;
+    if (count > 1) note(term);
     return constant(first + path[steps++].choice);
   };
 
   const combine = (matrix, terms) =>
     matrix.map((row) => linear(row.map((weight, i) => [weight, terms[i]])));
   const lightness = (lms) => linear(lightnessWeights.map((weight, i) => [weight, lms[i]]));
-  const luminance = (lms) =>
-    linear(
-      combine(toRgb, lms.map(cube)).map((channel, i) => [
-        luminanceWeights[i],
-        clamp(constant(0), channel, constant(1)),
-      ]),
-    );
+  // A color keeps linear RGB too: converting there and back would only blur a known value.
+  const fromRgb = (rgb) => ({ rgb, lms: combine(toLms, rgb).map(cubeRoot), light: weigh(rgb) });
+  const fromLms = (lms) => {
+    const cubes = lms.map(cube);
+    // One combined row: the large terms of the three channels cancel before rounding.
+    const row = lms.map((_, i) => toRgb.reduce((sum, r, j) => sum + luminanceWeights[j] * r[i], 0));
+    return { lms, rgb: combine(toRgb, cubes), light: combine([row], cubes)[0] };
+  };
+  const weigh = (rgb) => linear(rgb.map((channel, i) => [luminanceWeights[i], channel]));
+  // The painted luminance: that of the color, plus what clipping adds to channels it can reach.
+  const luminance = ({ rgb, light }) => {
+    const reach = rgb.map(({ range }) => range[0] < 0 || range[1] > 1);
+    const clipped = rgb.map((channel) => clamp(constant(0), channel, constant(1)));
+    return linear([
+      [1, light],
+      ...rgb.flatMap((channel, i) =>
+        reach[i] ? [[luminanceWeights[i], minus(clipped[i], channel)]] : [],
+      ),
+    ]);
+  };
 
-  function scalar(node, l) {
+  // `channels` are the source color's components, by the names a relative color gives them.
+  function scalar(node, channels) {
     if (node.number !== undefined && !node.unit) return constant(node.number);
-    if (node.ident === "l") return l;
+    if (Object.hasOwn(channels, node.ident)) return channels[node.ident];
     const args = (node.fn === "round" ? node.args.slice(1) : (node.args ?? [])).map((arg) =>
-      scalar(arg, l),
+      scalar(arg, channels),
     );
     const known = (term) => term.range[0] === term.range[1];
     if (node.op === "+") return linear(args.map((arg) => [1, arg]));
@@ -172,41 +202,53 @@ function evaluator(boxes, path) {
         const slopes = zero.map((none, j) => (j === offset + i ? [1, 1] : none));
         return cube({ range: [low, high], mid: Array(2).fill((low + high) / 2), slopes });
       });
-      return combine(toLms, rgb).map(cubeRoot);
+      return fromRgb(rgb);
     }
     if (node.color) {
       const rgb = hexToLinear(node.color).map((value) => constant(value, value * 1e-13));
-      return combine(toLms, rgb).map(cubeRoot);
+      return fromRgb(rgb);
     }
     if (node.fn === "color-mix") {
       const [space, first, second] = node.args;
       const [from, share] = first.list ?? [];
       if (space.list?.[1]?.ident === "oklab" && share?.unit === "%" && !second.list) {
-        const [a, b] = [color(from), color(second)];
+        const [a, b] = [color(from).lms, color(second).lms];
         const p = share.number / 100;
-        return a.map((term, i) =>
-          linear([
-            [p, term],
-            [1 - p, b[i]],
-          ]),
+        return fromLms(
+          a.map((term, i) =>
+            linear([
+              [p, term],
+              [1 - p, b[i]],
+            ]),
+          ),
         );
       }
     }
     if (node.fn === "oklch" && node.args[0].list?.[0].ident === "from") {
       const [, from, light, chroma, hue] = node.args[0].list;
-      const source = color(from);
+      const source = color(from).lms;
       const l = lightness(source);
-      const target = scalar(light, l);
+      const target = scalar(light, { l });
       if (chroma.ident === "c" && hue.ident === "h") {
         const change = minus(target, l);
-        return source.map((term) =>
-          linear([
-            [1, term],
-            [1, change],
-          ]),
+        return fromLms(
+          source.map((term) =>
+            linear([
+              [1, term],
+              [1, change],
+            ]),
+          ),
         );
       }
-      if (chroma.number === 0) return [target, target, target];
+      if (chroma.number === 0) return fromLms([target, target, target]);
+    }
+    if (node.fn === "color" && node.args[0].list?.[0].ident === "from") {
+      const [, from, space, ...parts] = node.args[0].list;
+      if (space.ident === "xyz-d65" && parts.length === 3) {
+        const [x, y, z] = combine(rgbToXyz, color(from).rgb);
+        const xyz = parts.map((part) => scalar(part, { x, y, z }));
+        return fromLms(combine(xyzToLms, xyz).map(cubeRoot));
+      }
     }
     throw new Error(`Unsupported color: ${JSON.stringify(node)}`);
   }
@@ -227,7 +269,9 @@ function evaluator(boxes, path) {
         [1, lighter],
         [-k, darker],
       ];
-      return linear(terms, 0.05 - 0.05 * k).range;
+      const margin = linear(terms, 0.05 - 0.05 * k);
+      note(margin);
+      return margin.range;
     });
     if (margins.some(([low]) => low >= 0)) return true;
     return margins.every(([, high]) => high < 0) ? false : undefined;
@@ -236,11 +280,11 @@ function evaluator(boxes, path) {
 }
 
 // Whether requires => ensures on this box, on every path through its jumps.
-function settle(boxes, requires, ensures) {
+function settle(boxes, requires, ensures, pull) {
   const path = [];
   const results = new Set();
   for (;;) {
-    const { holds } = evaluator(boxes, path);
+    const { holds } = evaluator(boxes, path, pull);
     const facts = requires.map(holds);
     if (facts.includes(false)) results.add(true);
     else {
@@ -277,7 +321,8 @@ export function proveColor({ free, requires, ensures }) {
       return { ok: false, detail: `not settled after ${MAX_BOXES} boxes` };
     }
     const boxes = new Map(names.map((name, i) => [name, cube[i]]));
-    if (settle(boxes, requires, ensures) === true) continue;
+    const pull = [];
+    if (settle(boxes, requires, ensures, pull) === true) continue;
     // Not proved here: look for a real, writable color that breaks the claim.
     const hexes = cube.map(nearestHex);
     const points = new Map(names.map((name, i) => [name, boxAt(hexes[i])]));
@@ -286,14 +331,16 @@ export function proveColor({ free, requires, ensures }) {
       return { ok: false, detail: `counterexample ${found || "(the defaults)"}` };
     }
     if (!names.length) return { ok: false, detail: "too close to call" };
-    const widths = cube.flat().map(([low, high]) => high - low);
-    const widest = widths.indexOf(Math.max(...widths));
-    const [low, high] = cube.flat()[widest];
+    // Slopes are unbounded next to black; there, halve the widest side instead.
+    const useful = pull.every(Number.isFinite) && pull.some((amount) => amount > 0);
+    const weights = useful ? pull : cube.flat().map(([low, high]) => high - low);
+    const strongest = weights.indexOf(Math.max(...weights));
+    const [low, high] = cube.flat()[strongest];
     for (const half of [
       [low, (low + high) / 2],
       [(low + high) / 2, high],
     ]) {
-      const flat = cube.flat().with(widest, half);
+      const flat = cube.flat().with(strongest, half);
       queue.push(cube.map((_, i) => flat.slice(i * 3, i * 3 + 3)));
     }
   }
@@ -302,6 +349,6 @@ export function proveColor({ free, requires, ensures }) {
 
 // The model's prediction for one resolved color, which browser.test.mjs compares to Chromium.
 export function predictLuminance(node) {
-  const { color, luminance } = evaluator(new Map(), []);
+  const { color, luminance } = evaluator(new Map());
   return luminance(color(node)).range;
 }
