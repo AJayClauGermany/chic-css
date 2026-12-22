@@ -41,6 +41,12 @@ const times = (a, b) => {
   return widen(Math.min(...all), Math.max(...all));
 };
 
+const ids = new WeakMap();
+function idOf(node) {
+  if (!ids.has(node)) ids.set(node, JSON.stringify(node));
+  return ids.get(node);
+}
+
 // Evaluate one resolved expression on one box. `halves` are the box's half-widths. `pull`
 // collects how much each dimension moves the conditions, to choose where to split the box.
 function evaluator(boxes, path = [], pull = []) {
@@ -194,7 +200,16 @@ function evaluator(boxes, path = [], pull = []) {
     throw new Error(`Unsupported in a color: ${JSON.stringify(node)}`);
   }
 
+  // The same expression is the same color, so it is evaluated once per box. Otherwise a jump
+  // inside it could go one way in the text color and the other way in the background.
+  const seen = new Map();
   function color(node) {
+    const id = idOf(node);
+    if (!seen.has(id)) seen.set(id, evaluate(node));
+    return seen.get(id);
+  }
+
+  function evaluate(node) {
     if (node.free) {
       const offset = names.indexOf(node.free) * 3;
       // The cube is walked in cube-root space, where equal steps look equally large.

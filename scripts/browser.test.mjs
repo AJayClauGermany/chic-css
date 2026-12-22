@@ -278,7 +278,15 @@ test("the prover's color model agrees with Chromium", async (t) => {
   const steps = ["00", "55", "aa", "ff"];
   const colors = steps.flatMap((r) => steps.flatMap((g) => steps.map((b) => `#${r}${g}${b}`)));
   colors.push("#6a5afc", "#127c4a", "#179409", "#a901ff");
-  const tokens = ["accent", "accent-hover", "on-accent", "muted", "danger", "bg"];
+  const tokens = [
+    "accent",
+    "accent-hover",
+    "accent-fill-hover",
+    "on-accent",
+    "muted",
+    "danger",
+    "bg",
+  ];
   const cases = ["light", "dark"].flatMap((theme) =>
     colors.flatMap((color) => tokens.map((token) => ({ theme, color, token }))),
   );

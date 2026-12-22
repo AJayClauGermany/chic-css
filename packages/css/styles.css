@@ -130,6 +130,13 @@
       from color(from var(--chic-accent) xyz-d65 calc(y * 0.9505) y calc(y * 1.089))
         round(up, clamp(0, 0.564 - l, 1), 1) 0 0deg
     );
+
+    /* A hovered fill moves away from its text: darker under white, lighter under black. */
+    --chic-accent-fill-hover: color-mix(
+      in oklab,
+      var(--chic-accent) 80%,
+      oklch(from var(--chic-on-accent) calc(1 - l * 0.68) 0 0deg)
+    );
     --chic-surface: light-dark(
       var(--chic-background),
       color-mix(in oklab, var(--chic-text-dark) 6%, var(--chic-background-dark))
@@ -161,10 +168,10 @@
    * Contracts: `yarn prove` proves these for every value, in this file and in the
    * compiled SCSS, Less, and Stylus. See scripts/prove/.
    *
-   * @prove on-accent: button text is AA on any primary color; hovered, it stays above 3.6:1.
+   * @prove on-accent: button text is AA on any primary color, hovered or not.
    *   forall --chic-primary
    *   ensures contrast(var(--chic-on-accent), var(--chic-accent)) >= 4.5
-   *   ensures contrast(var(--chic-on-accent), var(--chic-accent-hover)) >= 3.6
+   *   ensures contrast(var(--chic-on-accent), var(--chic-accent-fill-hover)) >= 4.5
    *
    * @prove dark-signals: any color is lightened enough to be AA text on the dark page.
    *   forall --chic-primary, --chic-error, --chic-success
@@ -834,8 +841,8 @@
     form button:not([type]),
     :is(button, input, .button).primary
   ):where(:hover:not(:disabled)) {
-    border-color: var(--chic-accent-hover);
-    background-color: var(--chic-accent-hover);
+    border-color: var(--chic-accent-fill-hover);
+    background-color: var(--chic-accent-fill-hover);
     color: var(--chic-on-accent);
   }
 

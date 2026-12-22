@@ -45,6 +45,7 @@ for (const [theorem, problem, from, to, detail] of [
   ],
   ["on-accent", "4.6:1 is too much to promise", ">= 4.5", ">= 4.6", /counterexample/],
   ["on-accent", "a switch at the wrong lightness", "0.564 - l", "0.58 - l", /counterexample/],
+  ["on-accent", "a hover toward the text color", "calc(1 - l * 0.68)", "l", /counterexample/],
   ["dark-signals", "less lightening", "max(l, 0.72)", "max(l, 0.6)", /counterexample/],
   ["muted-text", "a lighter mix", "var(--chic-fg) 70%", "var(--chic-fg) 60%", /counterexample/],
   ["spacing-scale", "steps out of order", "* 0.5)", "* 0.2)", /counterexample/],
