@@ -29,6 +29,12 @@
           <li><a href="./customize.html">Customize</a></li>
         </ul>
       </nav>
+      <!--
+        @prove theme-picker: the select sets the page scheme on its own, without JavaScript.
+          ensures option[value="auto"]:checked implies system
+          ensures option[value="light"]:checked implies light
+          ensures option[value="dark"]:checked implies dark
+      -->
       <select data-theme-picker aria-label="Color theme">
         <option value="auto">Auto theme</option>
         <option value="light">Light</option>

@@ -167,7 +167,7 @@ The repository is a Yarn workspace. Each stylesheet flavor is its own package, a
 | `packages/less/`          | `@chic-css/less`   | `src/` Less entry and config, compiled by `build.mjs` to `dist/`                  |
 | `packages/stylus/`        | `@chic-css/stylus` | `src/` Stylus entry and config, compiled by `build.mjs` to `dist/`                |
 | `site/`                   | `@chic-css/site`   | Overview, references, example sites, and variant comparison pages (Parcel)        |
-| `scripts/` (project root) | none               | Parity checks, tests, screenshots, and the restyle preview                        |
+| `scripts/` (project root) | none               | Parity checks, tests, proofs, screenshots, and the restyle preview                |
 
 - `site/src/index.html`: The overview: modules, settings, and structure conventions, styled by Chic itself.
 - `site/src/elements.html`: The element reference. Every native element, input type, and state the stylesheet targets, with no classes or JavaScript, including a right-to-left section for checking logical properties. When you add or change a rule, make sure its element appears here.
@@ -181,23 +181,25 @@ Pages reference stylesheets by package, for example `<link rel="stylesheet" href
 
 ## Commands
 
-| Command                                           | Purpose                                                                      |
-| ------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `mise exec -- yarn dev`                           | Start the development server with live updates.                              |
-| `mise exec -- yarn check`                         | Check formatting, lint styles, and run the stylesheet and browser tests.     |
-| `mise exec -- yarn format`                        | Format project files with Oxfmt.                                             |
-| `mise exec -- yarn format:check`                  | Check formatting without changing files.                                     |
-| `mise exec -- yarn lint`                          | Lint CSS, SCSS, Less, and Stylus sources with Stylelint.                     |
-| `mise exec -- yarn build`                         | Build every package, then the production site into `site/dist/`.             |
-| `mise exec -- yarn dev:parcel3` / `build:parcel3` | Run the site on the Parcel 3 preview instead of Parcel 2.                    |
-| `mise exec -- yarn try:yarn6`                     | Install, check, and build a temporary copy with Yarn 6.                      |
-| `mise exec -- yarn screenshots`                   | Capture every page from the running dev server into `screenshots/`.          |
-| `node scripts/restyle.mjs <url>`                  | Preview any site with Chic in place of its stylesheets, into `restyle/`.     |
-| `mise exec -- yarn build:styles`                  | Build only the SCSS, Less, and Stylus packages into `packages/*/dist/`.      |
-| `mise exec -- yarn compare:styles`                | Check shared-rule parity and report configured token differences.            |
-| `mise exec -- yarn test:styles`                   | Test configuration propagation and guard shared CSS against regressions.     |
-| `mise exec -- yarn test:browser`                  | Check stateful features in Chromium with JavaScript disabled.                |
-| `mise exec -- yarn workspace <name> <script>`     | Run one package's script, for example `yarn workspace @chic-css/less build`. |
+| Command                                           | Purpose                                                                                 |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `mise exec -- yarn dev`                           | Start the development server with live updates.                                         |
+| `mise exec -- yarn check`                         | Check formatting, lint styles, and run the stylesheet tests, proofs, and browser tests. |
+| `mise exec -- yarn format`                        | Format project files with Oxfmt.                                                        |
+| `mise exec -- yarn format:check`                  | Check formatting without changing files.                                                |
+| `mise exec -- yarn lint`                          | Lint CSS, SCSS, Less, and Stylus sources with Stylelint.                                |
+| `mise exec -- yarn build`                         | Build every package, then the production site into `site/dist/`.                        |
+| `mise exec -- yarn dev:parcel3` / `build:parcel3` | Run the site on the Parcel 3 preview instead of Parcel 2.                               |
+| `mise exec -- yarn try:yarn6`                     | Install, check, and build a temporary copy with Yarn 6.                                 |
+| `mise exec -- yarn screenshots`                   | Capture every page from the running dev server into `screenshots/`.                     |
+| `node scripts/restyle.mjs <url>`                  | Preview any site with Chic in place of its stylesheets, into `restyle/`.                |
+| `mise exec -- yarn build:styles`                  | Build only the SCSS, Less, and Stylus packages into `packages/*/dist/`.                 |
+| `mise exec -- yarn compare:styles`                | Check shared-rule parity and report configured token differences.                       |
+| `mise exec -- yarn test:styles`                   | Test configuration propagation and guard shared CSS against regressions.                |
+| `mise exec -- yarn prove`                         | Prove the `@prove` contracts in the CSS, HTML, and JavaScript.                          |
+| `mise exec -- yarn test:proofs`                   | Check that the prover rejects broken code.                                              |
+| `mise exec -- yarn test:browser`                  | Check stateful features in Chromium with JavaScript disabled.                           |
+| `mise exec -- yarn workspace <name> <script>`     | Run one package's script, for example `yarn workspace @chic-css/less build`.            |
 
 ## Visual Review
 
@@ -208,6 +210,41 @@ With `yarn dev` running, `mise exec -- yarn screenshots` captures every page (ea
 `node scripts/restyle.mjs <url>...` loads existing pages, saves them as they are, then removes their stylesheets (except those matched by `--keep`), injects the local Chic modules named by `--modules`, and saves them again into `restyle/`, reporting horizontal overflow. Use it to judge how far a site is from a drop-in switch.
 
 The script uses [Playwright](https://playwright.dev/), pinned as a development dependency. Its browser is a separate download: run `mise exec -- yarn playwright install chromium` once (it needs internet access). When upgrading Playwright, run that again, because each version expects its own browser build.
+
+## Proofs
+
+Tests check examples. `yarn prove` goes further: it proves a claim for _every_ value it allows, or prints one that breaks it. For instance, no primary color can take button text below AA contrast, 4.5:1, hovered or not, and the page column cannot overflow any screen wider than `4rem`, at any zoom level.
+
+None of the languages here has formal verification built in, so the claims are comments beside the code they describe, in one notation for all of them:
+
+```css
+/*
+ * @prove spacing-scale: each step is larger than the one before.
+ *   forall --chic-space
+ *   requires 0px < var(--chic-space)
+ *   ensures var(--chic-space-1) < var(--chic-space-2) < var(--chic-space-3)
+ */
+```
+
+| Language           | Built in                                               | How it is proved here                                                                                                                                                      |
+| ------------------ | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CSS                | Nothing                                                | Sizes become real arithmetic, with the viewport and font sizes as unknowns. Contrast is bounded with interval arithmetic over the whole RGB cube.                          |
+| SCSS, Less, Stylus | Only compile-time checks (`@error`, `when`, `error()`) | The real compiler runs with every setting an unknown, passed in the language's own way. The core's contracts survive compilation and are proved again on the compiled CSS. |
+| HTML               | Nothing                                                | Each `:checked` is a true-or-false unknown; `:has()` rules and the cascade become logic, so every state of a page's theme picker is covered.                               |
+| JavaScript         | Nothing                                                | Small pure functions are read from the source and become string and regular expression logic.                                                                              |
+
+Everything except contrast goes to the [Z3](https://github.com/Z3Prover/z3) solver as [SMT-LIB](https://smt-lib.org/), a format solvers share: `yarn prove --emit <dir>` writes the queries so another solver can check them. A contract may use:
+
+- `forall`: the settings (or JavaScript parameters) the claim holds for. Other settings keep their defaults.
+- `requires`: an assumption. The defaults of every build must meet it, and assumptions that contradict each other are an error.
+- `ensures`: the claim. In CSS, compare values with `<`, `<=`, `>`, `>=`, using `prop(<selector>, <property>)` for a declaration and `contrast(a, b) >= n` for WCAG contrast. In HTML, write `<selector> implies light`, `dark`, or `system`. In JavaScript, write a JavaScript condition.
+- `scheme`: `light` or `dark`, for contrast claims that hold in only one of them.
+
+What a proof does not cover: it is about the formulas in the source, not the browser's layout engine. `prop()` reads rules written for exactly that selector, so it does not see other rules that match the same element. The color model is checked against Chromium in `yarn test:browser`. For the preprocessors, the unknowns are `var()` references, so a compiler that treats some literal value specially would go unnoticed; `yarn test:styles` covers examples of those. Syntax the prover does not know fails the proof instead of being skipped.
+
+Existing tools were not a fit: [LemmaScript](https://github.com/midspiral/LemmaScript) proves annotated TypeScript through Dafny or Lean but needs those toolchains, and [Cassius](https://homes.cs.washington.edu/~mernst/pubs/verify-layout-pldi2018.pdf) (CSS layout) is a research prototype. No tool was found for Sass, Less, or Stylus.
+
+The prover is `scripts/prove.mjs` and `scripts/prove/`. `yarn test:proofs` breaks the code on purpose and checks that the right theorem fails.
 
 ## Deployment
 

@@ -28,6 +28,10 @@
           <li><a href="./customize.html">Customize</a></li>
         </ul>
       </nav>
+      <!--
+        @prove picker-conflict: with two pickers on a page, dark wins a disagreement.
+          ensures [data-theme-picker] [value="dark"]:checked implies dark
+      -->
       <select data-theme-picker aria-label="Color theme">
         <option value="auto">Auto theme</option>
         <option value="light">Light</option>

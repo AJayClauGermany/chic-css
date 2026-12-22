@@ -120,9 +120,22 @@
     --chic-accent-dark: var(--chic-primary-dark, oklch(from var(--chic-primary) max(l, 0.72) c h));
     --chic-accent: light-dark(var(--chic-primary), var(--chic-accent-dark));
     --chic-accent-hover: color-mix(in oklab, var(--chic-accent) 80%, var(--chic-fg));
-    --chic-on-accent: light-dark(
-      oklch(from var(--chic-primary) clamp(0, (0.58 - l) * 1000, 1) 0 0deg),
-      oklch(from var(--chic-accent-dark) clamp(0, (0.58 - l) * 1000, 1) 0 0deg)
+
+    /*
+     * White or black, whichever contrasts more: color() turns the accent into the gray of
+     * the same luminance, and rounding up makes the choice a hard switch at the lightness
+     * where both reach AA (4.5:1).
+     */
+    --chic-on-accent: oklch(
+      from color(from var(--chic-accent) xyz-d65 calc(y * 0.9505) y calc(y * 1.089))
+        round(up, clamp(0, 0.564 - l, 1), 1) 0 0deg
+    );
+
+    /* A hovered fill moves away from its text: darker under white, lighter under black. */
+    --chic-accent-fill-hover: color-mix(
+      in oklab,
+      var(--chic-accent) 80%,
+      oklch(from var(--chic-on-accent) calc(1 - l * 0.68) 0 0deg)
     );
     --chic-surface: light-dark(
       var(--chic-background),
@@ -150,6 +163,34 @@
     --chic-space-4: calc(var(--chic-space) * 2);
     --chic-space-5: calc(var(--chic-space) * 4);
   }
+
+  /*
+   * Contracts: `yarn prove` proves these for every value, in this file and in the
+   * compiled SCSS, Less, and Stylus. See scripts/prove/.
+   *
+   * @prove on-accent: button text is AA on any primary color, hovered or not.
+   *   forall --chic-primary
+   *   ensures contrast(var(--chic-on-accent), var(--chic-accent)) >= 4.5
+   *   ensures contrast(var(--chic-on-accent), var(--chic-accent-fill-hover)) >= 4.5
+   *
+   * @prove dark-signals: any color is lightened enough to be AA text on the dark page.
+   *   forall --chic-primary, --chic-error, --chic-success
+   *   scheme dark
+   *   ensures contrast(var(--chic-accent), var(--chic-bg)) >= 4.5
+   *   ensures contrast(var(--chic-danger), var(--chic-bg)) >= 4.5
+   *   ensures contrast(var(--chic-positive), var(--chic-bg)) >= 4.5
+   *
+   * @prove muted-text: secondary text stays AA while body text has 11:1 contrast or more.
+   *   forall --chic-text, --chic-text-dark
+   *   requires contrast(var(--chic-fg), var(--chic-bg)) >= 11
+   *   ensures contrast(var(--chic-muted), var(--chic-bg)) >= 4.5
+   *
+   * @prove spacing-scale: each step is larger than the one before.
+   *   forall --chic-space
+   *   requires 0px < var(--chic-space)
+   *   ensures var(--chic-space-1) < var(--chic-space-2) < var(--chic-space-3)
+   *     < var(--chic-space-4) < var(--chic-space-5)
+   */
 
   /*
    * Theme without JavaScript: data-theme-picker on a select, on a group of
@@ -243,7 +284,15 @@
     white-space: nowrap;
   }
 
-  /* Page shell: direct landmarks of body share one centered column. */
+  /*
+   * Page shell: direct landmarks of body share one centered column.
+   *
+   * @prove page-column: it fits with a margin on both sides, on any screen and zoom.
+   *   forall --chic-width
+   *   requires 0px < var(--chic-width)
+   *   requires 4rem < 100% <= 100vw
+   *   ensures 0px < prop(body > main, inline-size) <= 100% - 2rem
+   */
   :where(body > header, body > main, body > footer, .container) {
     inline-size: min(100% - 2 * var(--chic-gutter), var(--chic-width));
     margin-inline: auto;
@@ -294,6 +343,12 @@
   /*
    * Typography. --chic-heading-size is the h1; h2 to h5 step down evenly from
    * it to the body size, which h6 keeps.
+   *
+   * @prove heading-scale: a heading is never smaller than the levels below it.
+   *   forall --chic-heading-size
+   *   requires 1em <= var(--chic-heading-size)
+   *   ensures prop(h6, font-size) <= prop(h5, font-size) <= prop(h4, font-size)
+   *     <= prop(h3, font-size) <= prop(h2, font-size) <= prop(h1, font-size)
    */
   :where(h1, h2, h3, h4, h5, h6) {
     margin-block: 0 0.5em;
@@ -786,8 +841,8 @@
     form button:not([type]),
     :is(button, input, .button).primary
   ):where(:hover:not(:disabled)) {
-    border-color: var(--chic-accent-hover);
-    background-color: var(--chic-accent-hover);
+    border-color: var(--chic-accent-fill-hover);
+    background-color: var(--chic-accent-fill-hover);
     color: var(--chic-on-accent);
   }
 
@@ -1375,7 +1430,14 @@
  */
 
 @layer chic.components {
-  /* Responsive columns: set --chic-grid-min on the element to change the breakpoint. */
+  /*
+   * Responsive columns: set --chic-grid-min on the element to change the breakpoint.
+   *
+   * @prove grid-fits: a column is never wider than its container.
+   *   forall --chic-grid-min, --chic-gallery-min
+   *   ensures prop(.grid, grid-template-columns) <= 100%
+   *   ensures prop(.gallery, grid-template-columns) <= 100%
+   */
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--chic-grid-min)), 1fr));
@@ -1392,6 +1454,14 @@
    * The section itself is the grid; its heading and other content span every
    * column. At most --chic-grid-columns columns, so rows fill evenly; two or
    * four articles pair up.
+   *
+   * @prove card-columns: one column more than --chic-grid-columns does not fit.
+   *   forall --chic-grid-columns, --chic-grid-min, --chic-space
+   *   requires 1 <= var(--chic-grid-columns)
+   *   requires 0px < var(--chic-space)
+   *   ensures 100% < (var(--chic-grid-columns) + 1)
+   *     * prop(main > section:has(> article ~ article), grid-template-columns)
+   *     + var(--chic-grid-columns) * prop(main > section:has(> article ~ article), gap)
    */
   :where(main > section:has(> article ~ article)) {
     display: grid;

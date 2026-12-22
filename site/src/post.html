@@ -73,8 +73,8 @@
         </p>
         <p>
           The rules were simple. Use the timetable the city already publishes, keep the build to one
-          short script, and ship a single SVG file that works without JavaScript. The interesting part was everything
-          those rules did not say.
+          short script, and ship a single SVG file that works without JavaScript. The interesting
+          part was everything those rules did not say.
         </p>
 
         <aside>
@@ -92,17 +92,14 @@
           >
           Everything else can wait.
         </p>
-        <pre
-          tabindex="0"
-          aria-label="Python stop loader"
-        ><code>import csv
+        <pre tabindex="0" aria-label="Python stop loader"><code>import csv
 
 def load_stops(path):
     with open(path, newline="") as file:
         return {row["stop_id"]: row["stop_name"] for row in csv.DictReader(file)}</code></pre>
         <p>
-          A dictionary from stop ID to name is enough to label the map. Real coordinates matter
-          less than you would think once the lines are straightened.
+          A dictionary from stop ID to name is enough to label the map. Real coordinates matter less
+          than you would think once the lines are straightened.
         </p>
 
         <figure>
@@ -118,13 +115,11 @@ def load_stops(path):
         <h2 id="evaluator">The evaluator</h2>
         <p>
           Each route is a single <code>path</code> that only turns at 45 degree angles. Shared stops
-          are where it got hard: two routes through the same street need to sit side by side
-          without crossing.
+          are where it got hard: two routes through the same street need to sit side by side without
+          crossing.
         </p>
         <blockquote>
-          <p>
-            Simplicity is prerequisite for reliability.
-          </p>
+          <p>Simplicity is prerequisite for reliability.</p>
           <footer><cite>Edsger W. Dijkstra</cite></footer>
         </blockquote>
         <table>
@@ -163,8 +158,8 @@ def load_stops(path):
 
         <h2 id="demo">A short demo</h2>
         <p>
-          The recording below walks through the finished map. Video embeds keep
-          their shape at any width without a wrapper.
+          The recording below walks through the finished map. Video embeds keep their shape at any
+          width without a wrapper.
         </p>
         <iframe
           src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ"

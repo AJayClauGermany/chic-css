@@ -2,12 +2,14 @@
 // here runs with JavaScript disabled in Chromium (the browser Playwright installs).
 // If Chromium is missing, the tests are skipped with the command that installs it.
 import assert from "node:assert/strict";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { predictLuminance } from "./prove/color.mjs";
+import { inScheme, parseValue, readStylesheet, resolveValue } from "./prove/css.mjs";
 import { compileVariant, packagesRoot } from "./styles.mjs";
 
 const css = (file) => pathToFileURL(resolve(packagesRoot, "css", file)).href;
@@ -268,4 +270,63 @@ test("root settings restyle the page, and one element can differ", async (t) => 
   assert.equal(await px("#i", "minHeight"), 64);
   assert.equal(await px("#card", "paddingTop"), 40);
   assert.equal(await px("#own", "paddingTop"), 8);
+});
+
+// `yarn prove` reasons about colors with its own model; this ties that model to what
+// Chromium paints, including the jump in --chic-on-accent and out-of-gamut colors.
+test("the prover's color model agrees with Chromium", async (t) => {
+  const steps = ["00", "55", "aa", "ff"];
+  const colors = steps.flatMap((r) => steps.flatMap((g) => steps.map((b) => `#${r}${g}${b}`)));
+  colors.push("#6a5afc", "#127c4a", "#179409", "#a901ff");
+  const tokens = [
+    "accent",
+    "accent-hover",
+    "accent-fill-hover",
+    "on-accent",
+    "muted",
+    "danger",
+    "bg",
+  ];
+  const cases = ["light", "dark"].flatMap((theme) =>
+    colors.flatMap((color) => tokens.map((token) => ({ theme, color, token }))),
+  );
+  const page = await open(
+    t,
+    cases
+      .map(
+        ({ theme, color, token }) =>
+          `<i data-theme="${theme}" style="--chic-primary: ${color}; --chic-error: ${color}; background: var(--chic-${token})"></i>`,
+      )
+      .join(""),
+  );
+  if (!page) return;
+  const painted = await page.locator("i").evaluateAll((elements) => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 1, height: 1 });
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    return elements.map((element) => {
+      context.fillStyle = getComputedStyle(element).backgroundColor;
+      context.fillRect(0, 0, 1, 1);
+      return [...context.getImageData(0, 0, 1, 1).data];
+    });
+  });
+  const sheet = readStylesheet(await readFile(resolve(packagesRoot, "css/styles.css"), "utf8"));
+  const luminance = ([r, g, b], nudge) =>
+    [r, g, b]
+      .map((v) => Math.min(255, Math.max(0, v + nudge)) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  for (const [i, { theme, color, token }] of cases.entries()) {
+    const lookup = (name) => {
+      if (name === "--chic-primary" || name === "--chic-error") return { color };
+      const value = sheet.winner(":root", name);
+      return value && parseValue(value);
+    };
+    const node = resolveValue(parseValue(`var(--chic-${token})`), sheet, lookup);
+    const [low, high] = predictLuminance(inScheme(node, theme));
+    // One 8-bit step either way per channel covers the browser's rounding.
+    assert.ok(
+      low <= luminance(painted[i], 1) && high >= luminance(painted[i], -1),
+      `${theme} --chic-${token} of ${color}: painted ${painted[i]}, predicted ${low}`,
+    );
+  }
 });
