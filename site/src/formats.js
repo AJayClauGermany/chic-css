@@ -1,7 +1,20 @@
 // Write changed Chic settings ([name, value] pairs, names without the --chic- prefix)
 // in each language's own override idiom. Shared by customize.js and its test.
 const math = /\(/;
+// @prove plain-is-inert: a value written without quotes cannot end its Stylus statement.
+//   forall value
+//   requires plain.test(value)
+//   ensures /^[\w#.%-]+$/.test(value)
 const plain = /^(#[0-9a-f]{3,8}|-?[\d.]+[a-z%]*)$/i;
+
+// @prove color-input: input type="color" accepts only #rrggbb, so short colors are expanded.
+//   forall value
+//   requires isHex(value)
+//   ensures /^#[0-9a-f]{6}$/i.test(longHex(value))
+//   ensures plain.test(longHex(value))
+export const isHex = (value) => /^#([0-9a-f]{3}){1,2}$/i.test(value);
+export const longHex = (value) =>
+  value.length === 4 ? `#${[...value.slice(1)].map((c) => c + c).join("")}` : value;
 
 export const formats = {
   css: {

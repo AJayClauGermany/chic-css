@@ -17,18 +17,22 @@
     "build": "yarn workspaces foreach --all --include '@chic-css/*' --topological run build",
     "build:parcel3": "CHIC_PARCEL=3 yarn build",
     "build:styles": "yarn workspaces foreach --all --include '@chic-css/*' --exclude @chic-css/site run build",
-    "check": "yarn format:check && yarn lint && yarn test:styles && yarn test:browser",
+    "check": "yarn format:check && yarn lint && yarn test:styles && yarn prove && yarn test:proofs && yarn test:browser",
     "compare:styles": "node scripts/styles.mjs",
     "test:styles": "node --test scripts/styles.test.mjs scripts/customize.test.mjs",
+    "test:proofs": "node --test scripts/prove.test.mjs",
     "test:browser": "node --test scripts/browser.test.mjs",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "lint": "stylelint \"packages/*/{*.css,src/**/*.{scss,less,styl,stylus}}\" --max-warnings 0",
+    "prove": "node scripts/prove.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "try:yarn6": "node scripts/try-yarn6.mjs"
   },
   "devDependencies": {
+    "acorn": "8.19.2",
     "oxfmt": "0.70.0",
+    "parse5": "8.1.1",
     "playwright": "1.63.0",
     "postcss": "8.5.28",
     "postcss-less": "6.0.0",
@@ -37,6 +41,7 @@
     "postcss-value-parser": "4.2.0",
     "stylelint": "17.15.0",
     "stylelint-config-standard": "40.0.0",
-    "stylelint-config-standard-scss": "17.0.0"
+    "stylelint-config-standard-scss": "17.0.0",
+    "z3-solver": "5.5.0"
   }
 }

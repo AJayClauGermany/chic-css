@@ -1,7 +1,7 @@
 // Builds a form from the settings block in styles.css (the :root rule in the
 // chic.tokens layer), applies changes to the preview frame, and prints only the
 // changed settings as a :root block to paste after styles.css.
-import { formats } from "./formats.js";
+import { formats, isHex, longHex } from "./formats.js";
 
 const form = document.querySelector("#settings");
 const frame = document.querySelector("#preview");
@@ -57,10 +57,6 @@ function readSettings() {
 const defaults = new Map(readSettings());
 // --chic-primary-dark is optional and unset by default; offer it anyway.
 if (!defaults.has("--chic-primary-dark")) defaults.set("--chic-primary-dark", "");
-
-const isHex = (value) => /^#([0-9a-f]{3}){1,2}$/i.test(value);
-const longHex = (value) =>
-  value.length === 4 ? `#${[...value.slice(1)].map((c) => c + c).join("")}` : value;
 
 function field(name, value) {
   const label = document.createElement("label");
