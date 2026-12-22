@@ -120,9 +120,14 @@
     --chic-accent-dark: var(--chic-primary-dark, oklch(from var(--chic-primary) max(l, 0.72) c h));
     --chic-accent: light-dark(var(--chic-primary), var(--chic-accent-dark));
     --chic-accent-hover: color-mix(in oklab, var(--chic-accent) 80%, var(--chic-fg));
+
+    /*
+     * White on accents darker than 0.58, black on the rest. Rounding up makes it a hard
+     * switch: a steep ramp leaves some colors with gray text.
+     */
     --chic-on-accent: light-dark(
-      oklch(from var(--chic-primary) clamp(0, (0.58 - l) * 1000, 1) 0 0deg),
-      oklch(from var(--chic-accent-dark) clamp(0, (0.58 - l) * 1000, 1) 0 0deg)
+      oklch(from var(--chic-primary) round(up, clamp(0, 0.58 - l, 1), 1) 0 0deg),
+      oklch(from var(--chic-accent-dark) round(up, clamp(0, 0.58 - l, 1), 1) 0 0deg)
     );
     --chic-surface: light-dark(
       var(--chic-background),
